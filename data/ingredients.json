@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
-  "updatedAt": "2026-07-31",
-  "expectedCount": 159,
+  "updatedAt": "2026-11-17",
+  "expectedCount": 176,
   "ingredients": [
     {
       "id": "moisture-001",
@@ -411,9 +411,12 @@
     },
     {
       "id": "antiaging-003",
-      "inci": null,
+      "inci": "Hydroxypropyl Tetrahydropyrantriol",
       "nameZh": "玻色因",
-      "aliases": [],
+      "aliases": [
+        "羟丙基四氢吡喃三醇",
+        "Pro-Xylane"
+      ],
       "categories": [
         "antiaging"
       ],
@@ -2742,10 +2745,11 @@
     },
     {
       "id": "base-029",
-      "inci": null,
+      "inci": "Acrylates/C10-30 Alkyl Acrylate Crosspolymer",
       "nameZh": "丙烯酸酯类/C10-30烷醇丙烯酸酯交联聚合物",
       "aliases": [
-        "卡波姆共聚物"
+        "卡波姆共聚物",
+        "丙烯酸（酯）类/C10-30烷醇丙烯酸酯交联聚合物"
       ],
       "categories": [
         "base"
@@ -2991,9 +2995,11 @@
     },
     {
       "id": "base-031",
-      "inci": null,
+      "inci": "Pentaerythrityl Tetra-di-t-butyl Hydroxyhydrocinnamate",
       "nameZh": "季戊四醇四双-叔丁基羟基氢化肉桂酸酯",
-      "aliases": [],
+      "aliases": [
+        "季戊四醇四（双-叔丁基羟基氢化肉桂酸）酯"
+      ],
       "categories": [
         "base"
       ],
@@ -4974,6 +4980,7 @@
       "inci": "Glyceryl Stearate",
       "nameZh": "甘油硬脂酯",
       "aliases": [
+        "甘油硬脂酸酯",
         "glyceryl stearate",
         "单甘酯",
         "GMS"
@@ -5370,6 +5377,572 @@
       "cautions": [],
       "targetSection": "base",
       "updatedAt": "2026-07-31",
+      "safetyProfile": {
+        "irritationPotential": null,
+        "sensitization": null,
+        "specialPopulations": []
+      }
+    },
+    {
+      "id": "moisture-018",
+      "inci": "Propanediol",
+      "nameZh": "1,3-丙二醇",
+      "aliases": [
+        "1，3-丙二醇",
+        "1,3-Propanediol"
+      ],
+      "categories": [
+        "moisture"
+      ],
+      "functions": [
+        "保湿剂",
+        "溶剂"
+      ],
+      "summary": "水溶性多元醇，可作保湿剂和配方溶剂。标签中的丙二醇（Propylene Glycol）是 1,2-丙二醇，两者是位置异构体。",
+      "evidence": {
+        "level": "moderate",
+        "summary": "有人体皮肤水合研究测试了特定用量和多元醇组合，实际效果随剂量和配方变化。",
+        "sourceIds": [
+          "ICS-PROPANEDIOL-2024",
+          "CIR-ALKANE-DIOLS"
+        ]
+      },
+      "regulation": null,
+      "cautions": [],
+      "targetSection": "moisture",
+      "updatedAt": "2026-11-17",
+      "safetyProfile": {
+        "irritationPotential": null,
+        "sensitization": null,
+        "specialPopulations": []
+      }
+    },
+    {
+      "id": "base-059",
+      "inci": "Dimethicone/Vinyl Dimethicone Crosspolymer",
+      "nameZh": "聚二甲基硅氧烷/乙烯基聚二甲基硅氧烷交联聚合物",
+      "aliases": [
+        "硅弹性体",
+        "Dimethicone / Vinyl Dimethicone Crosspolymer"
+      ],
+      "categories": [
+        "base"
+      ],
+      "functions": [
+        "肤感调节剂",
+        "流变调节剂"
+      ],
+      "summary": "交联有机硅弹性体，可给乳液提供丝滑触感，并按原料规格调节油相流变或产品质地。具体载体和供货牌号需查原料资料。",
+      "evidence": {
+        "level": "insufficient",
+        "summary": "可核实所列 INCI 的配方用途，同类商品资料无法确定这款乳液的实际牌号、用量或肤感。",
+        "sourceIds": [
+          "DOW-SILICONE-ELASTOMER",
+          "EU-INGREDIENT-GLOSSARY-2025"
+        ]
+      },
+      "regulation": null,
+      "cautions": [],
+      "targetSection": "base",
+      "updatedAt": "2026-11-17",
+      "safetyProfile": {
+        "irritationPotential": null,
+        "sensitization": null,
+        "specialPopulations": []
+      }
+    },
+    {
+      "id": "repair-012",
+      "inci": "Dipotassium Glycyrrhizate",
+      "nameZh": "甘草酸二钾",
+      "aliases": [
+        "甘草酸二钾盐",
+        "Dipotassium Glycyrrhizinate"
+      ],
+      "categories": [
+        "repair"
+      ],
+      "functions": [
+        "皮肤调理剂",
+        "舒缓"
+      ],
+      "summary": "甘草酸的二钾盐，用于舒缓型配方。刺激模型和特定受试乳霜提供缓解刺感的线索。",
+      "evidence": {
+        "level": "limited",
+        "summary": "人体刺激测试和体外结果支持继续评估，成品的舒缓表现仍需结合浓度和试验条件。",
+        "sourceIds": [
+          "JSTAGE-DIPOTASSIUM-GLYCYRRHIZATE",
+          "EU-INGREDIENT-GLOSSARY-2025"
+        ]
+      },
+      "regulation": null,
+      "cautions": [],
+      "targetSection": "repair",
+      "updatedAt": "2026-11-17",
+      "safetyProfile": {
+        "irritationPotential": null,
+        "sensitization": null,
+        "specialPopulations": []
+      }
+    },
+    {
+      "id": "base-060",
+      "inci": "Methyldihydrojasmonate",
+      "nameZh": "二氢茉莉酮酸甲酯",
+      "aliases": [
+        "Methyl Dihydrojasmonate",
+        "Dihydrojasmonate",
+        "CAS 24851-98-7"
+      ],
+      "categories": [
+        "base"
+      ],
+      "functions": [
+        "芳香剂"
+      ],
+      "summary": "用于调香的酯类香料，可提供茉莉样花香。原料牌号、异构体比例和成品香气强弱需结合配方资料。",
+      "evidence": {
+        "level": "insufficient",
+        "summary": "标签词汇表和香料评估可核对原料身份与配方用途。",
+        "sourceIds": [
+          "EU-INGREDIENT-GLOSSARY-2025",
+          "RIFM-METHYLDIHYDROJASMONATE"
+        ]
+      },
+      "regulation": null,
+      "cautions": [],
+      "targetSection": "base",
+      "updatedAt": "2026-11-17",
+      "safetyProfile": {
+        "irritationPotential": null,
+        "sensitization": null,
+        "specialPopulations": []
+      }
+    },
+    {
+      "id": "base-061",
+      "inci": "Sodium DNA",
+      "nameZh": "DNA钠",
+      "aliases": [
+        "DNA 钠",
+        "脱氧核糖核酸钠"
+      ],
+      "categories": [
+        "base"
+      ],
+      "functions": [
+        "皮肤调理剂"
+      ],
+      "summary": "脱氧核糖核酸的钠盐，化妆品中用于皮肤调理。标签名称只说明核酸类别和盐型。",
+      "evidence": {
+        "level": "insufficient",
+        "summary": "标签未提供物种来源、分子量分布或原料规格，无法据此确定为某项 PDRN 研究中的材料，或估计外用效果。",
+        "sourceIds": [
+          "COSING-SODIUM-DNA",
+          "EU-INGREDIENT-GLOSSARY-2025"
+        ]
+      },
+      "regulation": null,
+      "cautions": [],
+      "targetSection": "base",
+      "updatedAt": "2026-11-17",
+      "safetyProfile": {
+        "irritationPotential": null,
+        "sensitization": null,
+        "specialPopulations": []
+      }
+    },
+    {
+      "id": "base-062",
+      "inci": "Sodium RNA",
+      "nameZh": "RNA钠",
+      "aliases": [
+        "RNA 钠",
+        "核糖核酸钠"
+      ],
+      "categories": [
+        "base"
+      ],
+      "functions": [
+        "皮肤调理剂"
+      ],
+      "summary": "核糖核酸的钠盐，化妆品中用于皮肤调理。",
+      "evidence": {
+        "level": "insufficient",
+        "summary": "目录可核对原料身份及功能，单凭标签无法判断具体来源、分子量及实际皮肤收益。",
+        "sourceIds": [
+          "EU-SCCNFP-SODIUM-RNA",
+          "EU-INGREDIENT-GLOSSARY-2025"
+        ]
+      },
+      "regulation": null,
+      "cautions": [],
+      "targetSection": "base",
+      "updatedAt": "2026-11-17",
+      "safetyProfile": {
+        "irritationPotential": null,
+        "sensitization": null,
+        "specialPopulations": []
+      }
+    },
+    {
+      "id": "repair-013",
+      "inci": "Bisabolol",
+      "nameZh": "红没药醇",
+      "aliases": [],
+      "categories": [
+        "repair"
+      ],
+      "functions": [
+        "皮肤调理剂",
+        "舒缓"
+      ],
+      "summary": "倍半萜醇类皮肤调理成分。α-红没药醇的细胞和动物皮肤研究提供了舒缓机制线索，配方表通常无法确定其原料来源。",
+      "evidence": {
+        "level": "limited",
+        "summary": "机制证据主要来自临床前研究，特定成品的舒缓强度和耐受取决于配方和暴露。",
+        "sourceIds": [
+          "PUBMED-BISABOLOL-2014",
+          "PUBMED-BISABOLOL-2010",
+          "EU-INGREDIENT-GLOSSARY-2025"
+        ]
+      },
+      "regulation": null,
+      "cautions": [],
+      "targetSection": "repair",
+      "updatedAt": "2026-11-17",
+      "safetyProfile": {
+        "irritationPotential": null,
+        "sensitization": "文献有含红没药醇润肤剂的疑似接触过敏病例，无法用病例估计一般人群发生率。",
+        "specialPopulations": []
+      }
+    },
+    {
+      "id": "base-063",
+      "inci": "Ethyl Linalool",
+      "nameZh": "乙基芳樟醇",
+      "aliases": [
+        "CAS 10339-55-6"
+      ],
+      "categories": [
+        "base"
+      ],
+      "functions": [
+        "芳香剂"
+      ],
+      "summary": "用于调香的芳香醇，与芳樟醇（Linalool）是不同的化学物质，应分别识别和查阅安全资料。",
+      "evidence": {
+        "level": "insufficient",
+        "summary": "原料名称与香料用途可核实，成品致敏率和实际香味无法从标签推得。",
+        "sourceIds": [
+          "RIFM-ETHYL-LINALOOL",
+          "EU-INGREDIENT-GLOSSARY-2025"
+        ]
+      },
+      "regulation": null,
+      "cautions": [],
+      "targetSection": "base",
+      "updatedAt": "2026-11-17",
+      "safetyProfile": {
+        "irritationPotential": null,
+        "sensitization": null,
+        "specialPopulations": []
+      }
+    },
+    {
+      "id": "base-064",
+      "inci": "Pentadecalactone",
+      "nameZh": "十五内酯",
+      "aliases": [
+        "Cyclopentadecanolide",
+        "CAS 106-02-5"
+      ],
+      "categories": [
+        "base"
+      ],
+      "functions": [
+        "芳香剂"
+      ],
+      "summary": "大环内酯类麝香香料。配方中的具体香调和强度取决于调香组合与用量。",
+      "evidence": {
+        "level": "insufficient",
+        "summary": "词汇表与原料技术资料支持身份和芳香用途。",
+        "sourceIds": [
+          "DSM-PENTADECALACTONE",
+          "EU-INGREDIENT-GLOSSARY-2025"
+        ]
+      },
+      "regulation": null,
+      "cautions": [],
+      "targetSection": "base",
+      "updatedAt": "2026-11-17",
+      "safetyProfile": {
+        "irritationPotential": null,
+        "sensitization": null,
+        "specialPopulations": []
+      }
+    },
+    {
+      "id": "moisture-019",
+      "inci": "Sodium Hyaluronate",
+      "nameZh": "透明质酸钠",
+      "aliases": [
+        "玻尿酸钠",
+        "玻璃酸钠"
+      ],
+      "categories": [
+        "moisture"
+      ],
+      "functions": [
+        "保湿剂",
+        "成膜剂"
+      ],
+      "summary": "透明质酸的钠盐，作为亲水聚合物有助于角质层水合，并可在皮肤表面形成保水膜。原料分子量和浓度因产品而异。",
+      "evidence": {
+        "level": "moderate",
+        "summary": "透明质酸类有外用水合人体研究，具体盐型、分子量和剂型需按各研究条件解读。",
+        "sourceIds": [
+          "CIR-HYALURONATES",
+          "PUBMED-HA-2024"
+        ]
+      },
+      "regulation": null,
+      "cautions": [],
+      "targetSection": "moisture",
+      "updatedAt": "2026-11-17",
+      "safetyProfile": {
+        "irritationPotential": null,
+        "sensitization": null,
+        "specialPopulations": []
+      }
+    },
+    {
+      "id": "moisture-020",
+      "inci": "Sodium Colanate",
+      "nameZh": "可拉酸钠",
+      "aliases": [
+        "Colanic Acid Sodium Salt"
+      ],
+      "categories": [
+        "moisture"
+      ],
+      "functions": [
+        "保湿剂",
+        "皮肤保护剂"
+      ],
+      "summary": "微生物胞外多糖可拉酸的钠盐。公开资料列有保湿和皮肤保护用途，原料可能有不同的分子量规格。",
+      "evidence": {
+        "level": "insufficient",
+        "summary": "目前引用资料可核实原料身份和公开用途，难以据此量化微量添加在某一成品中的保湿或抗老收益。",
+        "sourceIds": [
+          "CAS-SODIUM-COLANATE",
+          "WIPO-COLANIC-ACID",
+          "EU-INGREDIENT-GLOSSARY-2025"
+        ]
+      },
+      "regulation": null,
+      "cautions": [],
+      "targetSection": "moisture",
+      "updatedAt": "2026-11-17",
+      "safetyProfile": {
+        "irritationPotential": null,
+        "sensitization": null,
+        "specialPopulations": []
+      }
+    },
+    {
+      "id": "base-065",
+      "inci": "Punica Granatum Fruit Extract",
+      "nameZh": "石榴（PUNICA GRANATUM）果提取物",
+      "aliases": [
+        "石榴果提取物"
+      ],
+      "categories": [
+        "base"
+      ],
+      "functions": [
+        "皮肤调理剂"
+      ],
+      "summary": "石榴果来源的植物提取物，供皮肤调理使用。标准化果提取物的细胞试验给出多酚抗氧化线索，实际组成受原料和提取工艺影响。",
+      "evidence": {
+        "level": "limited",
+        "summary": "体外抗氧化观察适用于所测试的提取物，无法证明任意外用剂型的抗老、防晒或提亮表现。",
+        "sourceIds": [
+          "PUBMED-POMEGRANATE-2008",
+          "EU-INGREDIENT-GLOSSARY-2025"
+        ]
+      },
+      "regulation": null,
+      "cautions": [],
+      "targetSection": "base",
+      "updatedAt": "2026-11-17",
+      "safetyProfile": {
+        "irritationPotential": null,
+        "sensitization": null,
+        "specialPopulations": []
+      }
+    },
+    {
+      "id": "base-066",
+      "inci": "Gentiana Lutea Root Extract",
+      "nameZh": "黄龙胆（GENTIANA LUTEA）根提取物",
+      "aliases": [
+        "黄龙胆根提取物",
+        "黄龙胆（GENTIANALUTEA）根提取物"
+      ],
+      "categories": [
+        "base"
+      ],
+      "functions": [
+        "皮肤调理剂"
+      ],
+      "summary": "黄龙胆的根提取物。特定规格的根提取物在角质形成细胞研究及小样本外用研究中显示了表皮脂质变化。",
+      "evidence": {
+        "level": "limited",
+        "summary": "研究针对特定提取物、剂量与配方，尚不足以量化普通成品中微量添加所带来的屏障收益。",
+        "sourceIds": [
+          "PMC-GENTIANA-2017",
+          "EU-INGREDIENT-GLOSSARY-2025"
+        ]
+      },
+      "regulation": null,
+      "cautions": [],
+      "targetSection": "base",
+      "updatedAt": "2026-11-17",
+      "safetyProfile": {
+        "irritationPotential": null,
+        "sensitization": null,
+        "specialPopulations": []
+      }
+    },
+    {
+      "id": "moisture-021",
+      "inci": "Sodium Acetylated Hyaluronate",
+      "nameZh": "乙酰化透明质酸钠",
+      "aliases": [
+        "乙酰化玻尿酸钠"
+      ],
+      "categories": [
+        "moisture"
+      ],
+      "functions": [
+        "保湿剂"
+      ],
+      "summary": "透明质酸的乙酰化钠盐衍生物，配方中用于保湿。原料的分子量和乙酰化程度取决于规格。",
+      "evidence": {
+        "level": "limited",
+        "summary": "特定乙酰化规格有外用人体数据，结果与受试规格、用量和配方有关，不能外推为所有产品都能淡纹。",
+        "sourceIds": [
+          "CIR-HYALURONATES",
+          "PMC-ACETYLATED-HA"
+        ]
+      },
+      "regulation": null,
+      "cautions": [],
+      "targetSection": "moisture",
+      "updatedAt": "2026-11-17",
+      "safetyProfile": {
+        "irritationPotential": null,
+        "sensitization": null,
+        "specialPopulations": []
+      }
+    },
+    {
+      "id": "moisture-022",
+      "inci": "Hydrolyzed Sodium Hyaluronate",
+      "nameZh": "水解透明质酸钠",
+      "aliases": [
+        "水解玻尿酸钠"
+      ],
+      "categories": [
+        "moisture"
+      ],
+      "functions": [
+        "皮肤调理剂",
+        "保湿剂"
+      ],
+      "summary": "透明质酸钠的水解产物。水解可使链长缩短，标示名称无法给出成品所用原料的具体分子量及其分布。",
+      "evidence": {
+        "level": "limited",
+        "summary": "有透明质酸类的外用水合资料，此盐型的实际保湿或皮内分布仍需对应原料规格和成品条件。",
+        "sourceIds": [
+          "CIR-HYALURONATES",
+          "PUBMED-HA-2024"
+        ]
+      },
+      "regulation": null,
+      "cautions": [],
+      "targetSection": "moisture",
+      "updatedAt": "2026-11-17",
+      "safetyProfile": {
+        "irritationPotential": null,
+        "sensitization": null,
+        "specialPopulations": []
+      }
+    },
+    {
+      "id": "base-067",
+      "inci": "3-Hexenol",
+      "nameZh": "3-己烯醇",
+      "aliases": [
+        "3-己烯-1-醇",
+        "Hex-3-en-1-ol"
+      ],
+      "categories": [
+        "base"
+      ],
+      "functions": [
+        "芳香剂"
+      ],
+      "summary": "用于调香的不饱和醇。常见的顺式规格可呈绿叶气味，单凭本中文标签无法确定所用顺反异构体或其比例。",
+      "evidence": {
+        "level": "insufficient",
+        "summary": "目录与香料评估支持身份和芳香用途。异构体相关资料需按实际原料核对。",
+        "sourceIds": [
+          "RIFM-HEXENOL",
+          "EU-INGREDIENT-GLOSSARY-2025"
+        ]
+      },
+      "regulation": null,
+      "cautions": [],
+      "targetSection": "base",
+      "updatedAt": "2026-11-17",
+      "safetyProfile": {
+        "irritationPotential": null,
+        "sensitization": null,
+        "specialPopulations": []
+      }
+    },
+    {
+      "id": "base-068",
+      "inci": "Butyl Acetate",
+      "nameZh": "乙酸丁酯",
+      "aliases": [
+        "醋酸丁酯",
+        "乙酸正丁酯",
+        "CAS 123-86-4"
+      ],
+      "categories": [
+        "base"
+      ],
+      "functions": [
+        "溶剂",
+        "芳香剂"
+      ],
+      "summary": "挥发性酯类溶剂，也用于调香。乳液中可能承担助溶或香料用途，单凭列名无法确认添加目的。",
+      "evidence": {
+        "level": "insufficient",
+        "summary": "欧盟资料和香料词汇表支持用途识别，原料浓度和成品暴露须结合具体产品。",
+        "sourceIds": [
+          "EU-SCCS-BUTYL-ACETATE",
+          "IFRA-FRAGRANCE-GLOSSARY",
+          "EU-INGREDIENT-GLOSSARY-2025"
+        ]
+      },
+      "regulation": null,
+      "cautions": [],
+      "targetSection": "base",
+      "updatedAt": "2026-11-17",
       "safetyProfile": {
         "irritationPotential": null,
         "sensitization": null,

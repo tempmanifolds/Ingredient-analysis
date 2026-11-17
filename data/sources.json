@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-07-31",
+  "updatedAt": "2026-11-17",
   "reportSourceMap": {
     "EU-01": "EU-COSING-FUNCTIONS",
     "EU-02": "EU-2024-996",
@@ -577,6 +577,174 @@
       "url": "https://www.nmpa.gov.cn/hzhp/hzhpfgwj/hzhpgzwj/20151223120001986.html",
       "type": "regulation",
       "checkedAt": "2026-07-31"
+    },
+    {
+      "id": "EU-INGREDIENT-GLOSSARY-2025",
+      "title": "欧盟化妆品标签通用成分名称词汇表 (EU) 2025/1175",
+      "publisher": "欧盟委员会",
+      "url": "https://eur-lex.europa.eu/eli/dec_impl/2025/1175/oj/eng",
+      "type": "regulatory-database",
+      "checkedAt": "2026-11-17"
+    },
+    {
+      "id": "CIR-ALKANE-DIOLS",
+      "title": "Safety Assessment of Alkane Diols as Used in Cosmetics",
+      "publisher": "Expert Panel for Cosmetic Ingredient Safety",
+      "url": "https://doi.org/10.1177/10915818231224234",
+      "type": "expert-review",
+      "checkedAt": "2026-11-17"
+    },
+    {
+      "id": "ICS-PROPANEDIOL-2024",
+      "title": "1,3-丙二醇单用及与甘油等复配的人体皮肤水合试验",
+      "publisher": "International Journal of Cosmetic Science",
+      "url": "https://onlinelibrary.wiley.com/doi/pdfdirect/10.1111/ics.12911",
+      "type": "clinical-trial",
+      "checkedAt": "2026-11-17"
+    },
+    {
+      "id": "DOW-SILICONE-ELASTOMER",
+      "title": "DOWSIL EL-9081：硅弹性体的 INCI 与流变、肤感用途",
+      "publisher": "Dow",
+      "url": "https://www.dow.com/en-us/pdp.dowsil-el-9081-silicone-elastomer-blend.4135305z.html",
+      "type": "technical-data",
+      "checkedAt": "2026-11-17"
+    },
+    {
+      "id": "JSTAGE-DIPOTASSIUM-GLYCYRRHIZATE",
+      "title": "甘草酸二钾对敏感皮肤刺激感的研究",
+      "publisher": "Journal of Society of Cosmetic Chemists of Japan",
+      "url": "https://www.jstage.jst.go.jp/article/sccj/50/4/50_334/_article/-char/en",
+      "type": "clinical-trial",
+      "checkedAt": "2026-11-17"
+    },
+    {
+      "id": "RIFM-METHYLDIHYDROJASMONATE",
+      "title": "二氢茉莉酮酸甲酯香料安全评估",
+      "publisher": "RIFM / Food and Chemical Toxicology",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/35447292/",
+      "type": "expert-review",
+      "checkedAt": "2026-11-17"
+    },
+    {
+      "id": "COSING-SODIUM-DNA",
+      "title": "CosIng：SODIUM DNA",
+      "publisher": "欧盟委员会",
+      "url": "https://ec.europa.eu/growth/tools-databases/cosing/details/79472",
+      "type": "regulatory-database",
+      "checkedAt": "2026-11-17"
+    },
+    {
+      "id": "EU-SCCNFP-SODIUM-RNA",
+      "title": "欧盟化妆品成分历史目录：SODIUM RNA",
+      "publisher": "SCCNFP",
+      "url": "https://ec.europa.eu/health/archive/ph_risk/committees/sccp/documents/out123cm_en.pdf#page=384",
+      "type": "regulatory-database",
+      "checkedAt": "2026-11-17"
+    },
+    {
+      "id": "PUBMED-BISABOLOL-2014",
+      "title": "α-红没药醇的皮肤炎症模型研究",
+      "publisher": "Life Sciences",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/24894548/",
+      "type": "preclinical-study",
+      "checkedAt": "2026-11-17"
+    },
+    {
+      "id": "PUBMED-BISABOLOL-2010",
+      "title": "含红没药醇润肤剂的疑似接触过敏病例",
+      "publisher": "Pediatric Dermatology",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/20199429/",
+      "type": "case-report",
+      "checkedAt": "2026-11-17"
+    },
+    {
+      "id": "RIFM-ETHYL-LINALOOL",
+      "title": "乙基芳樟醇香料安全评估",
+      "publisher": "RIFM / Food and Chemical Toxicology",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/41248700/",
+      "type": "expert-review",
+      "checkedAt": "2026-11-17"
+    },
+    {
+      "id": "DSM-PENTADECALACTONE",
+      "title": "Exaltolide：十五内酯的原料身份和麝香气味",
+      "publisher": "dsm-firmenich",
+      "url": "https://studio.dsm-firmenich.com/product/exaltolider-pe-941962",
+      "type": "technical-data",
+      "checkedAt": "2026-11-17"
+    },
+    {
+      "id": "CIR-HYALURONATES",
+      "title": "Safety Assessment of Hyaluronates as Used in Cosmetics",
+      "publisher": "Expert Panel for Cosmetic Ingredient Safety",
+      "url": "https://cir-safety.org/panelbook/safety-assessment-hyaluronates-used-cosmetics-0",
+      "type": "expert-review",
+      "checkedAt": "2026-11-17"
+    },
+    {
+      "id": "PMC-ACETYLATED-HA",
+      "title": "特定乙酰化透明质酸钠规格的体外研究与人体试验",
+      "publisher": "Journal of Cosmetic Dermatology",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9543187/",
+      "type": "clinical-trial",
+      "checkedAt": "2026-11-17"
+    },
+    {
+      "id": "CAS-SODIUM-COLANATE",
+      "title": "可拉酸钠的研发、原料功能及中国新原料备案背景",
+      "publisher": "中国科学报（中国科学院转载）",
+      "url": "https://www.cas.cn/cm/202611/t20261116_5124228.shtml",
+      "type": "institutional-report",
+      "checkedAt": "2026-11-17"
+    },
+    {
+      "id": "WIPO-COLANIC-ACID",
+      "title": "可拉酸盐及不同分子量规格的研发披露（WO2026001394A1）",
+      "publisher": "WIPO / PCT 申请人",
+      "url": "https://patents.google.com/patent/WO2026001394A1/en",
+      "type": "patent",
+      "checkedAt": "2026-11-17"
+    },
+    {
+      "id": "PUBMED-POMEGRANATE-2008",
+      "title": "标准化石榴果多酚提取物的体外研究",
+      "publisher": "Journal of Agricultural and Food Chemistry",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/18717570/",
+      "type": "preclinical-study",
+      "checkedAt": "2026-11-17"
+    },
+    {
+      "id": "PMC-GENTIANA-2017",
+      "title": "黄龙胆根提取物与皮肤脂质合成研究",
+      "publisher": "International Journal of Molecular Sciences",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5578200/",
+      "type": "clinical-trial",
+      "checkedAt": "2026-11-17"
+    },
+    {
+      "id": "RIFM-HEXENOL",
+      "title": "3-己烯-1-醇香料评估（包含异构体区分）",
+      "publisher": "RIFM / Food and Chemical Toxicology",
+      "url": "https://fragrancematerialsafetyresource.elsevier.com/sites/default/files/544-12-7.pdf",
+      "type": "expert-review",
+      "checkedAt": "2026-11-17"
+    },
+    {
+      "id": "EU-SCCS-BUTYL-ACETATE",
+      "title": "化妆品中潜在溶剂示例：乙酸丁酯",
+      "publisher": "SCCS / 欧盟委员会",
+      "url": "https://ec.europa.eu/health/scientific_committees/opinions_layman/products-resembling-food/en/figtableboxes/5.htm",
+      "type": "opinion",
+      "checkedAt": "2026-11-17"
+    },
+    {
+      "id": "IFRA-FRAGRANCE-GLOSSARY",
+      "title": "IFRA 香料原料词汇表：乙酸丁酯等",
+      "publisher": "IFRA",
+      "url": "https://ifrafragrance.org/docs/default-source/glossary/ifra-fragrance-ingredient-glossary---april-2020.pdf?sfvrsn=7eafe0a9_2",
+      "type": "technical-data",
+      "checkedAt": "2026-11-17"
     }
   ]
 }
