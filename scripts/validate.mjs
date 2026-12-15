@@ -1,6 +1,9 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { pinyinInitialsById } from '../js/pinyin.js';
+import { evidenceLabels, orderedCategories, referencedSources, safetyFields, sortIngredients, sourceLabels } from '../js/config.js';
+import { filterIngredients, prepareIngredients } from '../js/search.js';
+import { backgroundIds, functions, publishers } from './vocabulary.mjs';
 
 const root = process.cwd();
 const failures = [];
@@ -23,14 +26,108 @@ const dataPath = path.join(root, 'data', 'ingredients.json');
 const data = JSON.parse(fs.readFileSync(dataPath, 'utf8'));
 const ingredients = data.ingredients;
 const sourceData = JSON.parse(fs.readFileSync(path.join(root, 'data', 'sources.json'), 'utf8'));
-const sourceIds = new Set();
-for (const source of sourceData.sources || []) {
-  if (!source.id?.trim()) fail('来源缺少 id。');
-  if (sourceIds.has(source.id)) fail(`重复来源 id：${source.id}`);
-  sourceIds.add(source.id);
-  if (!/^https:\/\//.test(source.url || '')) fail(`${source.id} 的链接必须使用 HTTPS。`);
-  if (!/^\d{4}-\d{2}-\d{2}$/.test(source.checkedAt || '')) fail(`${source.id} 缺少有效 checkedAt。`);
+const sourceById = new Map(sourceData.sources.map((source) => [source.id, source]));
+const sourceIds = new Set(sourceById.keys());
+const today = new Intl.DateTimeFormat('sv-SE', { timeZone: 'Asia/Singapore' }).format(new Date());
+const warnings = [];
+const hasText = (value) => typeof value === 'string' && value.trim().length > 0;
+const strings = (list) => Array.isArray(list) && list.every(hasText);
+const unique = (values) => new Set(values).size === values.length;
+const validDate = (date) => /^\d{4}-\d{2}-\d{2}$/.test(date) && Number.isFinite(Date.parse(date))
+  && new Date(date).toISOString().slice(0, 10) === date;
+
+if (!validDate(data.updatedAt) || !validDate(sourceData.updatedAt)) fail('数据文件 updatedAt 无效。');
+if (sourceIds.size !== sourceData.sources.length) fail('来源 id 重复。');
+for (const source of sourceData.sources) {
+  if (!hasText(source.id) || !hasText(source.title)) fail('来源缺少 id 或标题。');
+  if (!Object.hasOwn(sourceLabels, source.type)) fail(`${source.id} 未知来源类型 ${source.type}`);
+  if (!publishers.has(source.publisher)) fail(`${source.id} 未知出版机构 ${source.publisher}`);
+  if (!/^https:\/\//.test(source.url) || !URL.canParse(source.url) || new URL(source.url).protocol !== 'https:') fail(`${source.id} 链接须为 HTTPS。`);
+  if (!validDate(source.checkedAt)) fail(`${source.id} 的 checkedAt 无效。`);
 }
+
+function validateRefs(label, refs, { optional = false, overview = false } = {}) {
+  if (!strings(refs) || !unique(refs) || (!optional && !refs.length)) {
+    fail(`${label} 来源缺失、格式错误或重复。`);
+    return;
+  }
+  for (const id of refs) {
+    if (!sourceIds.has(id)) fail(`${label} 引用未定义来源 ${id}`);
+    if (!overview && backgroundIds.has(id)) fail(`${label} 不得将通用目录 ${id} 作为单项依据。`);
+  }
+}
+
+function checkRegulation(id, reg) {
+  if (typeof reg !== 'object' || !hasText(reg.summary) || !hasText(reg.jurisdiction) || !hasText(reg.status) || !validDate(reg.checkedAt)) {
+    fail(`${id} 法规缺少适用法域、状态、说明或有效核对日期。`);
+    return;
+  }
+  validateRefs(id + ' 法规', reg.sourceIds);
+  if (reg.reviewOn && (!validDate(reg.reviewOn) || !reg.summary?.includes(reg.reviewOn))) {
+    fail(`${id} 法规复核日期无效或与正文不符。`);
+  }
+  // 只对仍待执行的期限提醒，避免把已结束的历史过渡期当作新问题。
+  const dates = new Set(reg.reviewOn ? [reg.reviewOn] : []);
+  for (const part of (reg.summary || '').split(/[，。；]/)) {
+    if (/已于|已结束|已生效|已实施|已适用/.test(part)) continue;
+    if (/过渡|截止|到期|将于|不得继续|起适用|之后适用|可继续|自.+生效|不得新投放/.test(part)) {
+      for (const [date] of part.matchAll(/\d{4}-\d{2}-\d{2}/g)) {
+        // 核对时已经生效的禁令属于历史事实，仍写成过渡或将来时的期限照常提醒。
+        if (date <= reg.checkedAt && /起不得/.test(part) && !/过渡|将于|到期/.test(part)) continue;
+        dates.add(date);
+      }
+    }
+  }
+  for (const date of dates) {
+    if (!validDate(date)) fail(`${id} 无效的法规期限 ${date}`);
+    const days = (Date.parse(date) - Date.parse(today)) / 86400000;
+    if (days <= 183) warnings.push(`${id} 法规期限 ${date} ${days <= 0 ? '已到，请复核表述' : '将在半年内到达'}。`);
+  }
+}
+
+function checkEvidence(id, evidence) {
+  const { scope, level, summary, sourceIds: refs } = evidence || {};
+  if (!Object.hasOwn(evidenceLabels, scope) || !Object.hasOwn(evidenceLabels[scope], level) || !hasText(summary)) {
+    fail(`${id} 证据范围、等级或说明有误。`);
+  }
+  validateRefs(id + ' 结论', refs, { optional: scope === 'background' });
+  if (!strings(refs)) return;
+  if (scope === 'background' && (refs.length || level !== 'insufficient')) fail(`${id} 背景条目不得标示为已有单项证据。`);
+  const types = refs.map((ref) => sourceById.get(ref)?.type);
+  if (scope === 'regulation' && !types.some((type) => /^regulat(ion|ory-(guidance|record|review))$/.test(type))) {
+    fail(`${id} 监管结论缺少法规或监管资料。`);
+  }
+  if (scope === 'efficacy' && ['strong', 'moderate'].includes(level)
+    && !types.some((type) => ['clinical-trial', 'randomized-trial', 'systematic-review', 'human-experimental-study'].includes(type))) {
+    fail(`${id} 较高等级的功效结论缺少人体研究或系统综述。`);
+  }
+}
+
+function checkSafety(item) {
+  const { id, safetyProfile: profile } = item;
+  if (!profile) return fail(`${id} 缺少安全资料。`);
+  const map = profile.sourceIds ?? {};
+  if (typeof map !== 'object' || Array.isArray(map) || Object.keys(map).some((k) => !Object.hasOwn(safetyFields, k))) {
+    fail(`${id} 的安全引文映射无效。`);
+  }
+  for (const [key, name] of Object.entries(safetyFields)) {
+    const value = profile[key];
+    if (key === 'specialPopulations' ? !strings(value) : value !== null && !hasText(value)) {
+      fail(`${id} 的${name}字段格式错误。`);
+    }
+    if (value?.length) validateRefs(id + ' ' + name, map[key]);
+    else if (map[key] !== undefined) fail(`${id} 的${name}为空，不能挂载来源。`);
+  }
+  const content = [item.summary, item.cautions, item.regulation?.summary].join(' ');
+  for (const [key, pattern] of [
+    ['irritationPotential', /刺激潜力|刺激性取决于|引起刺激|出现刺激|刺痛|灼痛|刺激或干燥/],
+    ['sensitization', /致敏|过敏|接触性皮炎/],
+    ['specialPopulations', /备孕|孕期|孕妇|婴儿|儿童|哺乳/],
+  ]) {
+    if (pattern.test(content) && !profile[key]?.length) warnings.push(`${id} 正文提到${safetyFields[key]}，请核对结构化字段。`);
+  }
+}
+
 const expectedReportSourceIds = [
   ...Array.from({ length: 15 }, (_, index) => `EU-${String(index + 1).padStart(2, '0')}`),
   ...Array.from({ length: 13 }, (_, index) => `US-${String(index + 1).padStart(2, '0')}`),
@@ -38,107 +135,113 @@ const expectedReportSourceIds = [
 ];
 for (const reportId of expectedReportSourceIds) {
   const sourceId = sourceData.reportSourceMap?.[reportId];
-  if (!sourceId) fail(`F07 缺少审查报告来源映射：${reportId}`);
-  else if (!sourceIds.has(sourceId)) fail(`F07 的 ${reportId} 映射到未定义来源：${sourceId}`);
+  if (!sourceId) fail(`缺少审查报告来源映射：${reportId}`);
+  else if (!sourceIds.has(sourceId)) fail(`${reportId} 映射到未定义来源：${sourceId}`);
 }
 for (const reportId of Object.keys(sourceData.reportSourceMap || {})) {
-  if (!expectedReportSourceIds.includes(reportId)) fail(`F07 存在未知审查报告来源编号：${reportId}`);
+  if (!expectedReportSourceIds.includes(reportId)) fail(`存在未知审查报告来源编号：${reportId}`);
 }
-const allowedCategories = new Set(['moisture', 'whitening', 'antiaging', 'acne', 'repair', 'sunscreen', 'cleanse', 'safety', 'base']);
 
-if (!Array.isArray(ingredients)) fail('ingredients 必须是数组。');
-if (ingredients.length !== data.expectedCount) fail(`成分数量 ${ingredients.length} 与 expectedCount ${data.expectedCount} 不一致。`);
-if (data.schemaVersion !== 2) fail('任务 E 要求使用 schemaVersion 2。');
-if (!data.categoryMetadata || Object.keys(data.categoryMetadata).length !== allowedCategories.size) fail('缺少九类分类元数据。');
+const indexHtml = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
+const categories = orderedCategories(data.categoryMetadata);
+const allowedCategories = new Set(categories.map(({ id }) => id));
+const htmlIds = new Set([...indexHtml.matchAll(/\sid="([^"]+)"/g)].map((match) => match[1]));
+if (!categories.length || !unique(categories.map(({ order }) => order))) fail('分类为空或顺序重复。');
+for (const { id, icon, title, label, order, quickTitle, examples, description } of categories) {
+  if (!/^[a-z]+$/.test(id) || htmlIds.has(id) || !Number.isInteger(order)
+    || ![icon, title, label, quickTitle, examples, description].every(hasText)) fail(`分类配置无效 ${id}`);
+}
+if (!Array.isArray(ingredients) || !ingredients.length) throw new Error('缺少成分列表。');
+if (ingredients.length !== data.expectedCount) fail('实际成分数与 expectedCount 不一致。');
+if (data.schemaVersion !== 2) fail('成分库需要 schemaVersion 2。');
 
+const editorial = /同\s*\d+\.\d+|页面承认|原页面|原说法|应写|应补|应改|应删除|删除[“"]|医生应|方向合理|建议(?:改|补|删|写)|若保留需|同一卡片内需/;
+const fragments = /^(acid|oil|sodium|glycol|sulfate|glucoside|chloride|lauryl|laureth|distearate)$/i;
 const ids = new Set();
 const names = new Set();
 const inciNames = new Set();
-for (const [index, item] of ingredients.entries()) {
-  const label = `第 ${index + 1} 条`;
-  for (const field of ['id', 'inci', 'nameZh', 'aliases', 'categories', 'functions', 'summary', 'evidence', 'regulation', 'cautions', 'updatedAt']) {
-    if (!Object.hasOwn(item, field)) fail(`${label} 缺少 schema 字段：${field}`);
+for (const item of ingredients) {
+  const { id, nameZh, inci, aliases, targetSection } = item;
+  if (!/^[a-z]+-\d{3}$/.test(id) || ids.has(id)) fail(`不合法或重复的成分 ID ${id}`);
+  ids.add(id);
+  if (!hasText(nameZh) || names.has(nameZh)) fail(`${id} 中文名为空或重复。`);
+  names.add(nameZh);
+  if (inci !== null) {
+    if (!hasText(inci) || inciNames.has(inci.trim().toLowerCase())) fail(`${id} INCI 为空或重复，未确认时请用 null。`);
+    else inciNames.add(inci.trim().toLowerCase());
   }
-  if (!/^[a-z]+-\d{3}$/.test(item.id || '')) fail(`${label} 的 id 不符合稳定格式：${item.id}`);
-  if (ids.has(item.id)) fail(`重复 id：${item.id}`);
-  ids.add(item.id);
-  if (!item.nameZh?.trim()) fail(`${label} 缺少 nameZh。`);
-  if (names.has(item.nameZh)) fail(`重复中文名：${item.nameZh}`);
-  names.add(item.nameZh);
-  if (item.inci !== null && typeof item.inci !== 'string') fail(`${item.id} 的 inci 必须是字符串或 null。`);
-  if (typeof item.inci === 'string') {
-    if (!item.inci.trim()) fail(`${item.id} 的 inci 不得是空字符串；未确认时使用 null。`);
-    const normalizedInci = item.inci.trim().toLowerCase();
-    if (inciNames.has(normalizedInci)) fail(`重复 INCI：${item.inci}`);
-    inciNames.add(normalizedInci);
+  if (!strings(aliases) || !unique(aliases.map((v) => v.normalize('NFKC').trim().toLowerCase())) || aliases.some((v) => fragments.test(v.trim()))) {
+    fail(`${id} 别名重复、为空或只包含英文碎片。`);
   }
-  if (!Array.isArray(item.aliases)) fail(`${item.id} 的 aliases 必须是数组。`);
-  if (!Array.isArray(item.categories) || !item.categories.length) fail(`${item.id} 缺少 categories。`);
-  for (const category of item.categories || []) {
-    if (!allowedCategories.has(category)) fail(`${item.id} 使用未知分类：${category}`);
+  if (!strings(item.categories) || !unique(item.categories) || !item.categories.includes(targetSection)
+    || item.categories.some((c) => !allowedCategories.has(c))) fail(`${id} 分类无效、重复或主分类不在分类列表中。`);
+  if (!strings(item.functions) || !item.functions.length || !unique(item.functions)
+    || item.functions.some((v) => !functions.has(v))) fail(`${id} 配方用途不在受控词表或重复。`);
+  if (!hasText(item.summary) || !strings(item.cautions)) fail(`${id} 说明或注意事项格式无效。`);
+  if (editorial.test([item.summary, item.evidence?.summary, item.regulation?.summary, item.cautions].join(' '))) {
+    fail(`${id} 含审校批注或编辑指令。`);
   }
-  if (!item.categories?.includes(item.targetSection)) fail(`${item.id} 的 targetSection 不在 categories 中。`);
-  if (!item.summary?.trim()) fail(`${item.id} 缺少 summary。`);
-  if (!Array.isArray(item.functions) || !item.functions.length || item.functions.some((value) => typeof value !== 'string' || !value.trim())) fail(`${item.id} 的 functions 必须是非空字符串数组。`);
-  if (!Array.isArray(item.cautions) || item.cautions.some((value) => typeof value !== 'string' || !value.trim())) fail(`${item.id} 的 cautions 必须是字符串数组。`);
-  if ('legacyRisk' in item) fail(`${item.id} 仍保留单一风险总分。`);
-  if ('pinyinInitials' in item) fail(`${item.id} 仍保留手工拼音字段。`);
-  if (!item.safetyProfile || !Object.hasOwn(item.safetyProfile, 'irritationPotential') || !Object.hasOwn(item.safetyProfile, 'sensitization')) {
-    fail(`${item.id} 缺少刺激或致敏维度。`);
-  }
-  if (!Array.isArray(item.safetyProfile?.specialPopulations)) fail(`${item.id} 的特殊人群字段必须是数组。`);
-  if (!/^\d{4}-\d{2}-\d{2}$/.test(item.updatedAt || '')) fail(`${item.id} 的 updatedAt 格式无效。`);
-  if (!item.evidence) fail(`${item.id} 缺少证据等级。`);
-  if (!['strong', 'moderate', 'limited', 'insufficient'].includes(item.evidence?.level)) fail(`${item.id} 的证据等级无效。`);
-  if (!item.evidence?.summary?.trim()) fail(`${item.id} 的 evidence.summary 为空。`);
-  if (!Array.isArray(item.evidence?.sourceIds) || !item.evidence.sourceIds.length) fail(`${item.id} 的证据结论缺少来源。`);
-  for (const sourceId of item.evidence?.sourceIds || []) {
-    if (!sourceIds.has(sourceId)) fail(`${item.id} 引用未定义来源：${sourceId}`);
-  }
-  if (item.regulation) {
-    if (!Array.isArray(item.regulation.sourceIds) || !item.regulation.sourceIds.length) fail(`${item.id} 的法规结论缺少来源。`);
-    if (!/^\d{4}-\d{2}-\d{2}$/.test(item.regulation.checkedAt || '')) fail(`${item.id} 的法规结论缺少有效 checkedAt。`);
-    for (const sourceId of item.regulation.sourceIds || []) {
-      if (!sourceIds.has(sourceId)) fail(`${item.id} 的法规结论引用未定义来源：${sourceId}`);
-    }
-  }
+  if ('legacyRisk' in item || 'pinyinInitials' in item) fail(`${id} 仍保留旧风险总分或手写拼音。`);
+  if (!validDate(item.updatedAt) || item.updatedAt > data.updatedAt) fail(`${id} 条目更新日期无效或晚于成分库日期。`);
+  checkEvidence(id, item.evidence);
+  if (item.evidence?.scope === 'regulation' && !item.regulation) fail(`${id} 监管结论缺少结构化法规记录。`);
+  if (item.regulation !== null && (!item.regulation || typeof item.regulation !== 'object')) fail(`${id} 缺少 regulation，没有结论时填 null。`);
+  else if (item.regulation) checkRegulation(id, item.regulation);
+  checkSafety(item);
 }
 
 if (Object.keys(pinyinInitialsById).length !== ingredients.length) fail('构建期拼音索引数量与成分数量不一致。');
 for (const id of ids) {
   if (!pinyinInitialsById[id]?.trim()) fail(`${id} 缺少构建期拼音索引。`);
 }
-for (const guides of Object.values(data.categoryGuides || {})) {
+for (const [id, guides] of Object.entries(data.categoryGuides)) {
+  if (!allowedCategories.has(id)) fail(`指南所属分类不存在 ${id}`);
   for (const guide of guides) {
-    if (!guide.title?.trim() || !Array.isArray(guide.paragraphs) || !guide.paragraphs.length) fail('分类指南缺少标题或正文。');
-    for (const sourceId of guide.sourceIds || []) {
-      if (!sourceIds.has(sourceId)) fail(`分类指南引用未定义来源：${sourceId}`);
-    }
+    if (!hasText(guide.title) || !strings(guide.paragraphs) || !guide.paragraphs.length) fail(`${id} 指南标题或正文无效。`);
+    validateRefs(guide.title, guide.sourceIds);
   }
 }
 
-const categoryCounts = Object.fromEntries([...allowedCategories].map((category) => [category, ingredients.filter((item) => item.categories.includes(category)).length]));
-if (categoryCounts.sunscreen !== 11) fail(`防晒多标签计数应为 11，实际为 ${categoryCounts.sunscreen}。`);
-if (categoryCounts.safety !== 12) fail(`安全多标签计数应为 12，实际为 ${categoryCounts.safety}。`);
-
-const searchMatches = (query, id) => ingredients.some((item) => {
-  const searchText = [item.nameZh, item.inci, ...item.aliases, item.summary].filter(Boolean).join(' ').toLowerCase();
-  return item.id === id && (searchText.includes(query) || (pinyinInitialsById[item.id] || '').split(' ').some((value) => value.startsWith(query)));
-});
-if (!searchMatches('yxa', 'whitening-001')) fail('拼音搜索 yxa 未命中烟酰胺记录。');
-if (!searchMatches('tmzs', 'moisture-001')) fail('拼音搜索 tmzs 未命中透明质酸记录。');
-for (const item of ingredients) {
-  if (!searchMatches(item.nameZh.toLowerCase(), item.id)) fail(`${item.id} 无法用中文名搜索。`);
-  if (!item.targetSection || !allowedCategories.has(item.targetSection)) fail(`${item.id} 的深链接没有有效目标分类。`);
-  if (!/^#ingredient\/[a-z]+-\d{3}$/.test(`#ingredient/${item.id}`)) fail(`${item.id} 无法生成稳定深链接。`);
+const overviewIds = [...indexHtml.matchAll(/data-source-ids="([^"]*)"/g)].flatMap((m) => m[1].trim().split(/\s+/));
+validateRefs('首页', [...new Set(overviewIds)], { overview: true });
+if ([...backgroundIds].some((id) => !overviewIds.includes(id))) fail('首页背景资料缺少通用目录。');
+const historical = new Set(Object.values(sourceData.reportSourceMap));
+const categoryCounts = {};
+if (!failures.length) {
+  const used = referencedSources(data, overviewIds);
+  for (const id of sourceIds) {
+    if (!used.has(id) && !historical.has(id)) fail(`孤立来源 ${id}`);
+  }
+  console.log(`页面引用 ${used.size} 条来源，另有 ${sourceIds.size - used.size} 条仅用于历史报告。`);
+  const prepared = prepareIngredients(ingredients, data.categoryMetadata);
+  const search = (q, options) => filterIngredients(prepared, q, options).map((item) => item.id);
+  for (const { id, label } of categories) {
+    const members = ingredients.filter((item) => item.categories.includes(id));
+    categoryCounts[id] = members.length;
+    const found = new Set(search(label));
+    if (!members.length || members.some((item) => !found.has(item.id))) fail(`分类 ${id} 为空或无法完整检索。`);
+  }
+  if (Object.values(categoryCounts).reduce((n, x) => n + x, 0) !== ingredients.reduce((n, x) => n + x.categories.length, 0)) {
+    fail('分类展示数与条目标签总数不符。');
+  }
+  for (const item of ingredients) {
+    for (const query of [item.nameZh, item.inci].filter(Boolean)) {
+      if (!search(query).includes(item.id)) fail(`${item.id} 无法按名称检索 ${query}`);
+    }
+  }
+  for (const [query, id] of [['yxa', 'whitening-001'], ['tmzs', 'moisture-001'], ['yhx', 'safety-002'],
+    ['jejjgyw', 'cleanse-007'], ['VC', 'whitening-002'], ['sodium lauryl sulfate', 'cleanse-001']]) {
+    if (search(query)[0] !== id) fail(`${query} 的第一条结果应为 ${id}`);
+  }
+  if (search('   ').length || search('EGF').includes('repair-004') || search('txc').includes('whitening-012')
+    || search('vc').includes('cleanse-014') || search('vc').includes('base-003')) fail('空检索、短缩写或默认摘要隔离失效。');
+  if (!search('防腐剂').includes('safety-008') || !search('EGF', { includeSummary: true }).includes('repair-004')) {
+    fail('功能检索或可选说明检索失效。');
+  }
+  const sorted = sortIngredients(ingredients, data.categoryMetadata);
+  const orders = sorted.map((item) => data.categoryMetadata[item.targetSection].order);
+  if (orders.some((value, i) => i && value < orders[i - 1])) fail('总表未按主分类顺序排列。');
 }
-
-const categoryIndex = Object.fromEntries([...allowedCategories].map((category, index) => [category, index]));
-const sorted = [...ingredients].sort((a, b) => {
-  const categoryDifference = (categoryIndex[a.categories[0]] ?? 99) - (categoryIndex[b.categories[0]] ?? 99);
-  return categoryDifference || a.nameZh.localeCompare(b.nameZh, 'zh-CN');
-});
-if (sorted[0]?.categories[0] !== 'moisture') fail('分类排序未将保湿分类置于首位。');
 
 for (const htmlFile of ['index.html', 'about.html', '404.html']) {
   const html = fs.readFileSync(path.join(root, htmlFile), 'utf8');
@@ -152,26 +255,26 @@ for (const htmlFile of ['index.html', 'about.html', '404.html']) {
   }
 }
 
-const indexHtml = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
-if (/\sstyle=["']/i.test(indexHtml)) fail('F04 要求 index.html 不再保留内联 style。');
-if (!indexHtml.includes('id="overviewIngredientCount">—</div>')) fail('首页成分总数应使用加载前占位符。');
-if (!indexHtml.includes('id="overviewEvidenceCount">—</div>')) fail('首页证据分级数量应由数据动态生成。');
-if (!indexHtml.includes('id="overviewSourceCount">—</div>')) fail('首页可靠来源数量应由数据动态生成。');
-if (!indexHtml.includes('./data/ingredients.json') && !fs.readFileSync(path.join(root, 'js', 'app.js'), 'utf8').includes("fetch('./data/ingredients.json')")) {
-  fail('页面未使用相对路径加载 ingredients.json。');
+if (/\sstyle=["']/i.test(indexHtml)) fail('首页不应使用内联样式。');
+if (/href=["']https?:|data-category-ingredients=|class="accordion-item/.test(indexHtml)) fail('首页含硬编码外链、分类或成分详情。');
+if (!htmlIds.has('quickNav') || !indexHtml.includes('id="overviewUpdatedAt">—')) fail('首页缺少动态分类或日期挂载点。');
+for (const name of ['Ingredient', 'Category', 'Evidence', 'Source']) {
+  if (!indexHtml.includes(`id="overview${name}Count">—`)) fail(`首页统计 ${name} 应由数据生成。`);
 }
-if (!fs.readFileSync(path.join(root, 'js', 'app.js'), 'utf8').includes("fetch('./data/sources.json')")) fail('页面未加载 sources.json。');
-if ((indexHtml.match(/data-category-ingredients=/g) || []).length !== allowedCategories.size) fail('九个分类未全部改为数据挂载点。');
-if (indexHtml.includes('class="accordion-item')) fail('index.html 仍含手写成分详情，单一数据源尚未落地。');
+const appJs = fs.readFileSync(path.join(root, 'js', 'app.js'), 'utf8');
+for (const file of ['ingredients', 'sources']) {
+  if (!appJs.includes(`./data/${file}.json`)) fail(`页面未按相对路径加载 ${file}.json。`);
+}
 if (!indexHtml.includes('<script type="module" src="./js/app.js"></script>')) fail('页面脚本未使用模块化入口。');
 const preCommitHook = fs.readFileSync(path.join(root, '.githooks', 'pre-commit'), 'utf8');
-if (!preCommitHook.includes('npm run validate')) fail('F03 的提交前钩子未执行 npm run validate。');
+if (!preCommitHook.includes('npm run validate')) fail('提交前钩子未执行 npm run validate。');
 
 for (const jsFile of ['js/app.js', 'js/render.js', 'js/search.js']) {
   const source = fs.readFileSync(path.join(root, jsFile), 'utf8');
   if (/\.innerHTML\b/.test(source)) fail(`${jsFile} 仍使用 innerHTML。`);
 }
 
+const publishedContent = [indexHtml, JSON.stringify(data)].join('\n');
 const prohibitedClaims = [
   '孕妇绝对禁用', 'SPF30 = 延长30倍晒伤时间', 'α-熊果苷效果是β-熊果苷的15倍',
   '抑制能力是曲酸的22倍、熊果苷的100倍', '浓度越高效果越好（30%浓度',
@@ -179,7 +282,7 @@ const prohibitedClaims = [
   '淋洗与驻留类已限用', 'SCCS 评估中、拟限制', '新型温和防腐剂，安全性高',
 ];
 for (const claim of prohibitedClaims) {
-  if (indexHtml.includes(claim) || JSON.stringify(data).includes(claim)) fail(`仍存在已驳回或过度断言：${claim}`);
+  if (publishedContent.includes(claim)) fail(`仍存在已驳回或过度断言：${claim}`);
 }
 
 const prohibitedWording = [
@@ -188,41 +291,37 @@ const prohibitedWording = [
   '同等抗老', '完全洗净', '无体内蓄积', '100%会灼伤', '100% 会灼伤', '同款核心',
 ];
 for (const wording of prohibitedWording) {
-  if (indexHtml.includes(wording) || JSON.stringify(data).includes(wording)) fail(`任务 C 仍存在禁用措辞：${wording}`);
+  if (publishedContent.includes(wording)) fail(`仍存在禁用措辞：${wording}`);
 }
 
-if (ingredients.some((item) => !item.evidence?.sourceIds?.length)) fail('任务 C04 要求全部成分完成证据分级并关联来源。');
-const renderJs = fs.readFileSync(path.join(root, 'js', 'render.js'), 'utf8');
-if (!renderJs.includes('renderSafetyProfile') || !renderJs.includes('appendSourceLinks')) fail('任务 C06 缺少风险维度与来源的运行时渲染。');
-const requiredTaskDText = [
+const requiredGuideText = [
   '常见机制之一', '不是按分子量截断的二元开关', '叠加可能增加刺激',
   '保湿、肤感或光学提亮可能即时或数天可见', '严重眼唇舌肿胀',
   '人体研究常受混合暴露', '2 mg/cm²', '双指法', '至少每2小时补涂', '6个月以下婴儿',
 ];
-const publishedContent = `${indexHtml}\n${JSON.stringify(data)}`;
-for (const text of requiredTaskDText) {
-  if (!publishedContent.includes(text)) fail(`任务 D 页面描述缺少：${text}`);
+for (const text of requiredGuideText) {
+  if (!publishedContent.includes(text)) fail(`科普页面描述缺少：${text}`);
 }
-if (indexHtml.includes('<tr><td>VC</td><td>苯甲酸钠</td>')) fail('任务 D03 要求删除 VC 与苯甲酸钠的通用禁配行。');
+if (indexHtml.includes('<tr><td>VC</td><td>苯甲酸钠</td>')) fail('不得添加 VC 与苯甲酸钠的通用禁配行。');
 
-const requiredTaskASources = [
+const regulatorySources = [
   'EU-2024-996', 'EU-2022-1176', 'FDA-SUNSCREEN-ORDER',
   'EU-MIT-2017', 'EU-MCI-MI-2014', 'EU-PARABENS-2014', 'EU-FRAGRANCE-2023', 'EU-FORMALDEHYDE-2022',
   'EU-REACH-2024-1328', 'EU-ZPT-2021', 'EU-COSMETICS-CONSOLIDATED-2026',
   'FDA-DANDRUFF-M032', 'FDA-KETOCONAZOLE-NDA', 'NY-1-4-DIOXANE', 'FDA-HQ-OTC-2022', 'EU-BHT-2022',
   'EU-ETHYL-LAUROYL-2016', 'FDA-AHA', 'FDA-SALICYLIC-ACNE',
 ];
-for (const sourceId of requiredTaskASources) {
-  if (!sourceIds.has(sourceId)) fail(`任务 A 缺少必要来源：${sourceId}`);
+for (const sourceId of regulatorySources) {
+  if (!sourceIds.has(sourceId)) fail(`缺少必要监管来源：${sourceId}`);
 }
 
-const requiredTaskBSources = [
+const researchSources = [
   'PUBMED-NIACINAMIDE-2002', 'PUBMED-PHENYLETHYL-2013', 'PUBMED-HPR-COMBO-2015',
   'PUBMED-PLANT-ANTIAGING-2025', 'PUBMED-GROWTH-FACTOR-2023', 'PUBMED-MINERAL-UV-2016',
   'PUBMED-UVA-FILTERS-2010', 'PUBMED-PAPAIN-2015', 'FDA-KETOCONAZOLE-2-RX',
 ];
-for (const sourceId of requiredTaskBSources) {
-  if (!sourceIds.has(sourceId)) fail(`任务 B 缺少必要来源：${sourceId}`);
+for (const sourceId of researchSources) {
+  if (!sourceIds.has(sourceId)) fail(`缺少必要研究来源：${sourceId}`);
 }
 
 const requiredSunscreenSources = [
@@ -234,20 +333,23 @@ for (const sourceId of requiredSunscreenSources) {
 }
 
 const ingredientById = new Map(ingredients.map((item) => [item.id, item]));
-const taskBIdentityChecks = [
+const identityChecks = [
+  ['antiaging-004', '二裂酵母', '酵母提取物不得使用二裂酵母作为别名'],
   ['repair-004', 'EGF', '寡肽-1不得把EGF保留为搜索别名'],
   ['whitening-012', 'TXC', '双-二乙氧基二甘醇环己烷条目不得保留TXC错误别名'],
   ['whitening-012', '传明酸酯', '双-二乙氧基二甘醇环己烷条目不得保留传明酸酯错误别名'],
   ['base-019', '甜橙油', '酸橙果皮油不得保留甜橙油错误别名'],
   ['cleanse-006', '氨基酸洁面', 'SCI组合条目不得用氨基酸洁面概括'],
 ];
-for (const [id, alias, message] of taskBIdentityChecks) {
-  if (ingredientById.get(id)?.aliases?.includes(alias)) fail(message);
+for (const [id, alias, message] of identityChecks) {
+  const list = ingredientById.get(id)?.aliases;
+  if (strings(list) && list.some((v) => v.toLowerCase() === alias.toLowerCase())) fail(message);
 }
-if ('legacyRisk' in ingredientById.get('safety-004')) fail('Parabens不得继续保留整族风险标签。');
+
 if (ingredientById.get('antiaging-009')?.functions?.includes('抗老')) fail('植醇不得把抗老保留为已确认配方功能。');
 if (ingredientById.get('antiaging-012')?.evidence?.level !== 'insufficient') fail('三叶鬼针草提取物应标为独立证据不足。');
 
+warnings.forEach((message) => console.warn(`提醒：${message}`));
 if (failures.length) {
   console.error('校验失败：');
   failures.forEach((message) => console.error(`- ${message}`));

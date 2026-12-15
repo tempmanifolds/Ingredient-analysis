@@ -13,21 +13,12 @@
 <!-- Header -->
 <header class="header">
   <h1>护肤品成分分析</h1>
-  <p>覆盖九大类成分的配方作用、人体证据、使用注意与分法域监管状态</p>
+  <p>了解护肤品成分的配方作用、人体证据、使用注意与分法域监管状态</p>
 </header>
 
 <!-- Nav -->
 <nav class="nav" id="nav">
   <a href="#overview" class="active" data-tab="overview">📋 总览</a>
-  <a href="#moisture" data-tab="moisture">💧 保湿</a>
-  <a href="#whitening" data-tab="whitening">✨ 美白</a>
-  <a href="#antiaging" data-tab="antiaging">⏳ 抗老</a>
-  <a href="#acne" data-tab="acne">🔬 祛痘</a>
-  <a href="#repair" data-tab="repair">🛡 修复</a>
-  <a href="#sunscreen" data-tab="sunscreen">☀ 防晒</a>
-  <a href="#cleanse" data-tab="cleanse">🚿 洗护</a>
-  <a href="#safety" data-tab="safety">⚠ 安全</a>
-  <a href="#base" data-tab="base">🔧 基础</a>
   <a href="#all" data-tab="all">📋 全部</a>
 </nav>
 
@@ -37,48 +28,41 @@
 <!-- ==================== OVERVIEW ==================== -->
 <section class="section active" id="overview">
   <div class="search-box">
-    <input type="text" id="searchInput" placeholder="搜索成分名称 (支持拼音首字母，如 yxa → 烟酰胺、tmzs → 透明质酸)" disabled aria-label="搜索护肤品成分" autocomplete="off">
-    <svg class="search-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+    <input type="text" id="searchInput" placeholder="搜索成分、分类、功能或拼音首字母" disabled aria-label="搜索护肤品成分" autocomplete="off">
+    <svg class="search-icon" aria-hidden="true" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
   </div>
 
+  <label class="search-option"><input type="checkbox" id="searchSummary"> 同时搜索说明文字</label>
   <div id="searchResults" hidden>
-    <h3 class="search-results-title">搜索结果</h3>
+    <h3 class="search-results-title" id="searchCount" aria-live="polite">搜索结果</h3>
     <div id="searchResultList"></div>
+    <button type="button" class="show-more" id="showAllResults" hidden>展开全部</button>
   </div>
 
   <div id="overviewContent">
     <div class="stats">
       <div class="stat-card"><div class="num" id="overviewIngredientCount">—</div><div class="label">收录成分</div></div>
-      <div class="stat-card"><div class="num">9</div><div class="label">功能分类</div></div>
-      <div class="stat-card"><div class="num" id="overviewEvidenceCount">—</div><div class="label">已核验证据条目</div></div>
-      <div class="stat-card"><div class="num" id="overviewSourceCount">—</div><div class="label">可靠来源</div></div>
+      <div class="stat-card"><div class="num" id="overviewCategoryCount">—</div><div class="label">功能分类</div></div>
+      <div class="stat-card"><div class="num" id="overviewEvidenceCount">—</div><div class="label">有结论来源的条目</div></div>
+      <div class="stat-card"><div class="num" id="overviewSourceCount">—</div><div class="label">实际引用来源</div></div>
     </div>
 
-    <div class="quick-nav">
-      <a class="quick-nav-card" href="#moisture" data-tab="moisture"><div class="emoji">💧</div><div class="title">保湿成分</div><div class="desc">透明质酸 · 甘油 · 神经酰胺 · 角鲨烷</div></a>
-      <a class="quick-nav-card" href="#whitening" data-tab="whitening"><div class="emoji">✨</div><div class="title">美白提亮</div><div class="desc">烟酰胺 · VC · 熊果苷 · 传明酸</div></a>
-      <a class="quick-nav-card" href="#antiaging" data-tab="antiaging"><div class="emoji">⏳</div><div class="title">抗老抗皱</div><div class="desc">视黄醇 · 胜肽 · 玻色因 · 酵母</div></a>
-      <a class="quick-nav-card" href="#acne" data-tab="acne"><div class="emoji">🔬</div><div class="title">控油祛痘</div><div class="desc">水杨酸 · 果酸 · 壬二酸 · 茶树</div></a>
-      <a class="quick-nav-card" href="#repair" data-tab="repair"><div class="emoji">🛡</div><div class="title">舒缓修复</div><div class="desc">积雪草 · 泛醇 · 芦荟 · 寡肽</div></a>
-      <a class="quick-nav-card" href="#sunscreen" data-tab="sunscreen"><div class="emoji">☀</div><div class="title">防晒成分</div><div class="desc">二氧化钛 · 氧化锌 · 防晒剂</div></a>
-      <a class="quick-nav-card" href="#cleanse" data-tab="cleanse"><div class="emoji">🚿</div><div class="title">洗护成分</div><div class="desc">表活 · 硅油调理 · 去屑 · 珠光</div></a>
-      <a class="quick-nav-card" href="#base" data-tab="base"><div class="emoji">🔧</div><div class="title">基础辅助</div><div class="desc">乳化剂 · 增稠剂 · 溶剂</div></a>
-      <a class="quick-nav-card" href="#safety" data-tab="safety"><div class="emoji">⚠</div><div class="title">安全风险</div><div class="desc">非法添加 · 内分泌干扰物 · 法规</div></a>
-    </div>
+    <div class="quick-nav" id="quickNav"></div>
 
     <div class="card">
       <h3>🔬 皮肤屏障基础知识</h3>
       <p><strong>"砖墙结构"：</strong>角质细胞（砖）+ 细胞间脂质（水泥，由神经酰胺、胆固醇、脂肪酸构成）。屏障异常是敏感皮肤的常见机制之一；神经感觉、炎症、环境暴露及皮肤病也可能共同参与。</p>
       <p><strong>经皮吸收：</strong>“500 Da rule”是经验性观察，不是按分子量截断的二元开关。分子量之外，载体、亲脂性、电荷、皮肤状态和暴露时间也会影响经皮吸收。</p>
-      <p class="claim-evidence"><span class="evidence-chip evidence-moderate">综述证据</span><span class="claim-sources"><a href="https://pubmed.ncbi.nlm.nih.gov/38140732/" target="_blank" rel="noopener noreferrer">敏感皮肤屏障综述（核对 2026-07-30）</a><a href="https://pubmed.ncbi.nlm.nih.gov/10839713/" target="_blank" rel="noopener noreferrer">500 Dalton rule 论文（核对 2026-07-30）</a></span></p>
+      <p class="claim-evidence"><span class="evidence-chip evidence-moderate">综述证据</span><span class="claim-sources" data-source-ids="PUBMED-SENSITIVE-SKIN-2023 PUBMED-500-DALTON-2000"></span></p>
       <p><strong>建立耐受：</strong>对刺激性活性成分（视黄醇、果酸、高浓度烟酰胺），需从低浓度开始，逐步增加使用频率让皮肤适应。</p>
     </div>
 
     <div class="card evidence-legend">
-      <h3>证据等级与阅读方式</h3>
-      <p>证据等级评的是<strong>当前这条结论</strong>，不是给原料贴永久的“安全/危险”标签。安全性会随法域、产品类别、浓度、剂型、使用面积与个体情况改变。</p>
-      <p class="claim-evidence"><span class="evidence-chip evidence-strong">高等级证据</span> 权威法规、专业指南或系统综述　 <span class="evidence-chip evidence-moderate">中等级证据</span> 有人体研究但样本或配方有限　 <span class="evidence-chip evidence-limited">有限证据</span> 体外、动物、间接或复配外推　 <span class="evidence-chip evidence-insufficient">证据不足</span> 无法可靠核验或主要来自营销材料</p>
-      <p class="claim-evidence">文献与法规最近核对日期：<span id="overviewUpdatedAt">2026-12-15</span>。点击每条结论旁的来源可直达原文。</p>
+      <h3>怎样看证据和来源</h3>
+      <p><strong>法规与监管</strong>说明哪些用途获准或受限。<strong>使用指导和安全资料</strong>回答耐受、过敏和特殊人群问题。只有<strong>功效</strong>标签评价护肤效果，还需看研究对象、剂型和配方。</p>
+      <p>“缺少单项证据”表示本站尚未收录直接支持该条目的资料。原料用途、专利申请和供应商资料都不能证明成品效果。个别安全提示另附来源。</p>
+      <p class="claim-evidence">背景资料仅供查询名称与用途。<span class="claim-sources" data-source-ids="EU-COSING-FUNCTIONS EU-INGREDIENT-GLOSSARY-2025"></span></p>
+      <p class="claim-evidence">成分库最近更新于 <span id="overviewUpdatedAt">—</span>。各来源分别标注核对日期，首页统计按实际引用的来源去重。</p>
     </div>
 
     <div class="card">
@@ -90,7 +74,7 @@
         <tr><td>特殊人群</td><td>孕期避免外用维A类</td><td>是预防性专业建议；意外少量接触不等于已造成伤害</td></tr>
         <tr><td>耐受与过敏</td><td>酸类、香精、防腐剂</td><td>不能只凭一个原料名预测整件产品或某个人的反应</td></tr>
       </table>
-      <p class="claim-evidence"><span class="evidence-chip evidence-strong">高等级证据</span><span class="claim-sources"><a href="https://www.nmpa.gov.cn/xxgk/ggtg/hzhpggtg/jmhzhptg/20210528174051160.html" target="_blank" rel="noopener noreferrer">国家药监局禁用原料目录（核对 2026-07-29）</a><a href="https://eur-lex.europa.eu/eli/reg/2024/996/oj/eng" target="_blank" rel="noopener noreferrer">欧盟 2024/996（核对 2026-07-29）</a><a href="https://www.acog.org/womens-health/faqs/skin-conditions-during-pregnancy" target="_blank" rel="noopener noreferrer">ACOG 孕期皮肤用药（核对 2026-07-29）</a></span></p>
+      <p class="claim-evidence"><span class="evidence-chip evidence-regulation">法规与指南</span><span class="claim-sources" data-source-ids="CN-NMPA-BANNED-2021 EU-2024-996 FDA-PREGNANCY-ACOG"></span></p>
     </div>
 
     <div class="card">
@@ -116,100 +100,19 @@
           </table>
         </div>
       </div>
-      <p class="claim-evidence"><span class="evidence-chip evidence-limited">配方相关</span><span class="claim-sources"><a href="https://www.fda.gov/cosmetics/cosmetic-ingredients/alpha-hydroxy-acids" target="_blank" rel="noopener noreferrer">FDA 果酸使用注意（核对 2026-12-15）</a><a href="https://pubmed.ncbi.nlm.nih.gov/16185284/" target="_blank" rel="noopener noreferrer">PubMed 维C+维E+阿魏酸光保护实验（核对 2026-12-15）</a></span></p>
+      <p class="claim-evidence"><span class="evidence-chip evidence-limited">配方相关</span><span class="claim-sources" data-source-ids="FDA-AHA PUBMED-FERULIC-2005"></span></p>
     </div>
-  </div>
-</section>
-
-<!-- ==================== MOISTURE ==================== -->
-<section class="section" id="moisture">
-  <h2 class="section-title" data-category-title>💧 保湿成分</h2>
-  <p class="section-description" data-category-description>从吸湿、柔润和屏障支持等配方角色理解保湿；实际效果取决于完整配方和使用环境。</p>
-  <div class="accordion" data-category-ingredients="moisture">
-    <p class="status-message">正在加载成分数据…</p>
-  </div>
-</section>
-
-<!-- ==================== WHITENING ==================== -->
-<section class="section" id="whitening">
-  <h2 class="section-title" data-category-title>✨ 美白与提亮成分</h2>
-  <p class="section-description" data-category-description>区分抗氧化、色素生成通路与医学用途；不把体外倍数直接写成人体效果。</p>
-  <div class="accordion" data-category-ingredients="whitening">
-    <p class="status-message">正在加载成分数据…</p>
-  </div>
-</section>
-
-<!-- ==================== ANTIAGING ==================== -->
-<section class="section" id="antiaging">
-  <h2 class="section-title" data-category-title>⏳ 抗老成分</h2>
-  <p class="section-description" data-category-description>按具体原料、剂型和人体证据判断，不把同类名称或品牌配方外推为通用结论。</p>
-  <div class="accordion" data-category-ingredients="antiaging">
-    <p class="status-message">正在加载成分数据…</p>
-  </div>
-</section>
-
-<!-- ==================== ACNE ==================== -->
-<section class="section" id="acne">
-  <h2 class="section-title" data-category-title>🔬 祛痘与角质调理</h2>
-  <p class="section-description" data-category-description>酸类和痤疮相关成分需结合浓度、pH、面积、频率与成品标签使用。</p>
-  <div class="accordion" data-category-ingredients="acne">
-    <p class="status-message">正在加载成分数据…</p>
-  </div>
-</section>
-
-<!-- ==================== REPAIR ==================== -->
-<section class="section" id="repair">
-  <h2 class="section-title" data-category-title>🛡 舒缓与屏障护理</h2>
-  <p class="section-description" data-category-description>植物提取物、发酵产物与肽类不是单一标准化活性物，应按具体原料与成品证据判断。</p>
-  <div class="accordion" data-category-ingredients="repair">
-    <p class="status-message">正在加载成分数据…</p>
-  </div>
-</section>
-
-<!-- ==================== SUNSCREEN ==================== -->
-<section class="section" id="sunscreen">
-  <h2 class="section-title" data-category-title>☀ 防晒成分</h2>
-  <p class="section-description" data-category-description>防护范围、光稳定性与耐水性属于完整配方表现；法规状态需同时看法域、剂型和浓度。</p>
-  <div class="accordion" data-category-ingredients="sunscreen">
-    <p class="status-message">正在加载成分数据…</p>
-  </div>
-</section>
-
-<!-- ==================== CLEANSE ==================== -->
-<section class="section" id="cleanse">
-  <h2 class="section-title" data-category-title>🚿 洗护成分</h2>
-  <p class="section-description" data-category-description>表面活性剂、调理剂和去屑成分的表现受复配、接触时间、冲洗方式与监管路径影响。</p>
-  <div class="accordion" data-category-ingredients="cleanse">
-    <p class="status-message">正在加载成分数据…</p>
-  </div>
-</section>
-
-<!-- ==================== SAFETY ==================== -->
-<section class="section" id="safety">
-  <h2 class="section-title" data-category-title>⚠ 安全与法规关注</h2>
-  <p class="section-description" data-category-description>风险不再用单一高/中/低分数表示，改按刺激、致敏、法规、证据和特殊人群分别阅读。</p>
-  <div class="accordion" data-category-ingredients="safety">
-    <p class="status-message">正在加载成分数据…</p>
-  </div>
-</section>
-
-<!-- ==================== BASE ==================== -->
-<section class="section" id="base">
-  <h2 class="section-title" data-category-title>🔧 基础与辅助成分</h2>
-  <p class="section-description" data-category-description>乳化剂、增稠剂、溶剂和柔润剂主要决定质地、稳定性与肤感，不单独证明成品护肤功效。</p>
-  <div class="accordion" data-category-ingredients="base">
-    <p class="status-message">正在加载成分数据…</p>
   </div>
 </section>
 
 <!-- ==================== ALL INGREDIENTS ==================== -->
 <section class="section" id="all">
   <h2 class="section-title">📋 全部成分总表</h2>
-  <p class="all-table-intro">共收录 <strong id="allCount">—</strong> 种成分，按分类排列。点击行查看详情。</p>
+  <p class="all-table-intro">共收录 <strong id="allCount">—</strong> 种成分，按分类排列。点击成分名查看详情。</p>
   <div class="card all-table-card">
     <table id="allTable">
       <thead><tr><th class="ingredient-column">成分</th><th class="category-column">分类</th><th class="evidence-column">结论证据</th><th>审慎表述与来源</th></tr></thead>
-      <tbody id="allTableBody"><tr><td class="loading-cell" colspan="4">加载中…</td></tr></tbody>
+      <tbody id="allTableBody"></tbody>
     </table>
   </div>
 </section>

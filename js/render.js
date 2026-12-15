@@ -1,4 +1,4 @@
-import { categoryNames, categoryOrder, evidenceLabels } from './config.js';
+import { evidenceLabels, safetyFields, sortIngredients, sourceLabels } from './config.js';
 
 function element(tagName, className, text) {
   const node = document.createElement(tagName);
@@ -7,224 +7,202 @@ function element(tagName, className, text) {
   return node;
 }
 
-export function evidenceBadge(evidence) {
-  const level = evidence?.level || 'insufficient';
-  return element('span', `evidence-chip evidence-${level}`, evidenceLabels[level]);
+function evidenceBadge({ scope, level }) {
+  const style = scope === 'efficacy' ? level : scope;
+  return element('span', `evidence-chip evidence-${style}`, evidenceLabels[scope][level]);
 }
 
-function appendSourceLinks(container, sourceIds, sourcesById) {
+function sourceLink(source, fullTitle = false) {
+  if (!source || !/^https:\/\//.test(source.url)) return null;
+  const label = fullTitle ? source.title : source.shortTitle || source.publisher;
+  const link = element('a', '', `${sourceLabels[source.type]} · ${label}（核对 ${source.checkedAt}）`);
+  link.href = source.url;
+  link.target = '_blank';
+  link.rel = 'noopener noreferrer';
+  link.title = `${source.publisher} · ${source.title}`;
+  return link;
+}
+
+function appendSourceLinks(container, ids, sources) {
   const links = element('span', 'source-links');
-  [...new Set(sourceIds || [])].forEach((sourceId) => {
-    const source = sourcesById.get(sourceId);
-    if (!source || !/^https:\/\//.test(source.url || '')) return;
-    const link = element('a', '', `${source.publisher}（核对 ${source.checkedAt}）`);
-    link.href = source.url;
-    link.target = '_blank';
-    link.rel = 'noopener noreferrer';
-    link.title = source.title;
-    links.append(link);
-  });
+  for (const id of new Set(ids)) {
+    const link = sourceLink(sources.get(id));
+    if (link) links.append(link);
+  }
   if (links.childElementCount) container.append(links);
 }
 
-export function appendEvidence(container, ingredient, sourcesById) {
-  const meta = element('div', 'evidence-meta');
-  meta.append(evidenceBadge(ingredient.evidence));
-  if (ingredient.evidence?.summary) {
-    meta.append(element('span', 'evidence-summary', ingredient.evidence.summary));
+export function renderOverviewLinks(sources) {
+  const ids = [];
+  for (const mount of document.querySelectorAll('[data-source-ids]')) {
+    const group = mount.dataset.sourceIds.trim().split(/\s+/);
+    appendSourceLinks(mount, group, sources);
+    ids.push(...group);
   }
-  appendSourceLinks(meta, ingredient.evidence?.sourceIds, sourcesById);
+  return ids;
+}
+
+function tabLink(id, className, title) {
+  const link = element('a', className, title);
+  link.href = '#' + id;
+  link.dataset.tab = id;
+  return link;
+}
+
+export function renderNavigation(categories) {
+  const allLink = document.querySelector('#nav [data-tab="all"]');
+  const quickNav = document.getElementById('quickNav');
+  const all = document.getElementById('all');
+  for (const { id, icon, label, quickTitle, examples } of categories) {
+    allLink.before(tabLink(id, '', `${icon} ${label}`));
+    const card = tabLink(id, 'quick-nav-card');
+    card.append(element('div', 'emoji', icon), element('div', 'title', quickTitle), element('div', 'desc', examples));
+    quickNav.append(card);
+    const section = element('section', 'section');
+    section.id = id;
+    all.before(section);
+  }
+}
+
+function accordionHeader(item, category) {
+  const suffix = category === item.targetSection ? item.id : `${item.id}-${category}`;
+  const article = element('article', 'accordion-item');
+  article.dataset.ingredientId = item.id;
+  article.id = `ingredient-${suffix}`;
+  const header = element('button', 'accordion-header');
+  header.type = 'button';
+  header.id = `ingredient-toggle-${suffix}`;
+  header.setAttribute('aria-expanded', 'false');
+  header.setAttribute('aria-controls', `ingredient-panel-${suffix}`);
+  const title = element('span', 'accordion-title', item.nameZh);
+  title.append(evidenceBadge(item.evidence));
+  header.append(title, element('span', 'arrow', '▼'));
+  const body = element('div', 'accordion-body');
+  body.id = `ingredient-panel-${suffix}`;
+  body.setAttribute('role', 'region');
+  body.setAttribute('aria-labelledby', header.id);
+  body.hidden = true;
+  article.append(header, body);
+  return article;
+}
+
+export function renderCategory(section, items, data, sources) {
+  const id = section.id;
+  const { icon, title, description } = data.categoryMetadata[id];
+  const accordion = element('div', 'accordion');
+  accordion.dataset.categoryIngredients = id;
+  for (const item of items) {
+    if (item.categories.includes(id)) accordion.append(accordionHeader(item, id));
+  }
+  section.append(element('h2', 'section-title', `${icon} ${title}`),
+    element('p', 'section-description', description), accordion);
+  const guides = data.categoryGuides[id];
+  if (!guides?.length) return;
+  const container = element('div', 'section-guides');
+  for (const guide of guides) {
+    const card = element('aside', 'card info-box');
+    card.append(element('h3', '', guide.title));
+    for (const paragraph of guide.paragraphs) card.append(element('p', '', paragraph));
+    appendSourceLinks(card, guide.sourceIds, sources);
+    container.append(card);
+  }
+  section.append(container);
+}
+
+// 每行只标自己的引文编号，同一篇原文在卡内只生成一个外链。
+export function renderDetails(body, item, sources) {
+  const summary = element('p', 'ingredient-summary');
+  summary.append(element('span', 'tag tag-mech', '说明'), ' ' + item.summary);
+  const functions = element('p', 'ingredient-functions');
+  functions.append(element('span', 'tag tag-use', '配方用途'), ' ' + item.functions.join(' · '));
+  const list = element('dl', 'safety-profile');
+  const refs = new Map();
+  function row(label, value, ids = []) {
+    const line = element('div', 'detail-row');
+    const dd = element('dd', '', value);
+    for (const id of new Set(ids)) {
+      if (!refs.has(id)) refs.set(id, refs.size + 1);
+      const mark = element('sup', 'reference-index', `[${refs.get(id)}]`);
+      mark.title = sources.get(id)?.title || '';
+      dd.append(mark);
+    }
+    line.append(element('dt', '', label), dd);
+    list.append(line);
+  }
+  const profile = item.safetyProfile;
+  function safetyRow(key) {
+    const value = profile[key];
+    const text = Array.isArray(value) ? value.join(' ') : value;
+    row(safetyFields[key], text || '本站暂无针对该项的资料。', text ? profile.sourceIds?.[key] : []);
+  }
+  safetyRow('irritationPotential');
+  safetyRow('sensitization');
+  const reg = item.regulation;
+  row('法规状态', reg ? `${reg.jurisdiction} · ${reg.summary}（核对 ${reg.checkedAt}）` :
+    '本站未记录单项限用结论，具体要求须按法域和用途核对。', reg?.sourceIds);
+  row('证据说明', item.evidence.summary, item.evidence.sourceIds);
+  safetyRow('specialPopulations');
+  body.append(summary, functions, list);
+  if (item.cautions.length) {
+    const notes = element('div', 'ingredient-cautions');
+    const ul = element('ul');
+    for (const text of item.cautions) ul.append(element('li', '', text));
+    notes.append(element('strong', '', '补充注意'), ul);
+    body.append(notes);
+  }
+  if (refs.size) {
+    const ol = element('ol', 'ingredient-references');
+    for (const id of refs.keys()) {
+      const li = element('li');
+      const link = sourceLink(sources.get(id), true);
+      if (link) li.append(link);
+      ol.append(li);
+    }
+    body.append(element('strong', '', '参考来源'), ol);
+  }
+}
+
+function ingredientLink(item, label, className) {
+  const link = element('a', className, label);
+  link.href = `#ingredient/${encodeURIComponent(item.id)}`;
+  link.dataset.ingredientId = item.id;
+  return link;
+}
+
+function appendEvidence(container, item, sources) {
+  const meta = element('div', 'evidence-meta');
+  meta.append(element('span', 'evidence-summary', item.evidence.summary));
+  appendSourceLinks(meta, item.evidence.sourceIds, sources);
   container.append(meta);
 }
 
-function appendDetailRow(container, label, value, className = '') {
-  const row = element('div', `detail-row ${className}`.trim());
-  row.append(element('dt', '', label), element('dd', '', value));
-  container.append(row);
-  return row;
-}
-
-function safetyText(value) {
-  if (Array.isArray(value)) return value.filter(Boolean).join('；');
-  if (value && typeof value === 'object') {
-    return Array.isArray(value.text) ? value.text.filter(Boolean).join('；') : String(value.text || '').trim();
-  }
-  return typeof value === 'string' ? value.trim() : '';
-}
-
-function safetyFieldSourceIds(profile, key) {
-  const field = profile?.[key];
-  if (field && typeof field === 'object' && !Array.isArray(field) && Array.isArray(field.sourceIds)) {
-    return field.sourceIds;
-  }
-  const mapped = profile?.sourceIds;
-  if (mapped && typeof mapped === 'object' && !Array.isArray(mapped) && Array.isArray(mapped[key])) {
-    return mapped[key];
-  }
-  return [];
-}
-
-function renderSafetyProfile(ingredient, sourcesById) {
-  const profile = ingredient.safetyProfile || {};
-  const list = element('dl', 'safety-profile');
-  const fallback = '暂无成分级结论，需结合浓度、剂型、完整配方和个人耐受判断。';
-  const irritationText = safetyText(profile.irritationPotential);
-  const sensitizationText = safetyText(profile.sensitization);
-  const regulationSummary = ingredient.regulation?.summary?.trim() || '';
-  const populationsText = safetyText(profile.specialPopulations);
-
-  const irritation = appendDetailRow(list, '刺激与耐受', irritationText || fallback);
-  const sensitization = appendDetailRow(list, '致敏提示', sensitizationText || fallback);
-  const regulation = appendDetailRow(
-    list,
-    '法规状态',
-    regulationSummary || '未记录成分级限用结论；不代表在所有法域、用途和浓度下均获准。',
-  );
-  appendDetailRow(list, '证据等级', `${evidenceLabels[ingredient.evidence.level]}：${ingredient.evidence.summary}`);
-  const populations = appendDetailRow(
-    list,
-    '特殊人群',
-    populationsText || '暂无成分级特殊人群结论，应按成品标签及专业建议使用。',
-  );
-
-  if (irritationText) {
-    appendSourceLinks(irritation.querySelector('dd'), safetyFieldSourceIds(profile, 'irritationPotential'), sourcesById);
-  }
-  if (sensitizationText) {
-    appendSourceLinks(sensitization.querySelector('dd'), safetyFieldSourceIds(profile, 'sensitization'), sourcesById);
-  }
-  if (regulationSummary) {
-    appendSourceLinks(regulation.querySelector('dd'), ingredient.regulation?.sourceIds, sourcesById);
-  }
-  if (populationsText) {
-    appendSourceLinks(populations.querySelector('dd'), safetyFieldSourceIds(profile, 'specialPopulations'), sourcesById);
-  }
-  return list;
-}
-
-export function renderIngredientAccordion(ingredient, sourcesById, category, open = false) {
-  const isPrimary = category === ingredient.targetSection;
-  const domSuffix = isPrimary ? ingredient.id : `${ingredient.id}-${category}`;
-  const item = element('article', `accordion-item${open ? ' open' : ''}`);
-  item.dataset.ingredientId = ingredient.id;
-  item.id = `ingredient-${domSuffix}`;
-
-  const header = element('button', 'accordion-header');
-  header.type = 'button';
-  header.id = `ingredient-toggle-${domSuffix}`;
-  header.setAttribute('aria-expanded', String(open));
-  header.setAttribute('aria-controls', `ingredient-panel-${domSuffix}`);
-  const title = element('span', 'accordion-title');
-  title.append(document.createTextNode(`${ingredient.nameZh} `), evidenceBadge(ingredient.evidence));
-  header.append(title, element('span', 'arrow', '▼'));
-
-  const body = element('div', 'accordion-body');
-  body.id = `ingredient-panel-${domSuffix}`;
-  body.setAttribute('role', 'region');
-  body.setAttribute('aria-labelledby', header.id);
-  body.hidden = !open;
-  const summary = element('p', 'ingredient-summary');
-  summary.append(element('span', 'tag tag-mech', '审慎说明'), document.createTextNode(` ${ingredient.summary}`));
-  body.append(summary);
-
-  const functions = element('p', 'ingredient-functions');
-  functions.append(element('span', 'tag tag-use', '配方功能'), document.createTextNode(` ${ingredient.functions.join(' · ')}`));
-  body.append(functions, renderSafetyProfile(ingredient, sourcesById));
-
-  if (ingredient.cautions?.length) {
-    const cautions = element('div', 'ingredient-cautions');
-    cautions.append(element('strong', '', '补充注意：'));
-    const list = element('ul');
-    ingredient.cautions.forEach((caution) => list.append(element('li', '', caution)));
-    cautions.append(list);
-    body.append(cautions);
-  }
-  appendEvidence(body, ingredient, sourcesById);
-  item.append(header, body);
-  return item;
-}
-
-export function renderCategories(ingredients, sourcesById, categoryMetadata) {
-  categoryOrder.forEach((category) => {
-    const section = document.getElementById(category);
-    const mount = section?.querySelector('[data-category-ingredients]');
-    if (!section || !mount) return;
-    const metadata = categoryMetadata[category];
-    section.querySelector('[data-category-title]').textContent = metadata.title;
-    section.querySelector('[data-category-description]').textContent = metadata.description;
-    const fragment = document.createDocumentFragment();
-    ingredients
-      .filter((ingredient) => ingredient.categories.includes(category))
-      .forEach((ingredient, index) => fragment.append(renderIngredientAccordion(ingredient, sourcesById, category, index === 0)));
-    mount.replaceChildren(fragment);
-  });
-}
-
-export function renderCategoryGuides(categoryGuides, sourcesById) {
-  Object.entries(categoryGuides || {}).forEach(([category, guides]) => {
-    const section = document.getElementById(category);
-    const accordion = section?.querySelector('[data-category-ingredients]');
-    if (!section || !accordion) return;
-    const container = element('div', 'section-guides');
-    guides.forEach((guide) => {
-      const card = element('aside', 'card info-box');
-      card.append(element('h3', '', guide.title));
-      guide.paragraphs.forEach((paragraph) => card.append(element('p', '', paragraph)));
-      appendSourceLinks(card, guide.sourceIds, sourcesById);
-      container.append(card);
-    });
-    accordion.after(container);
-  });
-}
-
-export function renderSearchResults(results, container, sourcesById) {
-  if (!results.length) {
-    container.replaceChildren(element('p', 'status-message', '未找到匹配的成分。尝试其他关键词。'));
-    return;
-  }
+export function appendSearchResults(container, results, sources) {
   const fragment = document.createDocumentFragment();
-  results.forEach((ingredient) => {
+  for (const item of results) {
     const card = element('article', 'card search-result-card');
-    const title = element('h3');
-    title.append(document.createTextNode(`${ingredient.nameZh} `), evidenceBadge(ingredient.evidence));
-    card.append(title, element('p', 'ingredient-summary', ingredient.summary));
-    appendEvidence(card, ingredient, sourcesById);
-    const action = element('a', 'ingredient-action', '查看详情 →');
-    action.href = `#ingredient/${encodeURIComponent(ingredient.id)}`;
-    action.dataset.ingredientId = ingredient.id;
-    card.append(action);
+    const title = element('h3', '', item.nameZh + ' ');
+    title.append(evidenceBadge(item.evidence));
+    card.append(title, element('p', 'ingredient-summary', item.summary));
+    appendEvidence(card, item, sources);
+    card.append(ingredientLink(item, '查看详情 →', 'ingredient-action'));
     fragment.append(card);
-  });
-  container.replaceChildren(fragment);
+  }
+  container.append(fragment);
 }
 
-function appendCell(row, text, className = '') {
-  const cell = element('td', className, text);
-  row.append(cell);
-  return cell;
-}
-
-export function renderAllTable(ingredients, tableBody, sourcesById) {
-  const categoryIndex = Object.fromEntries(categoryOrder.map((category, index) => [category, index]));
-  const sorted = [...ingredients].sort((a, b) => {
-    const difference = (categoryIndex[a.categories[0]] ?? 99) - (categoryIndex[b.categories[0]] ?? 99);
-    return difference || a.nameZh.localeCompare(b.nameZh, 'zh-CN');
-  });
+export function renderAllTable(ingredients, metadata, sources) {
   const fragment = document.createDocumentFragment();
-  sorted.forEach((ingredient) => {
-    const row = document.createElement('tr');
-    const nameCell = appendCell(row, '');
-    const nameLink = element('a', 'ingredient-link', ingredient.nameZh);
-    nameLink.href = `#ingredient/${encodeURIComponent(ingredient.id)}`;
-    nameLink.dataset.ingredientId = ingredient.id;
-    nameCell.append(nameLink);
-    appendCell(row, ingredient.categories.map((category) => categoryNames[category] || category).join(' · '));
-    const evidenceCell = appendCell(row, '', 'evidence-cell');
-    evidenceCell.append(evidenceBadge(ingredient.evidence));
-    const summaryCell = appendCell(row, ingredient.summary, 'summary-cell');
-    appendEvidence(summaryCell, ingredient, sourcesById);
+  for (const item of sortIngredients(ingredients, metadata)) {
+    const row = element('tr');
+    const name = element('td');
+    name.append(ingredientLink(item, item.nameZh, 'ingredient-link'));
+    const categories = item.categories.map((id) => metadata[id].label).join(' · ');
+    const evidence = element('td', 'evidence-cell');
+    evidence.append(evidenceBadge(item.evidence));
+    const summary = element('td', 'summary-cell', item.summary);
+    appendEvidence(summary, item, sources);
+    row.append(name, element('td', '', categories), evidence, summary);
     fragment.append(row);
-  });
-  tableBody.replaceChildren(fragment);
-  return sorted.length;
+  }
+  document.getElementById('allTableBody').replaceChildren(fragment);
 }

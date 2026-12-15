@@ -1,133 +1,173 @@
+import { orderedCategories, referencedSources } from './config.js';
 import { filterIngredients, prepareIngredients } from './search.js';
-import { renderAllTable, renderCategories, renderCategoryGuides, renderSearchResults } from './render.js';
+import { appendSearchResults, renderAllTable, renderCategory, renderDetails, renderNavigation, renderOverviewLinks } from './render.js';
 
-let ingredients = [];
-let sourcesById = new Map();
+function bindNavigation(data, items, sources) {
+  const byId = new Map(items.map((item) => [item.id, item]));
+  const rendered = new Set(['overview']);
 
-function setActiveTab(tabId, { updateHistory = false, scroll = true } = {}) {
-  const target = document.getElementById(tabId);
-  if (!target?.classList.contains('section')) return false;
-  document.querySelectorAll('.section').forEach((section) => section.classList.remove('active'));
-  document.querySelectorAll('.nav a').forEach((link) => link.classList.toggle('active', link.dataset.tab === tabId));
-  target.classList.add('active');
-  if (updateHistory) history.pushState(null, '', `#${tabId}`);
-  if (scroll) window.scrollTo({ top: 0, behavior: 'smooth' });
-  return true;
-}
-
-function toggleAccordion(header, forceOpen) {
-  const item = header.closest('.accordion-item');
-  const body = item?.querySelector('.accordion-body');
-  if (!item || !body) return;
-  const open = forceOpen ?? !item.classList.contains('open');
-  item.classList.toggle('open', open);
-  header.setAttribute('aria-expanded', String(open));
-  body.hidden = !open;
-}
-
-function navigateToIngredient(id, { updateHistory = true, focus = true } = {}) {
-  const ingredient = ingredients.find((item) => item.id === id);
-  if (!ingredient) return false;
-  if (updateHistory) history.pushState(null, '', `#ingredient/${encodeURIComponent(id)}`);
-  setActiveTab(ingredient.targetSection, { scroll: false });
-  requestAnimationFrame(() => {
-    const item = document.getElementById(`ingredient-${id}`);
-    const header = item?.querySelector('.accordion-header');
-    if (!item || !header) return;
-    toggleAccordion(header, true);
-    item.scrollIntoView({ behavior: 'smooth', block: 'center' });
-    if (focus) header.focus({ preventScroll: true });
-  });
-  return true;
-}
-
-function applyLocation() {
-  let hash;
-  try {
-    hash = decodeURIComponent(location.hash.slice(1));
-  } catch {
-    hash = location.hash.slice(1);
+  function ensureTab(section) {
+    if (rendered.has(section.id)) return;
+    if (section.id === 'all') renderAllTable(items, data.categoryMetadata, sources);
+    else renderCategory(section, items, data, sources);
+    rendered.add(section.id);
   }
-  if (hash.startsWith('ingredient/')) {
-    if (!navigateToIngredient(hash.slice('ingredient/'.length), { updateHistory: false, focus: false })) {
-      setActiveTab('overview', { scroll: false });
+
+  function setActiveTab(id) {
+    const section = document.getElementById(id);
+    if (!section?.classList.contains('section')) return false;
+    ensureTab(section);
+    document.querySelector('.section.active')?.classList.remove('active');
+    section.classList.add('active');
+    for (const link of document.querySelectorAll('.nav a')) {
+      const current = link.dataset.tab === id;
+      link.classList.toggle('active', current);
+      if (current) {
+        link.setAttribute('aria-current', 'page');
+        const nav = link.parentElement;
+        if (link.offsetLeft < nav.scrollLeft || link.offsetLeft + link.offsetWidth > nav.scrollLeft + nav.clientWidth) {
+          nav.scrollLeft = link.offsetLeft - (nav.clientWidth - link.offsetWidth) / 2;
+        }
+      } else link.removeAttribute('aria-current');
     }
-    return;
+    return true;
   }
-  setActiveTab(hash || 'overview', { scroll: false });
-}
 
-function bindInteractions() {
+  function toggleAccordion(header, forceOpen) {
+    const article = header.closest('.accordion-item');
+    const body = article.querySelector('.accordion-body');
+    const open = forceOpen ?? body.hidden;
+    if (open && !body.hasChildNodes()) renderDetails(body, byId.get(article.dataset.ingredientId), sources);
+    article.classList.toggle('open', open);
+    header.setAttribute('aria-expanded', String(open));
+    body.hidden = !open;
+  }
+
+  function navigate(hash, fromClick = false) {
+    const item = hash.startsWith('ingredient/') ? byId.get(hash.slice('ingredient/'.length)) : null;
+    const target = item?.targetSection ?? hash;
+    if (!setActiveTab(target)) setActiveTab('overview');
+    if (item) {
+      const article = document.getElementById('ingredient-' + item.id);
+      const header = article.querySelector('.accordion-header');
+      toggleAccordion(header, true);
+      article.scrollIntoView({ behavior: fromClick ? 'smooth' : 'instant', block: 'start' });
+      if (fromClick) header.focus({ preventScroll: true });
+    } else if (fromClick) {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  }
+
+  function applyLocation() {
+    let hash;
+    try {
+      hash = decodeURIComponent(location.hash.slice(1));
+    } catch {
+      hash = 'overview';
+    }
+    navigate(hash || 'overview');
+  }
+
   document.addEventListener('click', (event) => {
-    const accordionHeader = event.target.closest('.accordion-header');
-    if (accordionHeader) {
-      toggleAccordion(accordionHeader);
-      return;
-    }
-    const ingredientLink = event.target.closest('a[data-ingredient-id]');
-    if (ingredientLink) {
-      event.preventDefault();
-      navigateToIngredient(ingredientLink.dataset.ingredientId);
-      return;
-    }
-    const tabLink = event.target.closest('a[data-tab]');
-    if (tabLink) {
-      event.preventDefault();
-      setActiveTab(tabLink.dataset.tab, { updateHistory: true });
-    }
+    const header = event.target.closest('.accordion-header');
+    if (header) return toggleAccordion(header);
+    const link = event.target.closest('a[data-ingredient-id], a[data-tab]');
+    if (!link || event.ctrlKey || event.metaKey || event.altKey || event.shiftKey) return;
+    event.preventDefault();
+    if (location.hash !== link.hash) history.pushState(null, '', link.hash);
+    navigate(link.hash.slice(1), true);
   });
 
+  // 打印样式会显示所有分类和总表，打印前补齐未访问的标签页。
+  window.addEventListener('beforeprint', () => document.querySelectorAll('.section').forEach(ensureTab));
+  window.addEventListener('hashchange', applyLocation);
+  applyLocation();
+}
+
+function bindSearch(items, sources) {
   const input = document.getElementById('searchInput');
+  const includeSummary = document.getElementById('searchSummary');
   const results = document.getElementById('searchResults');
   const overview = document.getElementById('overviewContent');
-  const resultList = document.getElementById('searchResultList');
-  input.disabled = false;
-  input.addEventListener('input', () => {
+  const list = document.getElementById('searchResultList');
+  const count = document.getElementById('searchCount');
+  const more = document.getElementById('showAllResults');
+  const limit = 30;
+  let composing = false;
+  let timer;
+  let matches = [];
+
+  function search() {
     const query = input.value.trim();
-    if (!query) {
-      results.hidden = true;
-      overview.hidden = false;
-      resultList.replaceChildren();
-      return;
+    results.hidden = !query;
+    overview.hidden = Boolean(query);
+    list.replaceChildren();
+    more.hidden = true;
+    matches = [];
+    if (!query) return;
+    matches = filterIngredients(items, query, { includeSummary: includeSummary.checked });
+    count.textContent = matches.length ? `找到 ${matches.length} 条成分` : '未找到匹配的成分，请尝试其他关键词。';
+    appendSearchResults(list, matches.slice(0, limit), sources);
+    if (matches.length > limit) {
+      more.textContent = `展开全部 ${matches.length} 条结果`;
+      more.hidden = false;
     }
-    overview.hidden = true;
-    results.hidden = false;
-    renderSearchResults(filterIngredients(ingredients, query), resultList, sourcesById);
+  }
+
+  function schedule(event) {
+    clearTimeout(timer);
+    if (composing || event?.isComposing) return;
+    if (!input.value.trim()) search();
+    else timer = setTimeout(search, 100);
+  }
+
+  more.addEventListener('click', () => {
+    appendSearchResults(list, matches.slice(limit), sources);
+    more.hidden = true;
+    list.children[limit]?.querySelector('a.ingredient-action')?.focus({ preventScroll: true });
   });
-  window.addEventListener('popstate', applyLocation);
+  input.addEventListener('compositionstart', () => {
+    composing = true;
+    clearTimeout(timer);
+  });
+  input.addEventListener('compositionend', () => {
+    composing = false;
+    schedule();
+  });
+  input.addEventListener('input', schedule);
+  includeSummary.addEventListener('change', schedule);
+  input.disabled = false;
+  if (input.value) search();
 }
 
 async function init() {
-  try {
-    const [ingredientResponse, sourceResponse] = await Promise.all([
-      fetch('./data/ingredients.json'),
-      fetch('./data/sources.json'),
-    ]);
-    if (!ingredientResponse.ok || !sourceResponse.ok) throw new Error('HTTP data load failed');
-    const [data, sourceData] = await Promise.all([ingredientResponse.json(), sourceResponse.json()]);
-    sourcesById = new Map(sourceData.sources.map((source) => [source.id, source]));
-    ingredients = prepareIngredients(data.ingredients);
-
-    renderCategories(ingredients, sourcesById, data.categoryMetadata);
-    renderCategoryGuides(data.categoryGuides, sourcesById);
-    const count = renderAllTable(ingredients, document.getElementById('allTableBody'), sourcesById);
-    document.getElementById('overviewIngredientCount').textContent = String(count);
-    document.getElementById('overviewEvidenceCount').textContent = String(ingredients.filter((item) => item.evidence).length);
-    document.getElementById('overviewSourceCount').textContent = String(sourceData.sources.length);
-    const updatedAtEl = document.getElementById('overviewUpdatedAt');
-    if (updatedAtEl && data.updatedAt) updatedAtEl.textContent = data.updatedAt;
-    document.getElementById('allCount').textContent = String(count);
-    bindInteractions();
-    applyLocation();
-  } catch (error) {
-    const input = document.getElementById('searchInput');
-    input.placeholder = '数据加载失败，请通过本地服务器或 GitHub Pages 打开';
-    input.closest('.search-box').after(Object.assign(document.createElement('p'), {
-      className: 'status-message error',
-      textContent: '数据未能加载。请确认结构化数据文件均可访问。',
-    }));
-    console.error(error);
-  }
+  const [ingredientsResponse, sourcesResponse] = await Promise.all([
+    fetch('./data/ingredients.json'), fetch('./data/sources.json'),
+  ]);
+  if (!ingredientsResponse.ok || !sourcesResponse.ok) throw new Error('HTTP data load failed');
+  const [data, sourceData] = await Promise.all([ingredientsResponse.json(), sourcesResponse.json()]);
+  const sources = new Map(sourceData.sources.map((source) => [source.id, source]));
+  const items = prepareIngredients(data.ingredients, data.categoryMetadata);
+  const categories = orderedCategories(data.categoryMetadata);
+  renderNavigation(categories);
+  const overviewIds = renderOverviewLinks(sources);
+  const used = referencedSources(data, overviewIds);
+  document.getElementById('overviewIngredientCount').textContent = items.length;
+  document.getElementById('overviewCategoryCount').textContent = categories.length;
+  document.getElementById('overviewEvidenceCount').textContent = items.filter((i) => i.evidence.sourceIds.length).length;
+  document.getElementById('overviewSourceCount').textContent = used.size;
+  document.getElementById('overviewUpdatedAt').textContent = data.updatedAt;
+  document.getElementById('allCount').textContent = items.length;
+  bindNavigation(data, items, sources);
+  bindSearch(items, sources);
 }
 
-init();
+init().catch((error) => {
+  const input = document.getElementById('searchInput');
+  input.placeholder = '数据加载失败，请通过本地服务器或 GitHub Pages 打开';
+  input.closest('.search-box').after(Object.assign(document.createElement('p'), {
+    className: 'status-message error',
+    textContent: '数据未能加载。请确认结构化数据文件均可访问。',
+  }));
+  console.error(error);
+});
