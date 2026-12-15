@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-11-17",
+  "updatedAt": "2026-12-15",
   "reportSourceMap": {
     "EU-01": "EU-COSING-FUNCTIONS",
     "EU-02": "EU-2024-996",
@@ -55,14 +55,6 @@
       "title": "国家药监局：化妆品禁用原料目录（2021年第74号）",
       "publisher": "国家药品监督管理局",
       "url": "https://www.nmpa.gov.cn/xxgk/ggtg/hzhpggtg/jmhzhptg/20210528174051160.html",
-      "type": "regulation",
-      "checkedAt": "2026-07-29"
-    },
-    {
-      "id": "CN-NMPA-MERCURY-2026",
-      "title": "国家药监局：将《汞及其化合物》等标准纳入化妆品安全技术规范（2026年第48号）",
-      "publisher": "国家药品监督管理局 / 中国食品药品检定研究院",
-      "url": "https://www.nifdc.org.cn/directory/web/nifdc/bshff/hzhpbzh/hzhpbzhtzgg/202605201425242049203.html",
       "type": "regulation",
       "checkedAt": "2026-07-29"
     },
@@ -220,11 +212,11 @@
     },
     {
       "id": "FDA-SUNSCREEN-ORDER",
-      "title": "FDA Q&A：OTC 防晒 deemed final order 与 proposed order",
+      "title": "Questions and Answers on FDA's Regulatory Actions on Over-the-Counter Sunscreen（OTC 防晒 deemed final order 与 proposed order 说明）",
       "publisher": "U.S. Food and Drug Administration",
-      "url": "https://www.fda.gov/drugs/understanding-over-counter-medicines/questions-and-answers-fda-posts-deemed-final-order-and-proposed-order-over-counter-sunscreen",
+      "url": "https://www.fda.gov/drugs/understanding-over-counter-medicines/questions-and-answers-fdas-regulatory-actions-over-counter-sunscreen",
       "type": "regulatory-guidance",
-      "checkedAt": "2026-07-29"
+      "checkedAt": "2026-12-15"
     },
     {
       "id": "FDA-SUNSCREEN-USE",
@@ -270,9 +262,9 @@
       "id": "FDA-PARABENS",
       "title": "Parabens in Cosmetics",
       "publisher": "U.S. Food and Drug Administration",
-      "url": "https://www.fda.gov/cosmetics/ingredients/parabens-cosmetics",
+      "url": "https://www.fda.gov/cosmetics/cosmetic-ingredients/parabens-cosmetics",
       "type": "regulatory-guidance",
-      "checkedAt": "2026-07-29"
+      "checkedAt": "2026-12-15"
     },
     {
       "id": "FDA-PHTHALATES",
@@ -286,9 +278,9 @@
       "id": "FDA-DANDRUFF-M032",
       "title": "OTC Monograph M032：去屑、脂溢性皮炎与银屑病药物",
       "publisher": "U.S. Food and Drug Administration",
-      "url": "https://www.accessdata.fda.gov/drugsatfda_docs/omuf/OTC%20Monograph_M032-Drug%20Products%20for%20the%20Control%20of%20Dandruff%20Seborrheic%20Dermatitis%20and%20Psoriasis%2012.16.2021.pdf",
+      "url": "https://www.accessdata.fda.gov/drugsatfda_docs/omuf/monographs/OTC%20Monograph_M032-Drug%20Products%20for%20the%20Control%20of%20Dandruff%20Seborrheic%20Dermatitis%20and%20Psoriasis%2012.16.2021.pdf",
       "type": "regulation",
-      "checkedAt": "2026-07-29"
+      "checkedAt": "2026-12-15"
     },
     {
       "id": "FDA-KETOCONAZOLE-NDA",
@@ -342,9 +334,9 @@
       "id": "PUBMED-PHENYLETHYL-2013",
       "title": "Efficacy of hydroquinone-free skin-lightening cream for photoaging",
       "publisher": "PubMed",
-      "url": "https://pubmed.ncbi.nlm.nih.gov/23438137/?format=pubmed",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/23438137/",
       "type": "clinical-trial",
-      "checkedAt": "2026-07-29"
+      "checkedAt": "2026-12-15"
     },
     {
       "id": "PUBMED-FERULIC-2005",
@@ -404,11 +396,11 @@
     },
     {
       "id": "CIR-SLS",
-      "title": "Final Report on the Safety Assessment of Sodium Lauryl Sulfate and Ammonium Lauryl Sulfate",
+      "title": "Final Report on the Safety Assessment of Sodium Lauryl Sulfate and Ammonium Lauryl Sulfate (1983)",
       "publisher": "Cosmetic Ingredient Review",
-      "url": "https://www.cir-safety.org/sites/default/files/imports/alerts.pdf",
+      "url": "https://doi.org/10.3109/10915818309142005",
       "type": "expert-review",
-      "checkedAt": "2026-07-29"
+      "checkedAt": "2026-12-15"
     },
     {
       "id": "EU-COSING-FUNCTIONS",
@@ -428,75 +420,75 @@
     },
     {
       "id": "PUBMED-PANTHENOL-2016",
-      "title": "Topical use of dexpanthenol in skin disorders",
+      "title": "A new topical panthenol-containing emollient: Results from two randomized controlled studies assessing its skin moisturization and barrier restoration potential, and the effect on skin microflora (2017)",
       "publisher": "PubMed",
       "url": "https://pubmed.ncbi.nlm.nih.gov/27425824/",
-      "type": "review",
-      "checkedAt": "2026-07-30"
+      "type": "randomized-trial",
+      "checkedAt": "2026-12-15"
     },
     {
       "id": "PUBMED-VITAMINC-2023",
-      "title": "Topical vitamin C and the skin: mechanisms and clinical applications",
+      "title": "Efficacy of topical vitamin C in melasma and photoaging: A systematic review",
       "publisher": "PubMed",
       "url": "https://pubmed.ncbi.nlm.nih.gov/37128827/",
       "type": "systematic-review",
-      "checkedAt": "2026-07-30"
+      "checkedAt": "2026-12-15"
     },
     {
       "id": "PUBMED-TRANEXAMIC-2024",
-      "title": "Tranexamic acid for melasma: systematic review and meta-analysis",
+      "title": "Tranexamic acid as a therapeutic option for melasma management: meta-analysis and systematic review of randomized controlled trials",
       "publisher": "PubMed",
       "url": "https://pubmed.ncbi.nlm.nih.gov/38843906/",
       "type": "systematic-review",
-      "checkedAt": "2026-07-30"
+      "checkedAt": "2026-12-15"
     },
     {
       "id": "PUBMED-RETINOL-2022",
-      "title": "Topical retinoids in the treatment of photoaging",
+      "title": "Topical tretinoin for treating photoaging: A systematic review of randomized controlled trials（处方维A酸，非视黄醇）",
       "publisher": "PubMed",
       "url": "https://pubmed.ncbi.nlm.nih.gov/35620028/",
-      "type": "review",
-      "checkedAt": "2026-07-30"
+      "type": "systematic-review",
+      "checkedAt": "2026-12-15"
     },
     {
       "id": "PUBMED-PEPTIDES-2026",
-      "title": "Oral and topical collagen peptides for skin aging: systematic review",
+      "title": "Oral and topical peptides for skin aging: systematic review and meta-analysis of randomized controlled trials",
       "publisher": "PubMed",
       "url": "https://pubmed.ncbi.nlm.nih.gov/41924746/",
       "type": "systematic-review",
-      "checkedAt": "2026-07-30"
+      "checkedAt": "2026-12-15"
     },
     {
       "id": "PUBMED-CXYLOSIDE-2011",
-      "title": "A C-xyloside derivative and facial skin aging: randomized human study",
+      "title": "Effect of C-xyloside on morphogenesis of the dermal epidermal junction in aged female skin. An ultrastuctural pilot study",
       "publisher": "PubMed",
       "url": "https://pubmed.ncbi.nlm.nih.gov/21454149/",
-      "type": "clinical-trial",
-      "checkedAt": "2026-07-30"
+      "type": "pilot-study",
+      "checkedAt": "2026-12-15"
     },
     {
       "id": "PUBMED-ASTAXANTHIN-2020",
-      "title": "Astaxanthin in skin health, repair, and disease: a comprehensive review",
+      "title": "Effects of Astaxanthin Supplementation on Skin Health: A Systematic Review of Clinical Studies (2021)",
       "publisher": "PubMed",
       "url": "https://pubmed.ncbi.nlm.nih.gov/32202443/",
-      "type": "review",
-      "checkedAt": "2026-07-30"
+      "type": "systematic-review",
+      "checkedAt": "2026-12-15"
     },
     {
       "id": "PUBMED-APG-2013",
-      "title": "Patch testing with glucosides: contact allergy to decyl and coco glucoside",
+      "title": "Safety assessment of decyl glucoside and other alkyl glucosides as used in cosmetics",
       "publisher": "PubMed",
       "url": "https://pubmed.ncbi.nlm.nih.gov/24174472/",
-      "type": "clinical-study",
-      "checkedAt": "2026-07-30"
+      "type": "expert-review",
+      "checkedAt": "2026-12-15"
     },
     {
       "id": "PUBMED-APG-2024",
-      "title": "Contact allergy to alkyl glucosides: clinical review",
+      "title": "Occurrence of alkyl glucosides in rinse-off cosmetics marketed as hypoallergenic or for sensitive skin",
       "publisher": "PubMed",
       "url": "https://pubmed.ncbi.nlm.nih.gov/38575135/",
-      "type": "review",
-      "checkedAt": "2026-07-30"
+      "type": "observational-study",
+      "checkedAt": "2026-12-15"
     },
     {
       "id": "PUBMED-500-DALTON-2000",
@@ -508,11 +500,11 @@
     },
     {
       "id": "PUBMED-SENSITIVE-SKIN-2023",
-      "title": "Epidermal barrier function in dry, flaky and sensitive skin: a narrative review",
+      "title": "Epidermal barrier function in dry, flaky and sensitive skin: A narrative review (2024)",
       "publisher": "PubMed",
       "url": "https://pubmed.ncbi.nlm.nih.gov/38140732/",
       "type": "review",
-      "checkedAt": "2026-07-30"
+      "checkedAt": "2026-12-15"
     },
     {
       "id": "FDA-COSMETIC-ALLERGENS",
@@ -596,11 +588,11 @@
     },
     {
       "id": "ICS-PROPANEDIOL-2024",
-      "title": "1,3-丙二醇单用及与甘油等复配的人体皮肤水合试验",
+      "title": "Effects of 1,3-propanediol associated, or not, with butylene glycol and/or glycerol on skin hydration and skin barrier function（1,3-丙二醇人体水合研究）",
       "publisher": "International Journal of Cosmetic Science",
-      "url": "https://onlinelibrary.wiley.com/doi/pdfdirect/10.1111/ics.12911",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/37699769/",
       "type": "clinical-trial",
-      "checkedAt": "2026-11-17"
+      "checkedAt": "2026-12-15"
     },
     {
       "id": "DOW-SILICONE-ELASTOMER",

@@ -114,6 +114,8 @@ async function init() {
     document.getElementById('overviewIngredientCount').textContent = String(count);
     document.getElementById('overviewEvidenceCount').textContent = String(ingredients.filter((item) => item.evidence).length);
     document.getElementById('overviewSourceCount').textContent = String(sourceData.sources.length);
+    const updatedAtEl = document.getElementById('overviewUpdatedAt');
+    if (updatedAtEl && data.updatedAt) updatedAtEl.textContent = data.updatedAt;
     document.getElementById('allCount').textContent = String(count);
     bindInteractions();
     applyLocation();

@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "updatedAt": "2026-11-17",
+  "updatedAt": "2026-12-15",
   "expectedCount": 176,
   "ingredients": [
     {
@@ -18,7 +18,7 @@
       "functions": [
         "保湿"
       ],
-      "summary": "成膜和改善角质层水合合理；“携带 500–1000 倍”“干燥时从皮肤内部吸水”“需要搭配封闭剂”“小分子深入皮肤”均不宜写成定律。不同分子量效果的人体证据仍有限。",
+      "summary": "外用透明质酸可成膜并改善角质层含水量，具体效果受分子量、完整配方与使用环境影响。“携带500–1000倍水分”“干燥时必然从皮肤内部吸水”“一定要叠加封闭剂”及“小分子即可透皮起效”均不能当作普适定律，不同分子量差异的人体证据仍有限。",
       "evidence": {
         "level": "moderate",
         "summary": "有人体随机试验支持保湿，但不支持固定吸水倍数或通用搭配规则。",
@@ -29,7 +29,7 @@
       "regulation": null,
       "cautions": [],
       "targetSection": "moisture",
-      "updatedAt": "2026-07-30",
+      "updatedAt": "2026-12-15",
       "safetyProfile": {
         "irritationPotential": null,
         "sensitization": null,
@@ -47,7 +47,7 @@
       "functions": [
         "保湿"
       ],
-      "summary": "有较扎实的保湿和屏障证据；“高浓度必然反向吸水致干”过度简化，实际取决于浓度、载体、环境和完整配方。",
+      "summary": "甘油是经典吸湿性保湿剂，有较扎实的人体保湿与屏障支持证据。是否出现干燥感取决于浓度、载体、环境湿度和完整配方，不能简单概括为“高浓度必然反向吸水”。",
       "evidence": {
         "level": "limited",
         "summary": "核心方向合理，但浓度、剂型、原料规格、完整配方与适用人群会影响结果，不能无条件外推。",
@@ -58,7 +58,7 @@
       "regulation": null,
       "cautions": [],
       "targetSection": "moisture",
-      "updatedAt": "2026-07-30",
+      "updatedAt": "2026-12-15",
       "safetyProfile": {
         "irritationPotential": null,
         "sensitization": null,
@@ -78,7 +78,7 @@
       "functions": [
         "保湿"
       ],
-      "summary": "屏障脂质和减少 TEWL 的方向正确；3:1:1 不是所有皮肤、所有神经酰胺体系都通用的最佳比例，“几乎无致敏”也应改成“通常耐受良好”。",
+      "summary": "神经酰胺是皮肤角质层细胞间脂质的关键组成之一，常用于支持皮肤屏障并减少经皮水分流失（TEWL），整体通常耐受良好。常见宣传的“3:1:1”并非适用于所有肤质与各类神经酰胺体系的通用最佳比例，实际表现取决于具体种类、配比与载体。",
       "evidence": {
         "level": "limited",
         "summary": "核心方向合理，但浓度、剂型、原料规格、完整配方与适用人群会影响结果，不能无条件外推。",
@@ -89,7 +89,7 @@
       "regulation": null,
       "cautions": [],
       "targetSection": "moisture",
-      "updatedAt": "2026-07-30",
+      "updatedAt": "2026-12-15",
       "safetyProfile": {
         "irritationPotential": null,
         "sensitization": null,
@@ -107,7 +107,7 @@
       "functions": [
         "保湿"
       ],
-      "summary": "柔润、减少水分散失合理；“最接近皮脂”“迅速渗透”“油皮干皮都适合”是过强比较和人群概括。不要把角鲨烷与易氧化的角鲨烯风险直接混用。",
+      "summary": "角鲨烷是性质较稳定的饱和烃类柔润剂，可用于柔润皮肤并帮助减少水分蒸发。它与人体皮脂中易氧化的角鲨烯是不同物质，不应混同；具体肤感与适用肤质取决于用量和完整配方，不宜一概概括为所有肤质均适用。",
       "evidence": {
         "level": "limited",
         "summary": "核心方向合理，但浓度、剂型、原料规格、完整配方与适用人群会影响结果，不能无条件外推。",
@@ -118,7 +118,7 @@
       "regulation": null,
       "cautions": [],
       "targetSection": "moisture",
-      "updatedAt": "2026-07-30",
+      "updatedAt": "2026-12-15",
       "safetyProfile": {
         "irritationPotential": null,
         "sensitization": null,
@@ -139,7 +139,7 @@
       "functions": [
         "保湿"
       ],
-      "summary": "保湿、改善屏障有临床支持；“敏感肌和所有医美术后均可”需要改为依术式和医生应，泛醇也并非零过敏风险。",
+      "summary": "泛醇（维生素B5前体，右泛醇）有临床研究支持其保湿与辅助屏障恢复作用，整体耐受性较好但并非零过敏风险。敏感肌或医美术后是否适用，需结合具体术式、创面状态及医生建议，不宜笼统归为所有术后通用。",
       "evidence": {
         "level": "limited",
         "summary": "核心方向合理，但浓度、剂型、原料规格、完整配方与适用人群会影响结果，不能无条件外推。",
@@ -150,7 +150,7 @@
       "regulation": null,
       "cautions": [],
       "targetSection": "moisture",
-      "updatedAt": "2026-07-30",
+      "updatedAt": "2026-12-15",
       "safetyProfile": {
         "irritationPotential": null,
         "sensitization": null,
@@ -204,7 +204,7 @@
       "functions": [
         "美白"
       ],
-      "summary": "抗氧化和改善色沉方向合理，但稳定性、pH、载体影响很大；“把既有黑色素还原成无色”过度简化。系统综述样本量仍不大。",
+      "summary": "维生素C（抗坏血酸）是经典水溶性抗氧化成分，外用有改善光老化与色素沉着的临床研究支持，但现有系统综述的样本量仍相对有限。其实际表现高度依赖稳定性、配方pH与递送载体，作用机制也不能简单理解为“把既有黑色素直接还原成无色”。",
       "evidence": {
         "level": "limited",
         "summary": "核心方向合理，但浓度、剂型、原料规格、完整配方与适用人群会影响结果，不能无条件外推。",
@@ -215,7 +215,7 @@
       "regulation": null,
       "cautions": [],
       "targetSection": "whitening",
-      "updatedAt": "2026-07-30",
+      "updatedAt": "2026-12-15",
       "safetyProfile": {
         "irritationPotential": null,
         "sensitization": null,
@@ -275,7 +275,7 @@
       "functions": [
         "美白"
       ],
-      "summary": "黄褐斑证据总体支持，但口服、注射、局部给药不能混为一谈；“尤其有效/安全”需说明研究异质性、浓度和医学评估。",
+      "summary": "传明酸（氨甲环酸）在黄褐斑管理中有多项临床研究支持，但口服、注射与外用涂抹的给药途径、证据强度及风险边界截然不同，不能混为一谈。外用成品的实际改善幅度受浓度、剂型及研究异质性影响，黄褐斑等色素问题仍需结合医学评估。",
       "evidence": {
         "level": "limited",
         "summary": "核心方向合理，但浓度、剂型、原料规格、完整配方与适用人群会影响结果，不能无条件外推。",
@@ -286,7 +286,7 @@
       "regulation": null,
       "cautions": [],
       "targetSection": "whitening",
-      "updatedAt": "2026-07-30",
+      "updatedAt": "2026-12-15",
       "safetyProfile": {
         "irritationPotential": null,
         "sensitization": null,
@@ -391,7 +391,7 @@
       "functions": [
         "抗老"
       ],
-      "summary": "“胜肽”是异质性很大的总类，不能统一写成启动胶原、类肉毒和温和安全。2026 系统综述显示外用证据仍少于口服且效果较温和，应按具体 INCI 分开。",
+      "summary": "“胜肽”是一大类结构与功能差异显著的短链氨基酸总称，不同具体INCI成分的作用机制、证据强度和耐受性不能一概而论。2026年系统综述显示，外用肽类抗老的人体随机试验证据仍少于口服研究且整体效果较温和，不宜笼统归结为启动胶原或类肉毒作用。",
       "evidence": {
         "level": "limited",
         "summary": "核心方向合理，但浓度、剂型、原料规格、完整配方与适用人群会影响结果，不能无条件外推。",
@@ -402,7 +402,7 @@
       "regulation": null,
       "cautions": [],
       "targetSection": "antiaging",
-      "updatedAt": "2026-07-30",
+      "updatedAt": "2026-12-15",
       "safetyProfile": {
         "irritationPotential": null,
         "sensitization": null,
@@ -423,7 +423,7 @@
       "functions": [
         "抗老"
       ],
-      "summary": "有小样本/企业参与研究，但“强化 DEJ、30%专业级、只有价格较高这一项不足、浓度与效果呈单向增加”远超证据。早期随机人体试验仅为很小样本，且不能反推商业产品中的“玻色因浓度”。",
+      "summary": "玻色因（羟丙基四氢吡喃三醇，C-木糖苷衍生物）已有小样本先导试验及企业参与研究探索其对老化皮肤指标的影响，但现有独立人体证据仍然有限。高浓度分级宣称与“浓度越高效果越强”缺乏充分独立人体证据支撑，且不能由商业成品宣传直接反推纯活性物含量。",
       "evidence": {
         "level": "limited",
         "summary": "核心方向合理，但浓度、剂型、原料规格、完整配方与适用人群会影响结果，不能无条件外推。",
@@ -434,7 +434,7 @@
       "regulation": null,
       "cautions": [],
       "targetSection": "antiaging",
-      "updatedAt": "2026-07-30",
+      "updatedAt": "2026-12-15",
       "safetyProfile": {
         "irritationPotential": null,
         "sensitization": null,
@@ -483,7 +483,7 @@
       "functions": [
         "抗老"
       ],
-      "summary": "页面承认人体证据有限是对的；“抗氧化为维 E 500 倍”多为特定体外体系，不能等于护肤效果。现有综述中许多研究为口服、小样本或商业资助。",
+      "summary": "虾青素为类胡萝卜素类抗氧化成分，外用改善皮肤老化的人体证据目前较为有限。“抗氧化力为维生素E 500倍”多来自特定体外化学体系，不能直接等同于护肤效果；现有临床综述中相当一部分研究采用口服补充剂、样本量较小或涉及商业资助。",
       "evidence": {
         "level": "limited",
         "summary": "核心方向合理，但浓度、剂型、原料规格、完整配方与适用人群会影响结果，不能无条件外推。",
@@ -494,7 +494,7 @@
       "regulation": null,
       "cautions": [],
       "targetSection": "antiaging",
-      "updatedAt": "2026-07-30",
+      "updatedAt": "2026-12-15",
       "safetyProfile": {
         "irritationPotential": null,
         "sensitization": null,
@@ -594,7 +594,7 @@
       "functions": [
         "祛痘"
       ],
-      "summary": "痤疮、炎症后色沉和黄褐斑有医学用途；孕期通常可考虑使用，但应写“ACOG 列为可用成分之一，个体仍咨询医生”，而非无条件“孕期安全”。",
+      "summary": "壬二酸用于痤疮、炎症后色沉和黄褐斑有临床应用。ACOG将其列为孕期可用的OTC成分之一；个体仍应按产品标签使用，出现持续刺激或正在接受处方治疗时咨询医生。",
       "evidence": {
         "level": "strong",
         "summary": "孕期结论来自专业学会指南；不支持“15–20%对所有人效果最佳”的绝对表述。",
@@ -605,7 +605,7 @@
       "regulation": null,
       "cautions": [],
       "targetSection": "acne",
-      "updatedAt": "2026-07-30",
+      "updatedAt": "2026-12-15",
       "safetyProfile": {
         "irritationPotential": null,
         "sensitization": null,
@@ -623,7 +623,7 @@
       "functions": [
         "祛痘"
       ],
-      "summary": "有一定痤疮辅助证据；需要强调氧化后致敏风险、浓度和载体，不能只写“一定会灼伤/稀释就安全”。",
+      "summary": "茶树精油有一定的轻度痤疮辅助护理研究，但其刺激与接触致敏风险不容忽视。精油经光和空气氧化后致敏性会升高，安全性取决于浓度、载体、储存状态与个体耐受，不能简单理解为稀释后即无风险。",
       "evidence": {
         "level": "limited",
         "summary": "核心方向合理，但浓度、剂型、原料规格、完整配方与适用人群会影响结果，不能无条件外推。",
@@ -634,7 +634,7 @@
       "regulation": null,
       "cautions": [],
       "targetSection": "acne",
-      "updatedAt": "2026-07-30",
+      "updatedAt": "2026-12-15",
       "safetyProfile": {
         "irritationPotential": null,
         "sensitization": null,
@@ -654,7 +654,7 @@
       "functions": [
         "修复"
       ],
-      "summary": "部分提取物/标志物有抗炎和创面相关研究；“敏感肌/医美术后优先选择”需限定标准化原料、成品和术后医嘱。",
+      "summary": "部分标准化积雪草提取物及其三萜类标志成分有抗炎与创面修护相关研究，但不同原料规格差异较大。敏感肌或医美术后是否适用，取决于标准化原料、具体成品配方与术后医嘱，不能作无条件通用推荐。",
       "evidence": {
         "level": "limited",
         "summary": "核心方向合理，但浓度、剂型、原料规格、完整配方与适用人群会影响结果，不能无条件外推。",
@@ -665,7 +665,7 @@
       "regulation": null,
       "cautions": [],
       "targetSection": "repair",
-      "updatedAt": "2026-07-30",
+      "updatedAt": "2026-12-15",
       "safetyProfile": {
         "irritationPotential": null,
         "sensitization": null,
@@ -683,7 +683,7 @@
       "functions": [
         "修复"
       ],
-      "summary": "舒缓和保湿可作保守表述；“深层补水、促进细胞增殖”证据不足。新鲜叶乳胶相关物主要是芦荟素（aloin）等蒽醌，不能笼统写“大黄素”。",
+      "summary": "芦荟在护肤品中常用于舒缓与保湿，但“深层补水”或“促进皮肤细胞增殖”的独立人体证据不足。需区分纯化芦荟凝胶与新鲜叶乳胶：新鲜叶乳胶含芦荟素（aloin）等蒽醌类刺激物，不宜笼统归为“大黄素”或直接涂抹于皮肤。",
       "evidence": {
         "level": "limited",
         "summary": "核心方向合理，但浓度、剂型、原料规格、完整配方与适用人群会影响结果，不能无条件外推。",
@@ -694,7 +694,7 @@
       "regulation": null,
       "cautions": [],
       "targetSection": "repair",
-      "updatedAt": "2026-07-30",
+      "updatedAt": "2026-12-15",
       "safetyProfile": {
         "irritationPotential": null,
         "sensitization": null,
@@ -712,7 +712,7 @@
       "functions": [
         "修复"
       ],
-      "summary": "尿囊素常用于润肤和舒缓类配方；“绝对无不良反应”及仅凭该成分即可治疗疤痕或促进伤口愈合的说法证据不足。",
+      "summary": "尿囊素常用于润肤、皮肤保护和舒缓类配方，整体耐受性较好，但不能作“毫无不良反应”的绝对保证；仅凭化妆品中添加该成分不足以证明其具备淡化疤痕或促进伤口愈合的临床疗效。",
       "evidence": {
         "level": "insufficient",
         "summary": "原说法含夸大、混淆或证据跨级；仅保留可核验边界，独立人体功效证据仍不足。",
@@ -723,7 +723,7 @@
       "regulation": null,
       "cautions": [],
       "targetSection": "repair",
-      "updatedAt": "2026-07-30",
+      "updatedAt": "2026-12-15",
       "safetyProfile": {
         "irritationPotential": null,
         "sensitization": null,
@@ -781,7 +781,8 @@
         "sunscreen"
       ],
       "functions": [
-        "安全"
+        "紫外线吸收剂",
+        "配方光稳定剂"
       ],
       "summary": "氧苯酮是受监管的防晒剂。欧盟：脸/手/唇产品最高6%，身体产品通常2.2%，其他配方保护用途0.5%；同一配方兼作保护剂时UV滤剂量还会相应下调。FDA拟议结论为仍需更多安全数据，并非已判定不安全。",
       "evidence": {
@@ -804,7 +805,7 @@
       },
       "cautions": [],
       "targetSection": "sunscreen",
-      "updatedAt": "2026-07-30",
+      "updatedAt": "2026-12-15",
       "safetyProfile": {
         "irritationPotential": null,
         "sensitization": null,
@@ -827,7 +828,7 @@
         "sunscreen"
       ],
       "functions": [
-        "安全"
+        "无机紫外线防晒剂"
       ],
       "summary": "二氧化钛和氧化锌防晒主要通过吸收并辅以散射/反射紫外线；氧化锌的长波UVA覆盖通常优于二氧化钛。FDA拟议评估支持非喷雾等规定剂型至25%的GRASE结论；皮肤涂抹与喷雾吸入风险需分开评估。",
       "evidence": {
@@ -843,7 +844,7 @@
       "regulation": null,
       "cautions": [],
       "targetSection": "sunscreen",
-      "updatedAt": "2026-07-30",
+      "updatedAt": "2026-12-15",
       "safetyProfile": {
         "irritationPotential": null,
         "sensitization": null,
@@ -863,7 +864,7 @@
         "safety"
       ],
       "functions": [
-        "安全"
+        "药物成分（普通化妆品禁用）"
       ],
       "summary": "糖皮质激素是药物类别；中国禁用原料目录禁止其作为普通化妆品原料。违法的是把药物擅自加入或以化妆品名义销售，不等于经批准、按医嘱使用的外用激素药本身“非法”。",
       "evidence": {
@@ -886,7 +887,7 @@
         "怀疑化妆品违法添加时停止继续使用并尽快就医；正在按医嘱使用药品者不要自行停药。"
       ],
       "targetSection": "safety",
-      "updatedAt": "2026-07-30",
+      "updatedAt": "2026-12-15",
       "safetyProfile": {
         "irritationPotential": null,
         "sensitization": null,
@@ -914,7 +915,7 @@
         "safety"
       ],
       "functions": [
-        "安全"
+        "防腐剂"
       ],
       "summary": "Parabens是成分家族，不能整体标为“高风险内分泌干扰物”。欧盟Methylparaben、Ethylparaben单酯最高0.4%（以酸计），允许酯类混合物总量最高0.8%；Butylparaben与Propylparaben合计最高0.14%，并有儿童尿布区用途限制。FDA现有资料不足以证明化妆品当前使用方式会影响人体健康。",
       "evidence": {
@@ -939,7 +940,7 @@
       },
       "cautions": [],
       "targetSection": "safety",
-      "updatedAt": "2026-07-30",
+      "updatedAt": "2026-12-15",
       "safetyProfile": {
         "irritationPotential": null,
         "sensitization": null,
@@ -958,9 +959,9 @@
         "safety"
       ],
       "functions": [
-        "安全"
+        "防腐剂"
       ],
-      "summary": "MIT与MCI/MI是重要接触致敏关注物。欧盟规定MIT单用或MCI/MI混合物均仅限淋洗类，成品最高0.0015%；原页面“MIT≤0.01%”已修正。",
+      "summary": "MIT（甲基异噻唑啉酮）与MCI/MI混合物是重要的接触致敏关注防腐剂。欧盟规定MIT单用或MCI/MI混合物均仅限淋洗类产品，成品最高浓度均为0.0015%，且两者不得在同一产品中并用。",
       "evidence": {
         "level": "strong",
         "summary": "欧盟法规直接规定产品类别和最高浓度。",
@@ -981,7 +982,7 @@
       },
       "cautions": [],
       "targetSection": "safety",
-      "updatedAt": "2026-07-30",
+      "updatedAt": "2026-12-15",
       "safetyProfile": {
         "irritationPotential": null,
         "sensitization": null,
@@ -1035,7 +1036,7 @@
       "functions": [
         "美白"
       ],
-      "summary": "抗氧化和在特定 C+E+阿魏酸配方中提高稳定性合理；不能把该复配配方结果推广为任何含阿魏酸产品均“固定倍数增效”。",
+      "summary": "阿魏酸具有抗氧化作用；15%维C+1%维E+0.5%阿魏酸的特定配方曾显示相对维C+维E约两倍的光保护，并非所有含阿魏酸产品均可“提升8倍”。",
       "evidence": {
         "level": "limited",
         "summary": "结论来自特定配方和受控紫外线实验，不能外推为原料通用倍数。",
@@ -1046,7 +1047,7 @@
       "regulation": null,
       "cautions": [],
       "targetSection": "whitening",
-      "updatedAt": "2026-07-30",
+      "updatedAt": "2026-12-15",
       "safetyProfile": {
         "irritationPotential": null,
         "sensitization": null,
@@ -1096,7 +1097,7 @@
       "functions": [
         "抗老"
       ],
-      "summary": "眼周暂时性消肿有一定合理性；“促进微循环/脂肪分解”不能直接等同于持久去眼袋或瘦脸。",
+      "summary": "外用咖啡因常用于眼部及身体护理配方，部分产品可带来短时减轻眼周浮肿的外观改善。但体外或理论上的微循环、脂肪分解机制不能直接等同于持久去眼袋或瘦脸功效。",
       "evidence": {
         "level": "limited",
         "summary": "核心方向合理，但浓度、剂型、原料规格、完整配方与适用人群会影响结果，不能无条件外推。",
@@ -1107,7 +1108,7 @@
       "regulation": null,
       "cautions": [],
       "targetSection": "antiaging",
-      "updatedAt": "2026-07-30",
+      "updatedAt": "2026-12-15",
       "safetyProfile": {
         "irritationPotential": null,
         "sensitization": null,
@@ -1128,7 +1129,7 @@
       "functions": [
         "祛痘"
       ],
-      "summary": "脂溶性及角质调理定位合理；“更易渗透毛孔、更温和”是配方/浓度依赖，不应作为整个原料的确定比较。",
+      "summary": "辛酰水杨酸（LHA）是水杨酸的脂溶性衍生物，常用于角质调理类配方。其相对水杨酸的温和度与毛孔作用特点取决于具体浓度、pH和载体配方，不应作为整个原料的固定优劣比较。",
       "evidence": {
         "level": "limited",
         "summary": "核心方向合理，但浓度、剂型、原料规格、完整配方与适用人群会影响结果，不能无条件外推。",
@@ -1139,7 +1140,7 @@
       "regulation": null,
       "cautions": [],
       "targetSection": "acne",
-      "updatedAt": "2026-07-30",
+      "updatedAt": "2026-12-15",
       "safetyProfile": {
         "irritationPotential": null,
         "sensitization": null,
@@ -1160,7 +1161,7 @@
       "functions": [
         "防晒"
       ],
-      "summary": "UVB/短 UVA 及辅助稳定某些阿伏苯宗配方合理；不是所有含量都“中风险”，也不能说精华中出现就一定为了保护活性物。补欧盟 9%/10%限制。",
+      "summary": "奥克立林用于UVB与短波UVA防护，可在部分配方中辅助提高阿伏苯宗的光稳定性。欧盟规定推进剂喷雾产品最高9%、其他产品最高10%；美国FDA拟议评估结论为仍需补充更多安全数据，不等于已判定不安全。",
       "evidence": {
         "level": "strong",
         "summary": "法规限量明确；具体配方中的稳定作用不能一概而论。",
@@ -1181,7 +1182,7 @@
       },
       "cautions": [],
       "targetSection": "sunscreen",
-      "updatedAt": "2026-07-30",
+      "updatedAt": "2026-12-15",
       "safetyProfile": {
         "irritationPotential": null,
         "sensitization": null,
@@ -1202,7 +1203,7 @@
       "functions": [
         "防晒"
       ],
-      "summary": "阿伏苯宗是UVA滤剂，光稳定性取决于完整配方；“30分钟降解50%”“需要搭配奥克立林”等固定结论不能外推到所有成品。FDA拟议评估为仍需更多安全数据。",
+      "summary": "阿伏苯宗是常用长波UVA吸收剂，其光稳定性取决于完整配方体系与稳定方案；“30分钟降解50%”或“只能依赖奥克立林稳定”等固定结论不能外推到所有成品。美国FDA拟议评估结论为仍需补充更多安全数据，不等于已判定不安全。",
       "evidence": {
         "level": "limited",
         "summary": "UVA滤剂身份明确；定量降解和唯一稳定方案缺少对所有成品可通用的证据。",
@@ -1214,7 +1215,7 @@
       "regulation": null,
       "cautions": [],
       "targetSection": "sunscreen",
-      "updatedAt": "2026-07-30",
+      "updatedAt": "2026-12-15",
       "safetyProfile": {
         "irritationPotential": null,
         "sensitization": null,
@@ -1233,9 +1234,10 @@
         "safety"
       ],
       "functions": [
-        "安全"
+        "溶剂",
+        "肤感调节剂"
       ],
-      "summary": "溶剂、促渗和清爽肤感合理；刺激/干燥取决于浓度、配方和屏障状态，不能用“成分表前 5 位”推出固定浓度或所有人风险。",
+      "summary": "乙醇（酒精）是化妆品常用溶剂，可溶解部分原料并带来清爽肤感，也可影响配方铺展与递送。其刺激或干燥感取决于实际浓度、完整配方与皮肤屏障状态，不能仅凭“成分表前5位”反推固定浓度或对所有人的风险。",
       "evidence": {
         "level": "limited",
         "summary": "核心方向合理，但浓度、剂型、原料规格、完整配方与适用人群会影响结果，不能无条件外推。",
@@ -1246,7 +1248,7 @@
       "regulation": null,
       "cautions": [],
       "targetSection": "safety",
-      "updatedAt": "2026-07-30",
+      "updatedAt": "2026-12-15",
       "safetyProfile": {
         "irritationPotential": null,
         "sensitization": null,
@@ -1265,9 +1267,9 @@
         "safety"
       ],
       "functions": [
-        "安全"
+        "芳香剂"
       ],
-      "summary": "香精及部分香料可引起接触过敏，但“无香”不等于零致敏风险。欧盟2023/1545新增56种需单独标示项目，通常在驻留产品超过0.001%、淋洗产品超过0.01%时标示；不合规新品过渡至2026-07-31，既有库存至2028-07-31。",
+      "summary": "香精及部分香料可引起接触过敏，但“无香”不等于零致敏风险。欧盟2023/1545新增56种需单独标示项目，通常在驻留产品超过0.001%、淋洗产品超过0.01%时标示；自2026-07-31起新投放欧盟市场的产品已须适用新规，既有库存过渡至2028-07-31。",
       "evidence": {
         "level": "strong",
         "summary": "欧盟标签法规明确；个体风险仍取决于具体过敏原和暴露。",
@@ -1278,15 +1280,15 @@
       "regulation": {
         "jurisdiction": "EU",
         "status": "labelled-above-threshold",
-        "summary": "新增56种需单独标示项目；通常驻留0.001%、淋洗0.01%，并设2026-07-31/2028-07-31过渡日期。",
+        "summary": "新增56种需单独标示项目；通常驻留0.001%、淋洗0.01%。新品自2026-07-31起已强制适用新标示规则，既有库存过渡至2028-07-31。",
         "sourceIds": [
           "EU-FRAGRANCE-2023"
         ],
-        "checkedAt": "2026-07-30"
+        "checkedAt": "2026-12-15"
       },
       "cautions": [],
       "targetSection": "safety",
-      "updatedAt": "2026-07-30",
+      "updatedAt": "2026-12-15",
       "safetyProfile": {
         "irritationPotential": null,
         "sensitization": null,
@@ -1304,7 +1306,7 @@
         "safety"
       ],
       "functions": [
-        "安全"
+        "防腐剂"
       ],
       "summary": "常用温和防腐剂，安全浓度内广泛使用。极少数人可能刺激。",
       "evidence": {
@@ -1317,7 +1319,7 @@
       "regulation": null,
       "cautions": [],
       "targetSection": "safety",
-      "updatedAt": "2026-07-30",
+      "updatedAt": "2026-12-15",
       "safetyProfile": {
         "irritationPotential": null,
         "sensitization": null,
@@ -1371,7 +1373,7 @@
       "functions": [
         "祛痘"
       ],
-      "summary": "是否含有具活性的菠萝蛋白酶取决于原料规格和加工；不能由“果提取物”名称直接保证酶解去角质。",
+      "summary": "菠萝果提取物常在配方中作皮肤调理成分；原料中是否保留具有活性的菠萝蛋白酶取决于原料规格与加工工艺，不能仅凭“果提取物”名称断定成品具有酶解去角质作用。",
       "evidence": {
         "level": "limited",
         "summary": "核心方向合理，但浓度、剂型、原料规格、完整配方与适用人群会影响结果，不能无条件外推。",
@@ -1382,7 +1384,7 @@
       "regulation": null,
       "cautions": [],
       "targetSection": "acne",
-      "updatedAt": "2026-07-30",
+      "updatedAt": "2026-12-15",
       "safetyProfile": {
         "irritationPotential": null,
         "sensitization": null,
@@ -1434,7 +1436,7 @@
       "functions": [
         "保湿"
       ],
-      "summary": "基础保湿溶剂，温和不刺激。几乎所有精华的基础组分。",
+      "summary": "常见基础保湿剂与溶剂，通常耐受良好，广泛用于各类精华、爽肤水与乳液配方。",
       "evidence": {
         "level": "moderate",
         "summary": "配方功能有资料支持；这不等同于对所有成品的临床功效或无条件安全保证。",
@@ -1498,7 +1500,7 @@
       "functions": [
         "保湿"
       ],
-      "summary": "溶剂、保湿和促渗方向正确；刺激性与浓度、破损皮肤和剂型有关。",
+      "summary": "丙二醇是常见小分子多元醇，在配方中承担溶剂与保湿功能，部分体系中也可影响活性物递送。其刺激潜力与使用浓度、剂型及皮肤是否处于破损状态密切相关。",
       "evidence": {
         "level": "limited",
         "summary": "核心方向合理，但浓度、剂型、原料规格、完整配方与适用人群会影响结果，不能无条件外推。",
@@ -1509,7 +1511,7 @@
       "regulation": null,
       "cautions": [],
       "targetSection": "moisture",
-      "updatedAt": "2026-07-30",
+      "updatedAt": "2026-12-15",
       "safetyProfile": {
         "irritationPotential": null,
         "sensitization": null,
@@ -1527,7 +1529,7 @@
       "functions": [
         "基础"
       ],
-      "summary": "柔润/肤感用途合理；不单独承诺“轻度滋润效果”。",
+      "summary": "月桂酰肌氨酸异丙酯是酯类柔润剂与肤感调节成分，主要用于改善配方铺展性与顺滑触感，不单独承担护肤功效。",
       "evidence": {
         "level": "insufficient",
         "summary": "仅支持配方功能描述，不能把该原料单独外推为护肤功效、产品档次或成品安全结论。",
@@ -1538,7 +1540,7 @@
       "regulation": null,
       "cautions": [],
       "targetSection": "base",
-      "updatedAt": "2026-07-30",
+      "updatedAt": "2026-12-15",
       "safetyProfile": {
         "irritationPotential": null,
         "sensitization": null,
@@ -1558,7 +1560,7 @@
       "functions": [
         "基础"
       ],
-      "summary": "缓冲剂定位正确；“辅助角质代谢/温和去角质”多为特定配方宣称，需成品证据。",
+      "summary": "羟乙基哌嗪乙烷磺酸（HEPES）在配方中主要用作pH缓冲剂；关于“辅助角质代谢”或“温和去角质”的说法多为特定配方体系宣称，实际表现需成品人体证据支持。",
       "evidence": {
         "level": "limited",
         "summary": "核心方向合理，但浓度、剂型、原料规格、完整配方与适用人群会影响结果，不能无条件外推。",
@@ -1569,7 +1571,7 @@
       "regulation": null,
       "cautions": [],
       "targetSection": "base",
-      "updatedAt": "2026-07-30",
+      "updatedAt": "2026-12-15",
       "safetyProfile": {
         "irritationPotential": null,
         "sensitization": null,
@@ -1589,7 +1591,7 @@
       "functions": [
         "基础"
       ],
-      "summary": "增稠、乳化稳定和流变调节描述合理。",
+      "summary": "丙烯酰胺/丙烯酰基二甲基牛磺酸钠共聚物是合成高分子聚合物，在配方中主要承担增稠、乳化稳定与流变调节功能。",
       "evidence": {
         "level": "insufficient",
         "summary": "仅支持配方功能描述，不能把该原料单独外推为护肤功效、产品档次或成品安全结论。",
@@ -1600,7 +1602,7 @@
       "regulation": null,
       "cautions": [],
       "targetSection": "base",
-      "updatedAt": "2026-07-30",
+      "updatedAt": "2026-12-15",
       "safetyProfile": {
         "irritationPotential": null,
         "sensitization": null,
@@ -1618,7 +1620,7 @@
       "functions": [
         "基础"
       ],
-      "summary": "柔润剂/溶剂描述合理；肤感是配方结果。",
+      "summary": "辛基十二醇是支链脂肪醇，在配方中主要用作柔润剂与油相溶剂，具体轻盈或滋润肤感取决于完整配方配比。",
       "evidence": {
         "level": "insufficient",
         "summary": "仅支持配方功能描述，不能把该原料单独外推为护肤功效、产品档次或成品安全结论。",
@@ -1629,7 +1631,7 @@
       "regulation": null,
       "cautions": [],
       "targetSection": "base",
-      "updatedAt": "2026-07-30",
+      "updatedAt": "2026-12-15",
       "safetyProfile": {
         "irritationPotential": null,
         "sensitization": null,
@@ -1649,7 +1651,7 @@
       "functions": [
         "基础"
       ],
-      "summary": "轻质柔润/溶剂描述合理；“挥发”程度应按具体原料和配方表述。",
+      "summary": "异十六烷是轻质支链烷烃类柔润剂与溶剂，常用于调节干爽铺展肤感；其挥发程度取决于原料规格与完整配方体系。",
       "evidence": {
         "level": "insufficient",
         "summary": "仅支持配方功能描述，不能把该原料单独外推为护肤功效、产品档次或成品安全结论。",
@@ -1660,7 +1662,7 @@
       "regulation": null,
       "cautions": [],
       "targetSection": "base",
-      "updatedAt": "2026-07-30",
+      "updatedAt": "2026-12-15",
       "safetyProfile": {
         "irritationPotential": null,
         "sensitization": null,
@@ -1678,7 +1680,7 @@
       "functions": [
         "基础"
       ],
-      "summary": "非离子乳化/表活功能合理。",
+      "summary": "辛基十二醇木糖苷是非离子糖苷类乳化剂与表面活性剂，主要用于帮助油水两相形成稳定乳液。",
       "evidence": {
         "level": "insufficient",
         "summary": "仅支持配方功能描述，不能把该原料单独外推为护肤功效、产品档次或成品安全结论。",
@@ -1689,7 +1691,7 @@
       "regulation": null,
       "cautions": [],
       "targetSection": "base",
-      "updatedAt": "2026-07-30",
+      "updatedAt": "2026-12-15",
       "safetyProfile": {
         "irritationPotential": null,
         "sensitization": null,
@@ -1709,7 +1711,7 @@
       "functions": [
         "基础"
       ],
-      "summary": "乳化/增溶功能合理。",
+      "summary": "聚山梨醇酯-80是非离子表面活性剂，在配方中主要用作乳化剂与增溶剂，帮助油溶性组分均匀分散于水相。",
       "evidence": {
         "level": "insufficient",
         "summary": "仅支持配方功能描述，不能把该原料单独外推为护肤功效、产品档次或成品安全结论。",
@@ -1720,7 +1722,7 @@
       "regulation": null,
       "cautions": [],
       "targetSection": "base",
-      "updatedAt": "2026-07-30",
+      "updatedAt": "2026-12-15",
       "safetyProfile": {
         "irritationPotential": null,
         "sensitization": null,
@@ -1740,7 +1742,7 @@
       "functions": [
         "基础"
       ],
-      "summary": "螯合和帮助配方稳定合理；“防止活性成分氧化”应改“可降低金属离子催化的氧化”。",
+      "summary": "乙二胺二琥珀酸三钠（EDDS三钠）是金属离子螯合剂，可与配方中的微量金属离子结合以维持体系稳定，并降低金属离子催化的氧化风险。",
       "evidence": {
         "level": "insufficient",
         "summary": "仅支持配方功能描述，不能把该原料单独外推为护肤功效、产品档次或成品安全结论。",
@@ -1751,7 +1753,7 @@
       "regulation": null,
       "cautions": [],
       "targetSection": "base",
-      "updatedAt": "2026-07-30",
+      "updatedAt": "2026-12-15",
       "safetyProfile": {
         "irritationPotential": null,
         "sensitization": null,
@@ -1771,7 +1773,7 @@
       "functions": [
         "基础"
       ],
-      "summary": "增稠、稳定和流变调节合理；删除“高端”。",
+      "summary": "聚丙烯酰基二甲基牛磺酸铵是合成高分子聚合物，在配方中主要用于增稠、乳液稳定与流变调节。",
       "evidence": {
         "level": "insufficient",
         "summary": "仅支持配方功能描述，不能把该原料单独外推为护肤功效、产品档次或成品安全结论。",
@@ -1782,7 +1784,7 @@
       "regulation": null,
       "cautions": [],
       "targetSection": "base",
-      "updatedAt": "2026-07-30",
+      "updatedAt": "2026-12-15",
       "safetyProfile": {
         "irritationPotential": null,
         "sensitization": null,
@@ -1802,7 +1804,7 @@
       "functions": [
         "基础"
       ],
-      "summary": "低 HLB，常偏向 W/O 乳化；与聚山梨醇酯复配可用于不同体系，不能单凭它断言稳定 O/W。",
+      "summary": "山梨坦油酸酯属于低HLB值非离子乳化剂，单用时常偏向油包水（W/O）乳化；与聚山梨醇酯等高HLB乳化剂复配时可用于不同乳液体系，不能单凭此成分推断成品为稳定O/W体系。",
       "evidence": {
         "level": "limited",
         "summary": "核心方向合理，但浓度、剂型、原料规格、完整配方与适用人群会影响结果，不能无条件外推。",
@@ -1813,7 +1815,7 @@
       "regulation": null,
       "cautions": [],
       "targetSection": "base",
-      "updatedAt": "2026-07-30",
+      "updatedAt": "2026-12-15",
       "safetyProfile": {
         "irritationPotential": null,
         "sensitization": null,
@@ -1833,7 +1835,7 @@
       "functions": [
         "基础"
       ],
-      "summary": "彩妆中作着色/不透明/珠光辅助的方向合理；最终视觉效果取决于粉体组合。",
+      "summary": "氧化锡是无机粉体原料，常在彩妆及修饰类产品中作为着色、不透明或珠光颜料的辅助组分，最终视觉效果取决于完整粉体组合。",
       "evidence": {
         "level": "insufficient",
         "summary": "仅支持配方功能描述，不能把该原料单独外推为护肤功效、产品档次或成品安全结论。",
@@ -1844,7 +1846,7 @@
       "regulation": null,
       "cautions": [],
       "targetSection": "base",
-      "updatedAt": "2026-07-30",
+      "updatedAt": "2026-12-15",
       "safetyProfile": {
         "irritationPotential": null,
         "sensitization": null,
@@ -1864,7 +1866,7 @@
       "functions": [
         "基础"
       ],
-      "summary": "保湿剂/溶剂功能合理。",
+      "summary": "聚乙二醇-32是水溶性聚乙二醇类原料，在配方中主要承担保湿剂与溶剂功能，并可用于调节质地。",
       "evidence": {
         "level": "insufficient",
         "summary": "仅支持配方功能描述，不能把该原料单独外推为护肤功效、产品档次或成品安全结论。",
@@ -1875,7 +1877,7 @@
       "regulation": null,
       "cautions": [],
       "targetSection": "base",
-      "updatedAt": "2026-07-30",
+      "updatedAt": "2026-12-15",
       "safetyProfile": {
         "irritationPotential": null,
         "sensitization": null,
@@ -1895,7 +1897,7 @@
       "functions": [
         "基础"
       ],
-      "summary": "吸附、增稠、肤感/粉体处理功能合理。",
+      "summary": "甲硅烷基化硅石是经疏水表面处理的二氧化硅粉体，在配方中主要用作吸附剂、增稠剂及粉体与肤感调节成分。",
       "evidence": {
         "level": "insufficient",
         "summary": "仅支持配方功能描述，不能把该原料单独外推为护肤功效、产品档次或成品安全结论。",
@@ -1906,7 +1908,7 @@
       "regulation": null,
       "cautions": [],
       "targetSection": "base",
-      "updatedAt": "2026-07-30",
+      "updatedAt": "2026-12-15",
       "safetyProfile": {
         "irritationPotential": null,
         "sensitization": null,
@@ -1926,7 +1928,7 @@
       "functions": [
         "保湿"
       ],
-      "summary": "多元醇保湿剂兼辅助防腐，比戊二醇更滋润，常见于温和配方。",
+      "summary": "1,2-己二醇是常见多元醇类原料，在配方中兼作保湿剂、溶剂与防腐增效剂；实际滋润度与温和度取决于整体配方与用量，缺乏与戊二醇统一比较的固定结论。",
       "evidence": {
         "level": "moderate",
         "summary": "配方功能有资料支持；这不等同于对所有成品的临床功效或无条件安全保证。",
@@ -1937,7 +1939,7 @@
       "regulation": null,
       "cautions": [],
       "targetSection": "moisture",
-      "updatedAt": "2026-07-30",
+      "updatedAt": "2026-12-15",
       "safetyProfile": {
         "irritationPotential": null,
         "sensitization": null,
@@ -1957,7 +1959,7 @@
       "functions": [
         "保湿"
       ],
-      "summary": "吸湿/皮肤调理合理；保护细胞膜和蛋白的机制多来自非人体皮肤模型，不能直接推出“极端环境也锁水”。",
+      "summary": "海藻糖是非还原性二糖，在化妆品中主要用作吸湿保湿剂和皮肤调理剂。关于其保护细胞膜与蛋白结构的机制多来自非人体皮肤模型，不能直接外推为外用产品在极端环境下仍具备强效锁水能力。",
       "evidence": {
         "level": "limited",
         "summary": "核心方向合理，但浓度、剂型、原料规格、完整配方与适用人群会影响结果，不能无条件外推。",
@@ -1968,7 +1970,7 @@
       "regulation": null,
       "cautions": [],
       "targetSection": "moisture",
-      "updatedAt": "2026-07-30",
+      "updatedAt": "2026-12-15",
       "safetyProfile": {
         "irritationPotential": null,
         "sensitization": null,
@@ -1988,7 +1990,7 @@
       "functions": [
         "基础"
       ],
-      "summary": "肤感、成膜、黏度和分散功能合理；不代表“产生促渗功效”。",
+      "summary": "PEG-12聚二甲基硅氧烷交联聚合物是改性有机硅交联聚合物，在配方中用于调节肤感、成膜、黏度与分散性，并不代表具备促进活性物透皮吸收的功效。",
       "evidence": {
         "level": "insufficient",
         "summary": "仅支持配方功能描述，不能把该原料单独外推为护肤功效、产品档次或成品安全结论。",
@@ -1999,7 +2001,7 @@
       "regulation": null,
       "cautions": [],
       "targetSection": "base",
-      "updatedAt": "2026-07-30",
+      "updatedAt": "2026-12-15",
       "safetyProfile": {
         "irritationPotential": null,
         "sensitization": null,
@@ -2017,9 +2019,10 @@
         "safety"
       ],
       "functions": [
-        "安全"
+        "配方抗氧化剂",
+        "防腐增效剂"
       ],
-      "summary": "抗氧化、配方防腐增效功能合理；“无传统防腐体系”是配方系统属性，不能由这一项单独判断。",
+      "summary": "对羟基苯乙酮是常用配方抗氧化剂与防腐增效剂，常与其他防腐或多元醇体系协同使用。“无传统防腐体系”属于完整配方系统属性，防腐有效性取决于整品挑战测试，不能单凭此成分判断。",
       "evidence": {
         "level": "insufficient",
         "summary": "仅支持配方功能描述，不能把该原料单独外推为护肤功效、产品档次或成品安全结论。",
@@ -2030,7 +2033,7 @@
       "regulation": null,
       "cautions": [],
       "targetSection": "safety",
-      "updatedAt": "2026-07-30",
+      "updatedAt": "2026-12-15",
       "safetyProfile": {
         "irritationPotential": null,
         "sensitization": null,
@@ -2050,7 +2053,7 @@
       "functions": [
         "修复"
       ],
-      "summary": "原料来源、滤液与溶胞产物差异应依据供应商定义；“维稳、提亮、保湿”需分别给成品证据。",
+      "summary": "二裂酵母发酵产物滤液常作皮肤调理与保湿原料使用；其原料来源及与溶胞产物的组成差异取决于供应商定义与工艺规格，“维稳”“提亮”“保湿”等宣称均需各自对应的成品人体证据。",
       "evidence": {
         "level": "limited",
         "summary": "核心方向合理，但浓度、剂型、原料规格、完整配方与适用人群会影响结果，不能无条件外推。",
@@ -2061,7 +2064,7 @@
       "regulation": null,
       "cautions": [],
       "targetSection": "repair",
-      "updatedAt": "2026-07-30",
+      "updatedAt": "2026-12-15",
       "safetyProfile": {
         "irritationPotential": null,
         "sensitization": null,
@@ -2079,7 +2082,7 @@
       "functions": [
         "基础"
       ],
-      "summary": "增稠、稳定和凝胶肤感描述合理。",
+      "summary": "丙烯酰二甲基牛磺酸铵/山嵛醇聚醚-25甲基丙烯酸酯交联聚合物是疏水改性聚合物增稠剂，在配方中用于增稠、乳液稳定和塑造清爽凝胶肤感。",
       "evidence": {
         "level": "insufficient",
         "summary": "仅支持配方功能描述，不能把该原料单独外推为护肤功效、产品档次或成品安全结论。",
@@ -2090,7 +2093,7 @@
       "regulation": null,
       "cautions": [],
       "targetSection": "base",
-      "updatedAt": "2026-07-30",
+      "updatedAt": "2026-12-15",
       "safetyProfile": {
         "irritationPotential": null,
         "sensitization": null,
@@ -2111,7 +2114,7 @@
       "functions": [
         "美白"
       ],
-      "summary": "VC 衍生物和抗氧化/提亮定位合理；“最稳定、最易渗透之一”缺统一头对头临床比较。",
+      "summary": "3-邻-乙基抗坏血酸是水油两亲性的维生素C衍生物，常用于抗氧化与提亮类配方，在部分体系中较纯抗坏血酸更易配制稳定。但关于“最稳定、最易渗透之一”的说法缺乏统一头对头临床比较，实际表现仍取决于完整配方。",
       "evidence": {
         "level": "limited",
         "summary": "核心方向合理，但浓度、剂型、原料规格、完整配方与适用人群会影响结果，不能无条件外推。",
@@ -2122,7 +2125,7 @@
       "regulation": null,
       "cautions": [],
       "targetSection": "whitening",
-      "updatedAt": "2026-07-30",
+      "updatedAt": "2026-12-15",
       "safetyProfile": {
         "irritationPotential": null,
         "sensitization": null,
@@ -2142,7 +2145,7 @@
       "functions": [
         "抗老"
       ],
-      "summary": "体外抗糖化/抗氧化机制合理；外用成品的人体抗皱证据有限，不能只凭机制标“抗老有效”。",
+      "summary": "肌肽是由β-丙氨酸与L-组氨酸构成的二肽，在体外研究中显示出抗氧化与抗糖化机制潜力。但外用成品在人体皮肤上改善皱纹或老化的独立临床证据有限，不能仅凭体外机制断定抗老有效。",
       "evidence": {
         "level": "limited",
         "summary": "核心方向合理，但浓度、剂型、原料规格、完整配方与适用人群会影响结果，不能无条件外推。",
@@ -2153,7 +2156,7 @@
       "regulation": null,
       "cautions": [],
       "targetSection": "antiaging",
-      "updatedAt": "2026-07-30",
+      "updatedAt": "2026-12-15",
       "safetyProfile": {
         "irritationPotential": null,
         "sensitization": null,
@@ -2173,7 +2176,7 @@
       "functions": [
         "美白"
       ],
-      "summary": "甘草相关分子有体外酪氨酸酶/炎症信号研究；成品效果取决于光甘草定含量，不能把整个提取物称为“营销式高价值称谓”。",
+      "summary": "光果甘草根提取物中的光甘草定等特征分子有体外抑制酪氨酸酶与抗炎信号相关研究，但成品效果高度取决于光甘草定等标志物的实际含量与配方体系，不宜将整个提取物泛化为高功效美白活性物。",
       "evidence": {
         "level": "limited",
         "summary": "核心方向合理，但浓度、剂型、原料规格、完整配方与适用人群会影响结果，不能无条件外推。",
@@ -2184,7 +2187,7 @@
       "regulation": null,
       "cautions": [],
       "targetSection": "whitening",
-      "updatedAt": "2026-07-30",
+      "updatedAt": "2026-12-15",
       "safetyProfile": {
         "irritationPotential": null,
         "sensitization": null,
@@ -2202,7 +2205,7 @@
       "functions": [
         "美白"
       ],
-      "summary": "现有资料仅支持“概念性添加为主”，较谨慎；仅保留皮肤调理/抗氧化潜力，不写确定提亮。",
+      "summary": "枣果提取物在化妆品中多作为皮肤调理剂与辅助抗氧化成分使用，目前缺乏充分的独立人体临床证据支持其带来明确的提亮或美白效果。",
       "evidence": {
         "level": "limited",
         "summary": "核心方向合理，但浓度、剂型、原料规格、完整配方与适用人群会影响结果，不能无条件外推。",
@@ -2213,7 +2216,7 @@
       "regulation": null,
       "cautions": [],
       "targetSection": "whitening",
-      "updatedAt": "2026-07-30",
+      "updatedAt": "2026-12-15",
       "safetyProfile": {
         "irritationPotential": null,
         "sensitization": null,
@@ -2231,7 +2234,7 @@
       "functions": [
         "修复"
       ],
-      "summary": "抗炎/抗氧化主要为前临床或原料研究；应只写“皮肤调理潜力，人体证据有限”。",
+      "summary": "茵陈蒿花提取物在化妆品中主要用作皮肤调理成分；其抗炎与抗氧化线索主要来自临床前或原料级研究，独立人体护肤证据仍然有限。",
       "evidence": {
         "level": "limited",
         "summary": "核心方向合理，但浓度、剂型、原料规格、完整配方与适用人群会影响结果，不能无条件外推。",
@@ -2242,7 +2245,7 @@
       "regulation": null,
       "cautions": [],
       "targetSection": "repair",
-      "updatedAt": "2026-07-30",
+      "updatedAt": "2026-12-15",
       "safetyProfile": {
         "irritationPotential": null,
         "sensitization": null,
@@ -2262,7 +2265,7 @@
       "functions": [
         "修复"
       ],
-      "summary": "黄芩苷相关机制合理，但整个提取物含量不固定；“强效”应删除。",
+      "summary": "黄芩根提取物常作皮肤调理与辅助抗氧化成分；尽管特征成分黄芩苷有相关抗炎与抗氧化机制研究，但整株提取物的有效成分含量随规格波动，外用人体证据仍有限。",
       "evidence": {
         "level": "limited",
         "summary": "核心方向合理，但浓度、剂型、原料规格、完整配方与适用人群会影响结果，不能无条件外推。",
@@ -2273,7 +2276,7 @@
       "regulation": null,
       "cautions": [],
       "targetSection": "repair",
-      "updatedAt": "2026-07-30",
+      "updatedAt": "2026-12-15",
       "safetyProfile": {
         "irritationPotential": null,
         "sensitization": null,
@@ -2291,7 +2294,7 @@
       "functions": [
         "美白"
       ],
-      "summary": "抑制酪氨酸酶多为体外或原料数据；缺足够独立人体证据支持“淡斑”。",
+      "summary": "桑根提取物在提亮类配方中多作皮肤调理成分；其抑制酪氨酸酶的资料主要来自体外或原料级测试，尚缺乏足够独立人体临床证据支持明确淡斑效果。",
       "evidence": {
         "level": "limited",
         "summary": "核心方向合理，但浓度、剂型、原料规格、完整配方与适用人群会影响结果，不能无条件外推。",
@@ -2302,7 +2305,7 @@
       "regulation": null,
       "cautions": [],
       "targetSection": "whitening",
-      "updatedAt": "2026-07-30",
+      "updatedAt": "2026-12-15",
       "safetyProfile": {
         "irritationPotential": null,
         "sensitization": null,
@@ -2322,7 +2325,7 @@
       "functions": [
         "基础"
       ],
-      "summary": "螯合/稳定功能合理；“环境友好度不如 EDDS”若保留需给环境归趋数据。",
+      "summary": "EDTA二钠是常用金属离子螯合剂，通过结合微量金属离子维持配方体系稳定、色泽及防腐表现。",
       "evidence": {
         "level": "insufficient",
         "summary": "仅支持配方功能描述，不能把该原料单独外推为护肤功效、产品档次或成品安全结论。",
@@ -2333,7 +2336,7 @@
       "regulation": null,
       "cautions": [],
       "targetSection": "base",
-      "updatedAt": "2026-07-30",
+      "updatedAt": "2026-12-15",
       "safetyProfile": {
         "irritationPotential": null,
         "sensitization": null,
@@ -2351,7 +2354,7 @@
       "functions": [
         "基础"
       ],
-      "summary": "增溶/表活用途合理。",
+      "summary": "PEG-40氢化蓖麻油是非离子表面活性剂，在配方中主要用作增溶剂与乳化剂，常用于帮助少量油溶性原料或香料分散于水基产品。",
       "evidence": {
         "level": "insufficient",
         "summary": "仅支持配方功能描述，不能把该原料单独外推为护肤功效、产品档次或成品安全结论。",
@@ -2362,7 +2365,7 @@
       "regulation": null,
       "cautions": [],
       "targetSection": "base",
-      "updatedAt": "2026-07-30",
+      "updatedAt": "2026-12-15",
       "safetyProfile": {
         "irritationPotential": null,
         "sensitization": null,
@@ -2383,7 +2386,7 @@
       "functions": [
         "基础"
       ],
-      "summary": "缓冲/螯合功能合理；“比柠檬酸温和”不能脱离 pH 和浓度比较。",
+      "summary": "柠檬酸钠是柠檬酸的钠盐，在配方中主要用作pH缓冲剂与螯合剂；其温和度与成品最终pH和浓度相关，不能脱离配方体系单独与柠檬酸比较。",
       "evidence": {
         "level": "insufficient",
         "summary": "仅支持配方功能描述，不能把该原料单独外推为护肤功效、产品档次或成品安全结论。",
@@ -2394,7 +2397,7 @@
       "regulation": null,
       "cautions": [],
       "targetSection": "base",
-      "updatedAt": "2026-07-30",
+      "updatedAt": "2026-12-15",
       "safetyProfile": {
         "irritationPotential": null,
         "sensitization": null,
@@ -2444,7 +2447,7 @@
       "functions": [
         "基础"
       ],
-      "summary": "乳化/表活用途合理；“敏感肌常用”不是安全保证。",
+      "summary": "硬脂酰谷氨酸钠是氨基酸衍生的阴离子乳化剂与表面活性剂，用于乳液稳定与肤感调节；“常见于敏感肌配方”不构成对所有个体的安全保证。",
       "evidence": {
         "level": "insufficient",
         "summary": "仅支持配方功能描述，不能把该原料单独外推为护肤功效、产品档次或成品安全结论。",
@@ -2455,7 +2458,7 @@
       "regulation": null,
       "cautions": [],
       "targetSection": "base",
-      "updatedAt": "2026-07-30",
+      "updatedAt": "2026-12-15",
       "safetyProfile": {
         "irritationPotential": null,
         "sensitization": null,
@@ -2476,7 +2479,7 @@
       "functions": [
         "基础"
       ],
-      "summary": "乳化/皮肤调理和脂质体相关用途合理；不自动等于产生细胞层面的修复功效。",
+      "summary": "磷脂酰胆碱是磷脂类成分，在配方中常作乳化剂、皮肤调理剂及脂质体递送载体组分；外用添加到护肤品中并不自动等同于能直接修复皮肤细胞膜。",
       "evidence": {
         "level": "insufficient",
         "summary": "仅支持配方功能描述，不能把该原料单独外推为护肤功效、产品档次或成品安全结论。",
@@ -2487,7 +2490,7 @@
       "regulation": null,
       "cautions": [],
       "targetSection": "base",
-      "updatedAt": "2026-07-30",
+      "updatedAt": "2026-12-15",
       "safetyProfile": {
         "irritationPotential": null,
         "sensitization": null,
@@ -2505,7 +2508,7 @@
       "functions": [
         "基础"
       ],
-      "summary": "柔润和肤感调节描述合理。",
+      "summary": "季戊四醇四乙基己酸酯是合成酯类柔润剂，在配方中主要用于调节滋润度与顺滑肤感，不单独承担护肤功效。",
       "evidence": {
         "level": "insufficient",
         "summary": "仅支持配方功能描述，不能把该原料单独外推为护肤功效、产品档次或成品安全结论。",
@@ -2516,7 +2519,7 @@
       "regulation": null,
       "cautions": [],
       "targetSection": "base",
-      "updatedAt": "2026-07-30",
+      "updatedAt": "2026-12-15",
       "safetyProfile": {
         "irritationPotential": null,
         "sensitization": null,
@@ -2534,7 +2537,7 @@
       "functions": [
         "基础"
       ],
-      "summary": "挥发性肤感调节用途合理；挥发速度和残留肤感依配方。",
+      "summary": "辛基聚甲基硅氧烷是挥发性轻质有机硅肤感调节剂，可改善涂抹顺滑度，其挥发速度与残留肤感取决于整体配方。",
       "evidence": {
         "level": "insufficient",
         "summary": "仅支持配方功能描述，不能把该原料单独外推为护肤功效、产品档次或成品安全结论。",
@@ -2545,7 +2548,7 @@
       "regulation": null,
       "cautions": [],
       "targetSection": "base",
-      "updatedAt": "2026-07-30",
+      "updatedAt": "2026-12-15",
       "safetyProfile": {
         "irritationPotential": null,
         "sensitization": null,
@@ -2565,7 +2568,7 @@
       "functions": [
         "基础"
       ],
-      "summary": "脂肪醇柔润、增稠、乳化稳定功能合理。",
+      "summary": "山嵛醇是长链饱和脂肪醇，在配方中主要承担柔润、增稠与乳化稳定功能，有助于构建膏体质地。",
       "evidence": {
         "level": "insufficient",
         "summary": "仅支持配方功能描述，不能把该原料单独外推为护肤功效、产品档次或成品安全结论。",
@@ -2576,7 +2579,7 @@
       "regulation": null,
       "cautions": [],
       "targetSection": "base",
-      "updatedAt": "2026-07-30",
+      "updatedAt": "2026-12-15",
       "safetyProfile": {
         "irritationPotential": null,
         "sensitization": null,
@@ -2594,7 +2597,7 @@
       "functions": [
         "基础"
       ],
-      "summary": "成膜/稳定功能合理；具体 INCI 范围较宽，最好补完整名称或 CAS。",
+      "summary": "丙烯酸酯类共聚物钠是合成高分子成膜剂、增稠剂与稳定剂，用于调节黏度与质地；该中文名称涵盖的具体聚合物范围较宽，实际性质因具体INCI规格而异。",
       "evidence": {
         "level": "insufficient",
         "summary": "仅支持配方功能描述，不能把该原料单独外推为护肤功效、产品档次或成品安全结论。",
@@ -2605,7 +2608,7 @@
       "regulation": null,
       "cautions": [],
       "targetSection": "base",
-      "updatedAt": "2026-07-30",
+      "updatedAt": "2026-12-15",
       "safetyProfile": {
         "irritationPotential": null,
         "sensitization": null,
@@ -2623,7 +2626,7 @@
       "functions": [
         "基础"
       ],
-      "summary": "柔润、封闭性肤感合理；“合成角鲨烷替代品”是功能类比，不是化学等同物。",
+      "summary": "氢化聚异丁烯是合成烃类柔润剂，提供柔润与封闭性肤感；虽然在配方中常作角鲨烷的肤感类比替代，但两者并非同一化学物质。",
       "evidence": {
         "level": "limited",
         "summary": "核心方向合理，但浓度、剂型、原料规格、完整配方与适用人群会影响结果，不能无条件外推。",
@@ -2634,7 +2637,7 @@
       "regulation": null,
       "cautions": [],
       "targetSection": "base",
-      "updatedAt": "2026-07-30",
+      "updatedAt": "2026-12-15",
       "safetyProfile": {
         "irritationPotential": null,
         "sensitization": null,
@@ -2654,7 +2657,7 @@
       "functions": [
         "基础"
       ],
-      "summary": "乳化/皮肤调理合理；“产生促渗功效、修复屏障”需由载体结构和成品数据证明。",
+      "summary": "卵磷脂是两亲性磷脂混合物，在配方中主要用作乳化剂与皮肤调理剂；是否能够提升活性物递送或改善皮肤屏障，需由具体载体结构和成品人体数据证明。",
       "evidence": {
         "level": "limited",
         "summary": "核心方向合理，但浓度、剂型、原料规格、完整配方与适用人群会影响结果，不能无条件外推。",
@@ -2665,7 +2668,7 @@
       "regulation": null,
       "cautions": [],
       "targetSection": "base",
-      "updatedAt": "2026-07-30",
+      "updatedAt": "2026-12-15",
       "safetyProfile": {
         "irritationPotential": null,
         "sensitization": null,
@@ -2685,7 +2688,7 @@
       "functions": [
         "抗老"
       ],
-      "summary": "转化链和通常较温和的方向合理，但功效证据弱于视黄醇；属于欧盟 2024/996 管理的维 A 物质，应补 RE 限量。",
+      "summary": "视黄醇棕榈酸酯是维A酯，外用抗老证据通常弱于视黄醇；欧盟2024/996将其纳入维A总量限制（身体乳最高0.05% RE，其他驻留/淋洗产品最高0.3% RE）。孕期及备孕期按预防原则避免维A类外用。",
       "evidence": {
         "level": "strong",
         "summary": "欧盟限制和孕期专业指导明确；具体抗老转化率缺少可靠头对头人体比较。",
@@ -2705,7 +2708,7 @@
       },
       "cautions": [],
       "targetSection": "antiaging",
-      "updatedAt": "2026-07-30",
+      "updatedAt": "2026-12-15",
       "safetyProfile": {
         "irritationPotential": null,
         "sensitization": null,
@@ -2757,7 +2760,7 @@
       "functions": [
         "基础"
       ],
-      "summary": "增稠、稳定和流变调节描述合理。",
+      "summary": "丙烯酸酯类/C10-30烷醇丙烯酸酯交联聚合物是合成高分子交联聚合物，在配方中主要承担增稠、乳液稳定与流变调节功能。",
       "evidence": {
         "level": "insufficient",
         "summary": "仅支持配方功能描述，不能把该原料单独外推为护肤功效、产品档次或成品安全结论。",
@@ -2768,7 +2771,7 @@
       "regulation": null,
       "cautions": [],
       "targetSection": "base",
-      "updatedAt": "2026-07-30",
+      "updatedAt": "2026-12-15",
       "safetyProfile": {
         "irritationPotential": null,
         "sensitization": null,
@@ -2788,7 +2791,7 @@
       "functions": [
         "美白"
       ],
-      "summary": "该物质（检索到CAS 922165-31-9）与Tranexamic Acid Cetyl Ester（TXC）不是同一化学物，已删除“TXC/传明酸酯”错误别名。“本身提亮+助渗”的实际功能和安全性仍应以供应商规格书与成品人体资料为准。",
+      "summary": "该物质（CAS 922165-31-9）与传明酸十六烷基酯（Tranexamic Acid Cetyl Ester，常称TXC）不是同一化学物，两者不应混同。关于其助溶、辅助递送或提亮等实际功能与安全性，仍应以供应商规格书和成品人体资料为准。",
       "evidence": {
         "level": "insufficient",
         "summary": "原说法含夸大、混淆或证据跨级；仅保留可核验边界，独立人体功效证据仍不足。",
@@ -2799,7 +2802,7 @@
       "regulation": null,
       "cautions": [],
       "targetSection": "whitening",
-      "updatedAt": "2026-07-30",
+      "updatedAt": "2026-12-15",
       "safetyProfile": {
         "irritationPotential": null,
         "sensitization": null,
@@ -2852,7 +2855,7 @@
       "functions": [
         "保湿"
       ],
-      "summary": "本质是液态蜡酯，柔润功能正确；“与皮脂高度相似”“适合大多数肤质”应降格为配方和个体相关。",
+      "summary": "霍霍巴籽油的化学本质是液态蜡酯，在配方中主要起柔润与减少水分蒸发作用。其实际肤感与适用性取决于配方比例和个体肤质，不宜简单以“与皮脂相似”推断对大多数肤质均适用。",
       "evidence": {
         "level": "limited",
         "summary": "核心方向合理，但浓度、剂型、原料规格、完整配方与适用人群会影响结果，不能无条件外推。",
@@ -2863,7 +2866,7 @@
       "regulation": null,
       "cautions": [],
       "targetSection": "moisture",
-      "updatedAt": "2026-07-30",
+      "updatedAt": "2026-12-15",
       "safetyProfile": {
         "irritationPotential": null,
         "sensitization": null,
@@ -2913,7 +2916,7 @@
       "functions": [
         "抗老"
       ],
-      "summary": "维 A 酯定位合理，但“刺激性和转化率均居中”缺可靠、统一的头对头人体比较。",
+      "summary": "视黄醇丙酸酯属于维A衍生物，关于其“转化率和刺激性均居中”的说法缺少可靠、统一的头对头人体证据。孕期及备孕期按预防原则避免维A类外用。",
       "evidence": {
         "level": "limited",
         "summary": "缺少足以支持固定强弱排序的人体比较；孕期建议适用于外用维A类。Retinyl Propionate不是欧盟2024/996列名的Retinol、Retinyl Acetate或Retinyl Palmitate，不能自动套用该法规数值。",
@@ -2925,7 +2928,7 @@
       "regulation": null,
       "cautions": [],
       "targetSection": "antiaging",
-      "updatedAt": "2026-07-30",
+      "updatedAt": "2026-12-15",
       "safetyProfile": {
         "irritationPotential": null,
         "sensitization": null,
@@ -2943,7 +2946,7 @@
       "functions": [
         "修复"
       ],
-      "summary": "比整株提取物更明确，但外用成品的浓度和人体证据仍应注明；不宜直接保证促胶原。",
+      "summary": "羟基积雪草苷是积雪草中的单一三萜皂苷单体，化学身份较整株提取物更明确，常用于舒缓修护类配方。成品实际表现取决于添加浓度与人体研究数据，不宜直接保证促胶原功效。",
       "evidence": {
         "level": "limited",
         "summary": "核心方向合理，但浓度、剂型、原料规格、完整配方与适用人群会影响结果，不能无条件外推。",
@@ -2954,7 +2957,7 @@
       "regulation": null,
       "cautions": [],
       "targetSection": "repair",
-      "updatedAt": "2026-07-30",
+      "updatedAt": "2026-12-15",
       "safetyProfile": {
         "irritationPotential": null,
         "sensitization": null,
@@ -3006,7 +3009,7 @@
       "functions": [
         "基础"
       ],
-      "summary": "配方抗氧化剂、保护油脂稳定性的描述合理。",
+      "summary": "季戊四醇四双-叔丁基羟基氢化肉桂酸酯是受阻酚类配方抗氧化剂，主要用于保护配方中的油脂及易氧化组分稳定，不单独作为护肤抗老活性物评估。",
       "evidence": {
         "level": "insufficient",
         "summary": "仅支持配方功能描述，不能把该原料单独外推为护肤功效、产品档次或成品安全结论。",
@@ -3017,7 +3020,7 @@
       "regulation": null,
       "cautions": [],
       "targetSection": "base",
-      "updatedAt": "2026-07-30",
+      "updatedAt": "2026-12-15",
       "safetyProfile": {
         "irritationPotential": null,
         "sensitization": null,
@@ -3066,7 +3069,7 @@
       "functions": [
         "保湿"
       ],
-      "summary": "多糖带来的成膜/肤感合理；舒缓功效需原料规格和成品人体数据。",
+      "summary": "皱波角叉菜提取物富含红藻多糖，在配方中可提供保湿成膜、增稠与顺滑肤感；具体舒缓功效需结合原料规格及成品人体研究数据评估。",
       "evidence": {
         "level": "limited",
         "summary": "核心方向合理，但浓度、剂型、原料规格、完整配方与适用人群会影响结果，不能无条件外推。",
@@ -3077,7 +3080,7 @@
       "regulation": null,
       "cautions": [],
       "targetSection": "moisture",
-      "updatedAt": "2026-07-30",
+      "updatedAt": "2026-12-15",
       "safetyProfile": {
         "irritationPotential": null,
         "sensitization": null,
@@ -3095,7 +3098,7 @@
       "functions": [
         "保湿"
       ],
-      "summary": "该 INCI 名称下的组成由提取部位、溶剂和工艺决定；不能仅凭名称推出“含椰子油及多酚”，应按供应商规格书和成品人体资料描述实际功能。",
+      "summary": "椰子果提取物的具体组成由提取部位、溶剂和工艺决定；不能仅凭该INCI名称推出“含椰子油及多酚”，实际功能需以供应商规格书和成品人体资料为准。",
       "evidence": {
         "level": "insufficient",
         "summary": "原说法含夸大、混淆或证据跨级；仅保留可核验边界，独立人体功效证据仍不足。",
@@ -3122,9 +3125,10 @@
         "safety"
       ],
       "functions": [
-        "安全"
+        "防腐剂",
+        "抑菌成分"
       ],
-      "summary": "防腐/抗菌用途合理；补充欧盟产品类别、0.4%及喷雾/唇/口腔限制。",
+      "summary": "月桂酰精氨酸乙酯盐酸盐（Ethyl Lauroyl Arginate HCl）可作防腐与抑菌成分，其安全性需按产品类别与限量评估。欧盟规定漱口水最高0.15%且不得用于10岁以下儿童；其他允许产品最高0.4%，且不得用于唇部、其他口腔或喷雾产品。",
       "evidence": {
         "level": "strong",
         "summary": "欧盟法规明确区分漱口水与其他产品，并规定浓度、年龄和产品类别限制。",
@@ -3143,7 +3147,7 @@
       },
       "cautions": [],
       "targetSection": "safety",
-      "updatedAt": "2026-07-30",
+      "updatedAt": "2026-12-15",
       "safetyProfile": {
         "irritationPotential": null,
         "sensitization": null,
@@ -3190,7 +3194,7 @@
       "functions": [
         "保湿"
       ],
-      "summary": "保湿/皮肤调理可作一般功能表述；“富含褐藻糖胶、抗氧化”需批次标准化和成品证据。",
+      "summary": "墨角藻提取物来源于褐藻，在化妆品中主要用作保湿与皮肤调理成分。其褐藻糖胶等特征成分的实际含量受原料采集与提取标准化程度影响，具体抗氧化或护肤功效需成品证据支持。",
       "evidence": {
         "level": "limited",
         "summary": "核心方向合理，但浓度、剂型、原料规格、完整配方与适用人群会影响结果，不能无条件外推。",
@@ -3201,7 +3205,7 @@
       "regulation": null,
       "cautions": [],
       "targetSection": "moisture",
-      "updatedAt": "2026-07-30",
+      "updatedAt": "2026-12-15",
       "safetyProfile": {
         "irritationPotential": null,
         "sensitization": null,
@@ -3219,7 +3223,7 @@
       "functions": [
         "修复"
       ],
-      "summary": "氨基酸/皮肤调理合理；蜂来源蛋白可能涉及个体过敏，不能只标低风险和“滋养修复”。",
+      "summary": "水解蜂王浆蛋白由蜂王浆经水解得到，在配方中主要作氨基酸类皮肤调理与保湿成分。因属于蜂产品来源蛋白，部分人群可能存在接触过敏风险，不宜笼统归为低过敏或确定修复功效。",
       "evidence": {
         "level": "limited",
         "summary": "核心方向合理，但浓度、剂型、原料规格、完整配方与适用人群会影响结果，不能无条件外推。",
@@ -3230,7 +3234,7 @@
       "regulation": null,
       "cautions": [],
       "targetSection": "repair",
-      "updatedAt": "2026-07-30",
+      "updatedAt": "2026-12-15",
       "safetyProfile": {
         "irritationPotential": null,
         "sensitization": null,
@@ -3248,7 +3252,7 @@
       "functions": [
         "保湿"
       ],
-      "summary": "可保留“皮肤调理/成膜”这类保守表述；具体舒缓和水膜功效证据有限。",
+      "summary": "海星枝管藻提取物在配方中主要用作皮肤调理与成膜保湿成分；关于特定舒缓或“水膜”功效的独立人体临床证据仍然有限。",
       "evidence": {
         "level": "limited",
         "summary": "核心方向合理，但浓度、剂型、原料规格、完整配方与适用人群会影响结果，不能无条件外推。",
@@ -3259,7 +3263,7 @@
       "regulation": null,
       "cautions": [],
       "targetSection": "moisture",
-      "updatedAt": "2026-07-30",
+      "updatedAt": "2026-12-15",
       "safetyProfile": {
         "irritationPotential": null,
         "sensitization": null,
@@ -3280,7 +3284,7 @@
       "functions": [
         "基础"
       ],
-      "summary": "柔润、溶剂/载体功能合理。",
+      "summary": "辛酸/癸酸甘油三酯是中链脂肪酸甘油三酯，在配方中广泛用作柔润剂和油溶性原料的溶剂载体。",
       "evidence": {
         "level": "insufficient",
         "summary": "仅支持配方功能描述，不能把该原料单独外推为护肤功效、产品档次或成品安全结论。",
@@ -3291,7 +3295,7 @@
       "regulation": null,
       "cautions": [],
       "targetSection": "base",
-      "updatedAt": "2026-07-30",
+      "updatedAt": "2026-12-15",
       "safetyProfile": {
         "irritationPotential": null,
         "sensitization": null,
@@ -3311,7 +3315,7 @@
       "functions": [
         "基础"
       ],
-      "summary": "增稠、悬浮和流变调节描述合理。",
+      "summary": "卡波姆是交联聚丙烯酸类高分子增稠剂，经碱中和后用于增稠、悬浮稳定与流变调节。",
       "evidence": {
         "level": "insufficient",
         "summary": "仅支持配方功能描述，不能把该原料单独外推为护肤功效、产品档次或成品安全结论。",
@@ -3322,7 +3326,7 @@
       "regulation": null,
       "cautions": [],
       "targetSection": "base",
-      "updatedAt": "2026-07-30",
+      "updatedAt": "2026-12-15",
       "safetyProfile": {
         "irritationPotential": null,
         "sensitization": null,
@@ -3342,7 +3346,7 @@
       "functions": [
         "基础"
       ],
-      "summary": "增溶/乳化功能合理；具体是否用于卸妆取决于配方。",
+      "summary": "聚山梨醇酯-20是水溶性非离子表面活性剂，主要用作增溶剂与乳化剂；是否用于卸妆或清洁取决于具体配方定位与用量。",
       "evidence": {
         "level": "insufficient",
         "summary": "仅支持配方功能描述，不能把该原料单独外推为护肤功效、产品档次或成品安全结论。",
@@ -3353,7 +3357,7 @@
       "regulation": null,
       "cautions": [],
       "targetSection": "base",
-      "updatedAt": "2026-07-30",
+      "updatedAt": "2026-12-15",
       "safetyProfile": {
         "irritationPotential": null,
         "sensitization": null,
@@ -3374,7 +3378,7 @@
       "functions": [
         "基础"
       ],
-      "summary": "增稠和稳定功能正确。",
+      "summary": "黄原胶是微生物发酵多糖，在配方中主要用作增稠剂、稳定剂与悬浮剂。",
       "evidence": {
         "level": "insufficient",
         "summary": "仅支持配方功能描述，不能把该原料单独外推为护肤功效、产品档次或成品安全结论。",
@@ -3385,7 +3389,7 @@
       "regulation": null,
       "cautions": [],
       "targetSection": "base",
-      "updatedAt": "2026-07-30",
+      "updatedAt": "2026-12-15",
       "safetyProfile": {
         "irritationPotential": null,
         "sensitization": null,
@@ -3403,9 +3407,9 @@
         "safety"
       ],
       "functions": [
-        "安全"
+        "配方抗氧化剂"
       ],
-      "summary": "配方抗氧化功能正确；应写欧盟口腔和其他驻留/淋洗产品的具体上限，而非笼统“高浓度有争议”。",
+      "summary": "丁羟甲苯（BHT）是常用配方抗氧化剂。欧盟按产品类别设定上限：漱口水最高0.001%、牙膏最高0.1%、其他驻留或淋洗产品最高0.8%，不能仅以“高浓度有争议”笼统概括。",
       "evidence": {
         "level": "strong",
         "summary": "欧盟法规直接规定分产品类别限量。",
@@ -3424,7 +3428,7 @@
       },
       "cautions": [],
       "targetSection": "safety",
-      "updatedAt": "2026-07-30",
+      "updatedAt": "2026-12-15",
       "safetyProfile": {
         "irritationPotential": null,
         "sensitization": null,
@@ -3442,7 +3446,7 @@
       "functions": [
         "基础"
       ],
-      "summary": "长链脂肪醇柔润、增稠/助乳化用途合理。",
+      "summary": "C20-22醇是长链脂肪醇混合物，在配方中主要用作柔润剂、增稠剂与助乳化剂。",
       "evidence": {
         "level": "insufficient",
         "summary": "仅支持配方功能描述，不能把该原料单独外推为护肤功效、产品档次或成品安全结论。",
@@ -3453,7 +3457,7 @@
       "regulation": null,
       "cautions": [],
       "targetSection": "base",
-      "updatedAt": "2026-07-30",
+      "updatedAt": "2026-12-15",
       "safetyProfile": {
         "irritationPotential": null,
         "sensitization": null,
@@ -3473,7 +3477,7 @@
       "functions": [
         "基础"
       ],
-      "summary": "溶剂/保湿功能合理；“帮助活性成分”不应暗示促渗。",
+      "summary": "聚乙二醇-20是水溶性聚乙二醇类原料，在配方中主要用作溶剂与保湿剂，不表示具备经皮促渗功效。",
       "evidence": {
         "level": "insufficient",
         "summary": "仅支持配方功能描述，不能把该原料单独外推为护肤功效、产品档次或成品安全结论。",
@@ -3484,7 +3488,7 @@
       "regulation": null,
       "cautions": [],
       "targetSection": "base",
-      "updatedAt": "2026-07-30",
+      "updatedAt": "2026-12-15",
       "safetyProfile": {
         "irritationPotential": null,
         "sensitization": null,
@@ -3505,7 +3509,7 @@
       "functions": [
         "基础"
       ],
-      "summary": "植物油柔润功能合理；维 E/亚油酸含量随精制程度和批次变化。",
+      "summary": "玉米油是植物来源油脂，在配方中主要用作柔润剂；其天然伴生的维生素E、亚油酸等微量成分含量随精制程度和批次变化。",
       "evidence": {
         "level": "insufficient",
         "summary": "仅支持配方功能描述，不能把该原料单独外推为护肤功效、产品档次或成品安全结论。",
@@ -3516,7 +3520,7 @@
       "regulation": null,
       "cautions": [],
       "targetSection": "base",
-      "updatedAt": "2026-07-30",
+      "updatedAt": "2026-12-15",
       "safetyProfile": {
         "irritationPotential": null,
         "sensitization": null,
@@ -3536,7 +3540,7 @@
       "functions": [
         "基础"
       ],
-      "summary": "乳化、脂质体/载体稳定用途合理；“产生促渗功效”需具体载体和人体数据。",
+      "summary": "磷脂是两亲性脂质组分，在配方中常作乳化剂及脂质体等递送载体的稳定成分；其是否促进活性物经皮递送需由具体载体和人体数据证明。",
       "evidence": {
         "level": "limited",
         "summary": "核心方向合理，但浓度、剂型、原料规格、完整配方与适用人群会影响结果，不能无条件外推。",
@@ -3547,7 +3551,7 @@
       "regulation": null,
       "cautions": [],
       "targetSection": "base",
-      "updatedAt": "2026-07-30",
+      "updatedAt": "2026-12-15",
       "safetyProfile": {
         "irritationPotential": null,
         "sensitization": null,
@@ -3567,7 +3571,7 @@
       "functions": [
         "抗老"
       ],
-      "summary": "色素/抗氧化和维 A 前体身份正确；外用抗光老的人体证据有限，也不能按视黄醇功效理解。",
+      "summary": "β-胡萝卜素是类胡萝卜素类色素，具有抗氧化性质并属于体内维生素A前体；但外用抗光老化的人体临床证据有限，不能按视黄醇等外用维A类成分的功效理解。",
       "evidence": {
         "level": "limited",
         "summary": "核心方向合理，但浓度、剂型、原料规格、完整配方与适用人群会影响结果，不能无条件外推。",
@@ -3578,7 +3582,7 @@
       "regulation": null,
       "cautions": [],
       "targetSection": "antiaging",
-      "updatedAt": "2026-07-30",
+      "updatedAt": "2026-12-15",
       "safetyProfile": {
         "irritationPotential": null,
         "sensitization": null,
@@ -3598,7 +3602,7 @@
       "functions": [
         "美白"
       ],
-      "summary": "油相抗氧化用途合理；“比水溶性 VC 更稳定”需限定体系，人体美白证据不能由抗坏血酸结构直接外推。",
+      "summary": "抗坏血酸棕榈酸酯是脂溶性维生素C衍生物，常用于保护配方油相的抗氧化稳定。其稳定性是否优于水溶性维C取决于具体体系，外用人体美白证据也不能直接由纯抗坏血酸结构外推。",
       "evidence": {
         "level": "limited",
         "summary": "核心方向合理，但浓度、剂型、原料规格、完整配方与适用人群会影响结果，不能无条件外推。",
@@ -3609,7 +3613,7 @@
       "regulation": null,
       "cautions": [],
       "targetSection": "whitening",
-      "updatedAt": "2026-07-30",
+      "updatedAt": "2026-12-15",
       "safetyProfile": {
         "irritationPotential": null,
         "sensitization": null,
@@ -3634,7 +3638,7 @@
       "functions": [
         "洗护"
       ],
-      "summary": "去污强、可刺激，CIR 对短时淋洗和长期接触的结论方向正确；“彻底洗除、不会在体内蓄积”过度绝对，安全应按成品浓度、接触时间和使用部位表达。",
+      "summary": "月桂醇硫酸酯钠（SLS）为清洁力较强的阴离子表面活性剂，其刺激潜力受浓度、接触时间与完整配方影响。CIR评估认为其在短时淋洗后充分冲洗的配方及不致刺激的条件下可安全使用；“致癌”说法缺乏可靠依据，但安全性仍应按成品浓度、接触时间和使用部位判断，不宜作“绝无残留或蓄积”的绝对化概括。",
       "evidence": {
         "level": "moderate",
         "summary": "专家评估支持按使用条件判断，不能把原料名称单独等同于安全或危险。",
@@ -3645,7 +3649,7 @@
       "regulation": null,
       "cautions": [],
       "targetSection": "cleanse",
-      "updatedAt": "2026-07-30",
+      "updatedAt": "2026-12-15",
       "safetyProfile": {
         "irritationPotential": null,
         "sensitization": null,
@@ -3705,7 +3709,7 @@
       "functions": [
         "洗护"
       ],
-      "summary": "两性表活、降低复配体系刺激，以及 DMAPA/酰胺胺杂质与过敏有关的方向合理；纯 CAPB 也不能保证无人过敏。",
+      "summary": "椰油酰胺丙基甜菜碱（CAPB）是常见两性离子表面活性剂，常与阴离子表活复配以稳泡并降低整体清洗体系的刺激性。其接触过敏多与合成残留杂质（如DMAPA、酰胺胺）有关，但高纯度CAPB同样不能保证无人过敏。",
       "evidence": {
         "level": "limited",
         "summary": "核心方向合理，但浓度、剂型、原料规格、完整配方与适用人群会影响结果，不能无条件外推。",
@@ -3716,7 +3720,7 @@
       "regulation": null,
       "cautions": [],
       "targetSection": "cleanse",
-      "updatedAt": "2026-07-30",
+      "updatedAt": "2026-12-15",
       "safetyProfile": {
         "irritationPotential": null,
         "sensitization": null,
@@ -3739,7 +3743,7 @@
       "functions": [
         "洗护"
       ],
-      "summary": "增泡/增稠、IARC 2B 与 Prop 65 提醒合理；危险分类不等于正常淋洗暴露的致癌风险，MEA 也不能笼统称“低风险替代”。",
+      "summary": "椰油酰胺DEA常用于洗护产品的增泡与增稠。IARC将其列为2B类（可能对人类致癌），加州Prop 65亦列入警示名单，但危害分类不等同于正常淋洗暴露下的实际致癌风险；常见替代物椰油酰胺MEA同样需按具体浓度与杂质控制评估，不宜笼统称为低风险替代。",
       "evidence": {
         "level": "limited",
         "summary": "核心方向合理，但浓度、剂型、原料规格、完整配方与适用人群会影响结果，不能无条件外推。",
@@ -3750,7 +3754,7 @@
       "regulation": null,
       "cautions": [],
       "targetSection": "cleanse",
-      "updatedAt": "2026-07-30",
+      "updatedAt": "2026-12-15",
       "safetyProfile": {
         "irritationPotential": null,
         "sensitization": null,
@@ -3777,7 +3781,7 @@
       "functions": [
         "洗护"
       ],
-      "summary": "可在适当配方中较温和、可生物降解；CIR 结论是“在配方做到不刺激时安全”，并非“极温和/儿童敏感肌必选”。烷基糖苷也是已知接触过敏原。",
+      "summary": "葡糖苷类（APG，如癸基葡糖苷）为可生物降解的非离子表面活性剂，在合理配方中通常较为温和。CIR安全评估的前提是“配方设计为不致刺激”，并非对所有儿童或敏感肌无条件适用；同时烷基葡糖苷类也是皮肤科已知的接触过敏原。",
       "evidence": {
         "level": "limited",
         "summary": "核心方向合理，但浓度、剂型、原料规格、完整配方与适用人群会影响结果，不能无条件外推。",
@@ -3789,7 +3793,7 @@
       "regulation": null,
       "cautions": [],
       "targetSection": "cleanse",
-      "updatedAt": "2026-07-30",
+      "updatedAt": "2026-12-15",
       "safetyProfile": {
         "irritationPotential": null,
         "sensitization": null,
@@ -3892,7 +3896,7 @@
       "functions": [
         "洗护"
       ],
-      "summary": "阳离子调理聚合物，中和阴离子表活负电、成柔顺膜减静电。CIR安全，广泛耐受低敏。",
+      "summary": "聚季铵盐-7与聚季铵盐-10为阳离子调理聚合物，可中和发丝表面负电荷、形成柔顺薄膜并减少静电；不同型号聚季铵盐在沉积特性与耐受表现上存在差异，需按具体种类与成品配方评估。",
       "evidence": {
         "level": "moderate",
         "summary": "配方功能有资料支持；这不等同于对所有成品的临床功效或无条件安全保证。",
@@ -3903,7 +3907,7 @@
       "regulation": null,
       "cautions": [],
       "targetSection": "cleanse",
-      "updatedAt": "2026-07-30",
+      "updatedAt": "2026-12-15",
       "safetyProfile": {
         "irritationPotential": null,
         "sensitization": null,
@@ -4130,7 +4134,7 @@
       "functions": [
         "洗护"
       ],
-      "summary": "有机酸防腐方向正确；把它与 VC 列为“禁忌搭配”不成立。苯形成资料主要来自特定饮料体系，且受光、热、金属离子、pH 和配方控制影响。",
+      "summary": "苯甲酸钠与山梨酸钾是常见有机酸盐类防腐剂，多用于偏酸性配方。网传其与维生素C属于“禁忌搭配”并不成立：关于生成痕量苯的资料主要来自特定软饮料体系，且受光照、热量、金属离子、pH和配方控制影响，不能直接套用于常规护肤品搭配。",
       "evidence": {
         "level": "limited",
         "summary": "核心方向合理，但浓度、剂型、原料规格、完整配方与适用人群会影响结果，不能无条件外推。",
@@ -4141,7 +4145,7 @@
       "regulation": null,
       "cautions": [],
       "targetSection": "cleanse",
-      "updatedAt": "2026-07-30",
+      "updatedAt": "2026-12-15",
       "safetyProfile": {
         "irritationPotential": null,
         "sensitization": null,
@@ -4163,7 +4167,7 @@
       "functions": [
         "洗护"
       ],
-      "summary": "同 4.7；应给准确欧盟标签阈值，并把主要消费者风险聚焦在接触过敏。",
+      "summary": "DMDM乙内酰脲是甲醛释放体类防腐剂，主要消费者关注点是接触过敏。欧盟规定成品释放总甲醛超过0.001%（10 ppm）时须标示“releases formaldehyde”（旧规则合规库存过渡期已于2026-07-31结束，现行所有欧盟在售相关成品均适用该阈值）。",
       "evidence": {
         "level": "strong",
         "summary": "欧盟法规明确给出标签阈值；不能把甲醛的致癌分类直接等同于合规成品的实际风险。",
@@ -4174,15 +4178,15 @@
       "regulation": {
         "jurisdiction": "EU",
         "status": "labelled-with-threshold",
-        "summary": "成品释放总甲醛超过0.001%（10 ppm）时需标示“releases formaldehyde”；旧规则合规库存过渡至2026-07-31。",
+        "summary": "成品释放总甲醛超过0.001%（10 ppm）时须标示“releases formaldehyde”（旧规则合规库存过渡期已于2026-07-31结束，现行欧盟市场相关成品均须适用该阈值）。",
         "sourceIds": [
           "EU-FORMALDEHYDE-2022"
         ],
-        "checkedAt": "2026-07-30"
+        "checkedAt": "2026-12-15"
       },
       "cautions": [],
       "targetSection": "cleanse",
-      "updatedAt": "2026-07-30",
+      "updatedAt": "2026-12-15",
       "safetyProfile": {
         "irritationPotential": null,
         "sensitization": null,
@@ -4205,7 +4209,7 @@
       "functions": [
         "洗护"
       ],
-      "summary": "洗发水/沐浴露的珠光乳白外观来源。CIR评估安全，纯装饰性，无功效也无明显风险。",
+      "summary": "乙二醇二硬脂酸酯是洗发水与沐浴露中常用的珠光剂、不透明剂及辅助增稠剂，主要用于呈现珠光乳白外观；属外观修饰类辅助原料，按常规合规用量通常耐受良好，不承担独立护肤功效。",
       "evidence": {
         "level": "moderate",
         "summary": "配方功能有资料支持；这不等同于对所有成品的临床功效或无条件安全保证。",
@@ -4216,7 +4220,7 @@
       "regulation": null,
       "cautions": [],
       "targetSection": "cleanse",
-      "updatedAt": "2026-07-30",
+      "updatedAt": "2026-12-15",
       "safetyProfile": {
         "irritationPotential": null,
         "sensitization": null,

@@ -16,7 +16,7 @@ function appendSourceLinks(container, sourceIds, sourcesById) {
   const links = element('span', 'source-links');
   [...new Set(sourceIds || [])].forEach((sourceId) => {
     const source = sourcesById.get(sourceId);
-    if (!source) return;
+    if (!source || !/^https:\/\//.test(source.url || '')) return;
     const link = element('a', '', `${source.publisher}（核对 ${source.checkedAt}）`);
     link.href = source.url;
     link.target = '_blank';
@@ -44,29 +44,61 @@ function appendDetailRow(container, label, value, className = '') {
   return row;
 }
 
-function safetyValue(value, fallback) {
-  if (Array.isArray(value)) return value.length ? value.join('；') : fallback;
-  return value || fallback;
+function safetyText(value) {
+  if (Array.isArray(value)) return value.filter(Boolean).join('；');
+  if (value && typeof value === 'object') {
+    return Array.isArray(value.text) ? value.text.filter(Boolean).join('；') : String(value.text || '').trim();
+  }
+  return typeof value === 'string' ? value.trim() : '';
+}
+
+function safetyFieldSourceIds(profile, key) {
+  const field = profile?.[key];
+  if (field && typeof field === 'object' && !Array.isArray(field) && Array.isArray(field.sourceIds)) {
+    return field.sourceIds;
+  }
+  const mapped = profile?.sourceIds;
+  if (mapped && typeof mapped === 'object' && !Array.isArray(mapped) && Array.isArray(mapped[key])) {
+    return mapped[key];
+  }
+  return [];
 }
 
 function renderSafetyProfile(ingredient, sourcesById) {
   const profile = ingredient.safetyProfile || {};
   const list = element('dl', 'safety-profile');
   const fallback = '暂无成分级结论，需结合浓度、剂型、完整配方和个人耐受判断。';
-  const irritation = appendDetailRow(list, '刺激与耐受', safetyValue(profile.irritationPotential, fallback));
-  const sensitization = appendDetailRow(list, '致敏提示', safetyValue(profile.sensitization, fallback));
+  const irritationText = safetyText(profile.irritationPotential);
+  const sensitizationText = safetyText(profile.sensitization);
+  const regulationSummary = ingredient.regulation?.summary?.trim() || '';
+  const populationsText = safetyText(profile.specialPopulations);
+
+  const irritation = appendDetailRow(list, '刺激与耐受', irritationText || fallback);
+  const sensitization = appendDetailRow(list, '致敏提示', sensitizationText || fallback);
   const regulation = appendDetailRow(
     list,
     '法规状态',
-    ingredient.regulation?.summary || '未记录成分级限用结论；不代表在所有法域、用途和浓度下均获准。',
+    regulationSummary || '未记录成分级限用结论；不代表在所有法域、用途和浓度下均获准。',
   );
   appendDetailRow(list, '证据等级', `${evidenceLabels[ingredient.evidence.level]}：${ingredient.evidence.summary}`);
-  const populations = appendDetailRow(list, '特殊人群', safetyValue(profile.specialPopulations, '暂无成分级特殊人群结论，应按成品标签及专业建议使用。'));
+  const populations = appendDetailRow(
+    list,
+    '特殊人群',
+    populationsText || '暂无成分级特殊人群结论，应按成品标签及专业建议使用。',
+  );
 
-  appendSourceLinks(irritation.querySelector('dd'), ingredient.evidence?.sourceIds, sourcesById);
-  appendSourceLinks(sensitization.querySelector('dd'), ingredient.evidence?.sourceIds, sourcesById);
-  appendSourceLinks(regulation.querySelector('dd'), ingredient.regulation?.sourceIds, sourcesById);
-  appendSourceLinks(populations.querySelector('dd'), ingredient.evidence?.sourceIds, sourcesById);
+  if (irritationText) {
+    appendSourceLinks(irritation.querySelector('dd'), safetyFieldSourceIds(profile, 'irritationPotential'), sourcesById);
+  }
+  if (sensitizationText) {
+    appendSourceLinks(sensitization.querySelector('dd'), safetyFieldSourceIds(profile, 'sensitization'), sourcesById);
+  }
+  if (regulationSummary) {
+    appendSourceLinks(regulation.querySelector('dd'), ingredient.regulation?.sourceIds, sourcesById);
+  }
+  if (populationsText) {
+    appendSourceLinks(populations.querySelector('dd'), safetyFieldSourceIds(profile, 'specialPopulations'), sourcesById);
+  }
   return list;
 }
 
@@ -105,7 +137,6 @@ export function renderIngredientAccordion(ingredient, sourcesById, category, ope
     const list = element('ul');
     ingredient.cautions.forEach((caution) => list.append(element('li', '', caution)));
     cautions.append(list);
-    appendSourceLinks(cautions, ingredient.evidence?.sourceIds, sourcesById);
     body.append(cautions);
   }
   appendEvidence(body, ingredient, sourcesById);
