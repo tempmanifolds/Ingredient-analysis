@@ -1,0 +1,499 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "成分库 v3",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "$schema",
+    "schemaVersion",
+    "updatedAt",
+    "expectedCount",
+    "ingredients",
+    "categoryMetadata",
+    "categoryGuides"
+  ],
+  "properties": {
+    "$schema": {
+      "const": "./ingredients.schema.json"
+    },
+    "schemaVersion": {
+      "const": 3
+    },
+    "updatedAt": {
+      "type": "string",
+      "format": "date"
+    },
+    "expectedCount": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "ingredients": {
+      "type": "array",
+      "items": {
+        "$ref": "#/definitions/ingredient"
+      },
+      "minItems": 1
+    },
+    "categoryMetadata": {
+      "type": "object",
+      "propertyNames": {
+        "$ref": "#/definitions/category"
+      },
+      "additionalProperties": {
+        "$ref": "#/definitions/metadata"
+      }
+    },
+    "categoryGuides": {
+      "type": "object",
+      "propertyNames": {
+        "$ref": "#/definitions/category"
+      },
+      "additionalProperties": {
+        "type": "array",
+        "items": {
+          "$ref": "#/definitions/guide"
+        },
+        "minItems": 0,
+        "uniqueItems": true
+      }
+    }
+  },
+  "definitions": {
+    "sourceId": {
+      "type": "string",
+      "pattern": "^[A-Z0-9-]+$"
+    },
+    "category": {
+      "type": "string",
+      "pattern": "^[a-z]+$"
+    },
+    "metadata": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "order",
+        "icon",
+        "label",
+        "quickTitle",
+        "examples",
+        "title",
+        "description"
+      ],
+      "properties": {
+        "order": {
+          "type": "integer"
+        },
+        "icon": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "label": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "quickTitle": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "examples": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "description": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        }
+      }
+    },
+    "guide": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "title",
+        "paragraphs",
+        "sourceIds"
+      ],
+      "properties": {
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "paragraphs": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "sourceIds": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/sourceId"
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        }
+      }
+    },
+    "ingredient": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "nameZh",
+        "inci",
+        "aliases",
+        "categories",
+        "functions",
+        "summary",
+        "evidence",
+        "regulations",
+        "cautions",
+        "targetSection",
+        "updatedAt",
+        "safetyProfile"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z]+-[0-9]{3}$"
+        },
+        "nameZh": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "inci": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "aliases": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
+          },
+          "minItems": 0,
+          "uniqueItems": true
+        },
+        "substances": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/substance"
+          },
+          "minItems": 2,
+          "uniqueItems": true
+        },
+        "categories": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/category"
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "functions": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "summary": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "evidence": {
+          "$ref": "#/definitions/evidence"
+        },
+        "regulations": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/regulation"
+          },
+          "minItems": 0,
+          "uniqueItems": true
+        },
+        "cautions": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
+          },
+          "minItems": 0,
+          "uniqueItems": true
+        },
+        "targetSection": {
+          "$ref": "#/definitions/category"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date"
+        },
+        "safetyProfile": {
+          "$ref": "#/definitions/profile"
+        }
+      },
+      "if": {
+        "required": [
+          "substances"
+        ]
+      },
+      "then": {
+        "properties": {
+          "inci": {
+            "type": "null"
+          }
+        }
+      }
+    },
+    "substance": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "nameZh",
+        "inci",
+        "aliases"
+      ],
+      "properties": {
+        "nameZh": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "inci": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "aliases": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
+          },
+          "minItems": 0,
+          "uniqueItems": true
+        }
+      }
+    },
+    "evidence": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "scope",
+        "level",
+        "summary",
+        "sourceIds"
+      ],
+      "properties": {
+        "scope": {
+          "enum": [
+            "efficacy",
+            "regulation",
+            "safety",
+            "function",
+            "background"
+          ]
+        },
+        "level": {
+          "enum": [
+            "strong",
+            "moderate",
+            "limited",
+            "insufficient"
+          ]
+        },
+        "summary": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "sourceIds": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/sourceId"
+          },
+          "minItems": 0,
+          "uniqueItems": true
+        }
+      }
+    },
+    "regulation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "jurisdiction",
+        "status",
+        "summary",
+        "sourceIds",
+        "checkedAt"
+      ],
+      "properties": {
+        "jurisdiction": {
+          "enum": [
+            "EU",
+            "US",
+            "CN",
+            "US-NY"
+          ]
+        },
+        "status": {
+          "enum": [
+            "agency-position",
+            "allowed-with-conditions",
+            "allowed-with-limits",
+            "drug-approval-paths",
+            "impurity-limits",
+            "labelled-above-threshold",
+            "labelled-with-threshold",
+            "monograph-and-proposal",
+            "naming-boundary",
+            "not-listed",
+            "preservative-limits-only",
+            "prohibited-in-cosmetics",
+            "restricted",
+            "restricted-as-preservative",
+            "restricted-by-member-and-use",
+            "transitioning-restriction"
+          ]
+        },
+        "summary": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "limit": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "conditions": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "effectiveDate": {
+          "type": "string",
+          "format": "date"
+        },
+        "transitionEnd": {
+          "type": "string",
+          "format": "date"
+        },
+        "reviewOn": {
+          "type": "string",
+          "format": "date"
+        },
+        "sourceIds": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/sourceId"
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "checkedAt": {
+          "type": "string",
+          "format": "date"
+        }
+      }
+    },
+    "profile": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "irritationPotential",
+        "sensitization",
+        "specialPopulations"
+      ],
+      "properties": {
+        "irritationPotential": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "sensitization": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "specialPopulations": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
+          },
+          "minItems": 0,
+          "uniqueItems": true
+        },
+        "sourceIds": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [],
+          "properties": {
+            "irritationPotential": {
+              "type": "array",
+              "items": {
+                "$ref": "#/definitions/sourceId"
+              },
+              "minItems": 1,
+              "uniqueItems": true
+            },
+            "sensitization": {
+              "type": "array",
+              "items": {
+                "$ref": "#/definitions/sourceId"
+              },
+              "minItems": 1,
+              "uniqueItems": true
+            },
+            "specialPopulations": {
+              "type": "array",
+              "items": {
+                "$ref": "#/definitions/sourceId"
+              },
+              "minItems": 1,
+              "uniqueItems": true
+            }
+          }
+        }
+      }
+    }
+  }
+}

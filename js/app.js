@@ -1,5 +1,5 @@
-import { orderedCategories, referencedSources } from './config.js';
-import { filterIngredients, prepareIngredients } from './search.js';
+import { orderedCategories, referencedSources, resolveRoute } from './config.js';
+import { filterIngredients, isGenericTerm, prepareIngredients } from './search.js';
 import { appendSearchResults, renderAllTable, renderCategory, renderDetails, renderNavigation, renderOverviewLinks } from './render.js';
 
 function bindNavigation(data, items, sources) {
@@ -44,8 +44,7 @@ function bindNavigation(data, items, sources) {
   }
 
   function navigate(hash, fromClick = false) {
-    const item = hash.startsWith('ingredient/') ? byId.get(hash.slice('ingredient/'.length)) : null;
-    const target = item?.targetSection ?? hash;
+    const { item, target } = resolveRoute(hash, byId);
     if (!setActiveTab(target)) setActiveTab('overview');
     if (item) {
       const article = document.getElementById('ingredient-' + item.id);
@@ -59,13 +58,7 @@ function bindNavigation(data, items, sources) {
   }
 
   function applyLocation() {
-    let hash;
-    try {
-      hash = decodeURIComponent(location.hash.slice(1));
-    } catch {
-      hash = 'overview';
-    }
-    navigate(hash || 'overview');
+    navigate(location.hash);
   }
 
   document.addEventListener('click', (event) => {
@@ -74,8 +67,8 @@ function bindNavigation(data, items, sources) {
     const link = event.target.closest('a[data-ingredient-id], a[data-tab]');
     if (!link || event.ctrlKey || event.metaKey || event.altKey || event.shiftKey) return;
     event.preventDefault();
-    if (location.hash !== link.hash) history.pushState(null, '', link.hash);
-    navigate(link.hash.slice(1), true);
+    if ((location.hash || '#overview') !== link.hash) history.pushState(null, '', link.hash);
+    navigate(link.hash, true);
   });
 
   // 打印样式会显示所有分类和总表，打印前补齐未访问的标签页。
@@ -96,6 +89,7 @@ function bindSearch(items, sources) {
   let composing = false;
   let timer;
   let matches = [];
+  let shown = 0;
 
   function search() {
     const query = input.value.trim();
@@ -106,9 +100,12 @@ function bindSearch(items, sources) {
     matches = [];
     if (!query) return;
     matches = filterIngredients(items, query, { includeSummary: includeSummary.checked });
-    count.textContent = matches.length ? `找到 ${matches.length} 条成分` : '未找到匹配的成分，请尝试其他关键词。';
-    appendSearchResults(list, matches.slice(0, limit), sources);
-    if (matches.length > limit) {
+    const broad = matches.length > 1 && isGenericTerm(query);
+    if (broad) count.textContent = `“${query}”匹配 ${matches.length} 条记录。补全英文名称可缩小范围。`;
+    else count.textContent = matches.length ? `找到 ${matches.length} 条记录` : '未找到匹配的成分，请尝试其他关键词。';
+    shown = broad ? 0 : Math.min(matches.length, limit);
+    appendSearchResults(list, matches.slice(0, shown), sources, query);
+    if (matches.length > shown) {
       more.textContent = `展开全部 ${matches.length} 条结果`;
       more.hidden = false;
     }
@@ -122,9 +119,9 @@ function bindSearch(items, sources) {
   }
 
   more.addEventListener('click', () => {
-    appendSearchResults(list, matches.slice(limit), sources);
+    appendSearchResults(list, matches.slice(shown), sources, input.value);
     more.hidden = true;
-    list.children[limit]?.querySelector('a.ingredient-action')?.focus({ preventScroll: true });
+    list.children[shown]?.querySelector('a.ingredient-action')?.focus({ preventScroll: true });
   });
   input.addEventListener('compositionstart', () => {
     composing = true;
@@ -142,7 +139,8 @@ function bindSearch(items, sources) {
 
 async function init() {
   const [ingredientsResponse, sourcesResponse] = await Promise.all([
-    fetch('./data/ingredients.json'), fetch('./data/sources.json'),
+    fetch(document.getElementById('ingredientsData').href),
+    fetch(document.getElementById('sourcesData').href),
   ]);
   if (!ingredientsResponse.ok || !sourcesResponse.ok) throw new Error('HTTP data load failed');
   const [data, sourceData] = await Promise.all([ingredientsResponse.json(), sourcesResponse.json()]);
@@ -163,11 +161,11 @@ async function init() {
 }
 
 init().catch((error) => {
-  const input = document.getElementById('searchInput');
-  input.placeholder = '数据加载失败，请通过本地服务器或 GitHub Pages 打开';
-  input.closest('.search-box').after(Object.assign(document.createElement('p'), {
-    className: 'status-message error',
-    textContent: '数据未能加载。请确认结构化数据文件均可访问。',
-  }));
+  document.getElementById('nav').hidden = true;
+  document.getElementById('siteContent').hidden = true;
+  document.getElementById('loadError').hidden = false;
+  const retry = document.getElementById('retryLoad');
+  retry.addEventListener('click', () => location.reload());
+  retry.focus();
   console.error(error);
 });

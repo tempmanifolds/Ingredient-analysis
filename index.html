@@ -7,6 +7,14 @@
 <meta name="robots" content="noindex,nofollow">
 <title>护肤品成分分析</title>
 <link rel="stylesheet" href="./css/main.css">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%232c7a7b'/%3E%3Cpath d='M16 4Q7 15 7 19a9 9 0 0 0 18 0Q25 15 16 4' fill='white'/%3E%3Cpath d='M11 19q0 5 5 5' fill='none' stroke='%2338b2ac' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preload" id="ingredientsData" href="./data/ingredients.json" as="fetch" crossorigin>
+<link rel="preload" id="sourcesData" href="./data/sources.json" as="fetch" crossorigin>
+<link rel="modulepreload" href="./js/config.js">
+<link rel="modulepreload" href="./js/render.js">
+<link rel="modulepreload" href="./js/search.js">
+<link rel="modulepreload" href="./js/pinyin.js">
+<script type="module" src="./js/app.js"></script>
 </head>
 <body>
 
@@ -16,6 +24,12 @@
   <p>了解护肤品成分的配方作用、人体证据、使用注意与分法域监管状态</p>
 </header>
 
+<div class="container" id="loadError" role="alert" hidden>
+  <h2>成分数据加载失败</h2>
+  <p class="status-message">请检查网络连接后重试。若在本机预览，请先启动本地服务。</p>
+  <button class="show-more" type="button" id="retryLoad">重新加载</button>
+</div>
+
 <!-- Nav -->
 <nav class="nav" id="nav">
   <a href="#overview" class="active" data-tab="overview">📋 总览</a>
@@ -23,7 +37,7 @@
 </nav>
 
 <!-- Container -->
-<div class="container">
+<div class="container" id="siteContent">
 
 <!-- ==================== OVERVIEW ==================== -->
 <section class="section active" id="overview">
@@ -41,7 +55,7 @@
 
   <div id="overviewContent">
     <div class="stats">
-      <div class="stat-card"><div class="num" id="overviewIngredientCount">—</div><div class="label">收录成分</div></div>
+      <div class="stat-card"><div class="num" id="overviewIngredientCount">—</div><div class="label">成分条目</div></div>
       <div class="stat-card"><div class="num" id="overviewCategoryCount">—</div><div class="label">功能分类</div></div>
       <div class="stat-card"><div class="num" id="overviewEvidenceCount">—</div><div class="label">有结论来源的条目</div></div>
       <div class="stat-card"><div class="num" id="overviewSourceCount">—</div><div class="label">实际引用来源</div></div>
@@ -61,7 +75,7 @@
       <h3>怎样看证据和来源</h3>
       <p><strong>法规与监管</strong>说明哪些用途获准或受限。<strong>使用指导和安全资料</strong>回答耐受、过敏和特殊人群问题。只有<strong>功效</strong>标签评价护肤效果，还需看研究对象、剂型和配方。</p>
       <p>“缺少单项证据”表示本站尚未收录直接支持该条目的资料。原料用途、专利申请和供应商资料都不能证明成品效果。个别安全提示另附来源。</p>
-      <p class="claim-evidence">背景资料仅供查询名称与用途。<span class="claim-sources" data-source-ids="EU-COSING-FUNCTIONS EU-INGREDIENT-GLOSSARY-2025"></span></p>
+      <p class="claim-evidence">背景资料仅供查询名称与用途。<span class="claim-sources" data-source-ids="CN-IECIC-2025 EU-COSING-FUNCTIONS EU-INGREDIENT-GLOSSARY-2025"></span></p>
       <p class="claim-evidence">成分库最近更新于 <span id="overviewUpdatedAt">—</span>。各来源分别标注核对日期，首页统计按实际引用的来源去重。</p>
     </div>
 
@@ -108,7 +122,7 @@
 <!-- ==================== ALL INGREDIENTS ==================== -->
 <section class="section" id="all">
   <h2 class="section-title">📋 全部成分总表</h2>
-  <p class="all-table-intro">共收录 <strong id="allCount">—</strong> 种成分，按分类排列。点击成分名查看详情。</p>
+  <p class="all-table-intro">共收录 <strong id="allCount">—</strong> 条记录，按分类排列。点击名称查看详情，同一条记录可对照多种成分。</p>
   <div class="card all-table-card">
     <table id="allTable">
       <thead><tr><th class="ingredient-column">成分</th><th class="category-column">分类</th><th class="evidence-column">结论证据</th><th>审慎表述与来源</th></tr></thead>
@@ -118,8 +132,6 @@
 </section>
 
 </div><!-- /container -->
-
-<script type="module" src="./js/app.js"></script>
 
 <noscript><p class="noscript-notice">此页面需要启用 JavaScript 才能加载搜索与成分数据。</p></noscript>
 <footer class="site-footer">

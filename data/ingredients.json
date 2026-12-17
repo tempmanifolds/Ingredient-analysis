@@ -1,12 +1,13 @@
 {
-  "schemaVersion": 2,
-  "updatedAt": "2026-12-15",
+  "$schema": "./ingredients.schema.json",
+  "schemaVersion": 3,
+  "updatedAt": "2026-12-17",
   "expectedCount": 176,
   "ingredients": [
     {
       "id": "moisture-001",
-      "inci": null,
-      "nameZh": "透明质酸(玻尿酸)",
+      "inci": "Hyaluronic Acid",
+      "nameZh": "透明质酸（玻尿酸）",
       "aliases": [
         "玻尿酸",
         "HA",
@@ -28,10 +29,10 @@
         ],
         "scope": "efficacy"
       },
-      "regulation": null,
+      "regulations": [],
       "cautions": [],
       "targetSection": "moisture",
-      "updatedAt": "2026-12-15",
+      "updatedAt": "2026-12-17",
       "safetyProfile": {
         "irritationPotential": null,
         "sensitization": null,
@@ -40,7 +41,7 @@
     },
     {
       "id": "moisture-002",
-      "inci": null,
+      "inci": "Glycerin",
       "nameZh": "甘油",
       "aliases": [],
       "categories": [
@@ -58,10 +59,10 @@
         ],
         "scope": "efficacy"
       },
-      "regulation": null,
+      "regulations": [],
       "cautions": [],
       "targetSection": "moisture",
-      "updatedAt": "2026-12-15",
+      "updatedAt": "2026-12-17",
       "safetyProfile": {
         "irritationPotential": null,
         "sensitization": null,
@@ -90,7 +91,7 @@
           "PMID-37151263"
         ]
       },
-      "regulation": null,
+      "regulations": [],
       "cautions": [],
       "targetSection": "moisture",
       "updatedAt": "2026-12-15",
@@ -102,7 +103,7 @@
     },
     {
       "id": "moisture-004",
-      "inci": null,
+      "inci": "Squalane",
       "nameZh": "角鲨烷",
       "aliases": [],
       "categories": [
@@ -118,10 +119,10 @@
         "summary": "本站尚未收录该成分的单项证据。配方用途仅供参考。",
         "sourceIds": []
       },
-      "regulation": null,
+      "regulations": [],
       "cautions": [],
       "targetSection": "moisture",
-      "updatedAt": "2026-12-15",
+      "updatedAt": "2026-12-17",
       "safetyProfile": {
         "irritationPotential": null,
         "sensitization": null,
@@ -130,8 +131,8 @@
     },
     {
       "id": "moisture-005",
-      "inci": null,
-      "nameZh": "泛醇(B5)",
+      "inci": "Panthenol",
+      "nameZh": "泛醇（B5）",
       "aliases": [
         "维生素B5",
         "VB5"
@@ -152,10 +153,10 @@
         ],
         "scope": "efficacy"
       },
-      "regulation": null,
+      "regulations": [],
       "cautions": [],
       "targetSection": "moisture",
-      "updatedAt": "2026-12-15",
+      "updatedAt": "2026-12-17",
       "safetyProfile": {
         "irritationPotential": null,
         "sensitization": "有泛醇相关过敏性接触性皮炎报告，保湿产品也可能引起个体反应。",
@@ -169,7 +170,7 @@
     },
     {
       "id": "whitening-001",
-      "inci": null,
+      "inci": "Niacinamide",
       "nameZh": "烟酰胺",
       "aliases": [
         "VB3",
@@ -191,10 +192,10 @@
         ],
         "scope": "efficacy"
       },
-      "regulation": null,
+      "regulations": [],
       "cautions": [],
       "targetSection": "whitening",
-      "updatedAt": "2026-12-15",
+      "updatedAt": "2026-12-17",
       "safetyProfile": {
         "irritationPotential": "所引评估中，受试浓度不超过 5% 的使用试验未见刺激。结果仅适用于相应试验条件。",
         "sensitization": null,
@@ -208,8 +209,8 @@
     },
     {
       "id": "whitening-002",
-      "inci": null,
-      "nameZh": "维生素C(抗坏血酸)",
+      "inci": "Ascorbic Acid",
+      "nameZh": "维生素C（抗坏血酸）",
       "aliases": [
         "VC",
         "左旋C",
@@ -231,10 +232,10 @@
         ],
         "scope": "efficacy"
       },
-      "regulation": null,
+      "regulations": [],
       "cautions": [],
       "targetSection": "whitening",
-      "updatedAt": "2026-12-15",
+      "updatedAt": "2026-12-17",
       "safetyProfile": {
         "irritationPotential": null,
         "sensitization": null,
@@ -245,8 +246,20 @@
       "id": "whitening-003",
       "inci": null,
       "nameZh": "熊果苷",
-      "aliases": [
-        "α-熊果苷"
+      "aliases": [],
+      "substances": [
+        {
+          "nameZh": "α-熊果苷",
+          "inci": "Alpha-Arbutin",
+          "aliases": []
+        },
+        {
+          "nameZh": "β-熊果苷",
+          "inci": "Arbutin",
+          "aliases": [
+            "Beta-Arbutin"
+          ]
+        }
       ],
       "categories": [
         "whitening"
@@ -263,18 +276,20 @@
         ],
         "scope": "regulation"
       },
-      "regulation": {
-        "jurisdiction": "EU",
-        "status": "restricted",
-        "summary": "Alpha-Arbutin：面霜2%、身体乳0.5%；Arbutin：面霜7%，并要求氢醌为不可避免痕量。",
-        "sourceIds": [
-          "EU-2024-996"
-        ],
-        "checkedAt": "2026-07-30"
-      },
+      "regulations": [
+        {
+          "jurisdiction": "EU",
+          "status": "restricted",
+          "summary": "Alpha-Arbutin：面霜2%、身体乳0.5%；Arbutin：面霜7%，并要求氢醌为不可避免痕量。",
+          "sourceIds": [
+            "EU-2024-996"
+          ],
+          "checkedAt": "2026-07-30"
+        }
+      ],
       "cautions": [],
       "targetSection": "whitening",
-      "updatedAt": "2026-07-30",
+      "updatedAt": "2026-12-17",
       "safetyProfile": {
         "irritationPotential": null,
         "sensitization": null,
@@ -283,7 +298,7 @@
     },
     {
       "id": "whitening-004",
-      "inci": null,
+      "inci": "Tranexamic Acid",
       "nameZh": "传明酸",
       "aliases": [
         "凝血酸",
@@ -304,10 +319,10 @@
         ],
         "scope": "efficacy"
       },
-      "regulation": null,
+      "regulations": [],
       "cautions": [],
       "targetSection": "whitening",
-      "updatedAt": "2026-12-15",
+      "updatedAt": "2026-12-17",
       "safetyProfile": {
         "irritationPotential": null,
         "sensitization": null,
@@ -316,7 +331,7 @@
     },
     {
       "id": "whitening-005",
-      "inci": null,
+      "inci": "Kojic Acid",
       "nameZh": "曲酸",
       "aliases": [],
       "categories": [
@@ -334,18 +349,20 @@
         ],
         "scope": "regulation"
       },
-      "regulation": {
-        "jurisdiction": "EU",
-        "status": "restricted",
-        "summary": "面部和手部产品最高1%。",
-        "sourceIds": [
-          "EU-2024-996"
-        ],
-        "checkedAt": "2026-07-30"
-      },
+      "regulations": [
+        {
+          "jurisdiction": "EU",
+          "status": "restricted",
+          "summary": "面部和手部产品最高1%。",
+          "sourceIds": [
+            "EU-2024-996"
+          ],
+          "checkedAt": "2026-07-30"
+        }
+      ],
       "cautions": [],
       "targetSection": "whitening",
-      "updatedAt": "2026-12-15",
+      "updatedAt": "2026-12-17",
       "safetyProfile": {
         "irritationPotential": "使用剥脱类配方时，屏障受损可能增加曲酸吸收。欧盟限量不能作为个体耐受阈值。",
         "sensitization": "疑似化妆品皮炎患者中有曲酸斑贴试验阳性记录。",
@@ -362,8 +379,8 @@
     },
     {
       "id": "antiaging-001",
-      "inci": null,
-      "nameZh": "视黄醇(A醇)",
+      "inci": "Retinol",
+      "nameZh": "视黄醇（A醇）",
       "aliases": [
         "维生素A",
         "VA",
@@ -384,19 +401,23 @@
           "PMID-25738849"
         ]
       },
-      "regulation": {
-        "jurisdiction": "EU",
-        "status": "restricted",
-        "summary": "欧盟对视黄醇、视黄醇乙酸酯和视黄醇棕榈酸酯按视黄醇当量（RE）计限。身体乳最高 0.05% RE，其他驻留及淋洗产品最高 0.3% RE，须附维生素 A 摄入提示。不合规产品自 2025-11-01 起不得新投放市场，自 2027-05-01 起不得继续供应。",
-        "sourceIds": [
-          "EU-2024-996"
-        ],
-        "checkedAt": "2026-12-15",
-        "reviewOn": "2027-05-01"
-      },
+      "regulations": [
+        {
+          "jurisdiction": "EU",
+          "status": "restricted",
+          "summary": "欧盟对视黄醇、视黄醇乙酸酯和视黄醇棕榈酸酯按视黄醇当量（RE）计限。身体乳最高 0.05% RE，其他驻留及淋洗产品最高 0.3% RE，须附维生素 A 摄入提示。不合规产品自 2025-11-01 起不得新投放市场，自 2027-05-01 起不得继续供应。",
+          "effectiveDate": "2025-11-01",
+          "transitionEnd": "2027-05-01",
+          "reviewOn": "2027-05-01",
+          "sourceIds": [
+            "EU-2024-996"
+          ],
+          "checkedAt": "2026-12-15"
+        }
+      ],
       "cautions": [],
       "targetSection": "antiaging",
-      "updatedAt": "2026-12-15",
+      "updatedAt": "2026-12-17",
       "safetyProfile": {
         "irritationPotential": "外用视黄醇可能引起干燥、脱屑或刺激，耐受性随配方与使用频率而变。",
         "sensitization": null,
@@ -437,7 +458,7 @@
         ],
         "scope": "efficacy"
       },
-      "regulation": null,
+      "regulations": [],
       "cautions": [],
       "targetSection": "antiaging",
       "updatedAt": "2026-12-15",
@@ -470,7 +491,7 @@
         ],
         "scope": "efficacy"
       },
-      "regulation": null,
+      "regulations": [],
       "cautions": [],
       "targetSection": "antiaging",
       "updatedAt": "2026-12-15",
@@ -482,7 +503,7 @@
     },
     {
       "id": "antiaging-004",
-      "inci": null,
+      "inci": "Yeast Extract",
       "nameZh": "酵母提取物",
       "aliases": [],
       "categories": [
@@ -498,10 +519,10 @@
         "summary": "本站尚未收录该成分的单项证据。配方用途仅供参考。",
         "sourceIds": []
       },
-      "regulation": null,
+      "regulations": [],
       "cautions": [],
       "targetSection": "antiaging",
-      "updatedAt": "2026-07-30",
+      "updatedAt": "2026-12-17",
       "safetyProfile": {
         "irritationPotential": null,
         "sensitization": null,
@@ -510,7 +531,7 @@
     },
     {
       "id": "antiaging-005",
-      "inci": null,
+      "inci": "Astaxanthin",
       "nameZh": "虾青素",
       "aliases": [],
       "categories": [
@@ -528,10 +549,10 @@
         ],
         "scope": "efficacy"
       },
-      "regulation": null,
+      "regulations": [],
       "cautions": [],
       "targetSection": "antiaging",
-      "updatedAt": "2026-12-15",
+      "updatedAt": "2026-12-17",
       "safetyProfile": {
         "irritationPotential": null,
         "sensitization": null,
@@ -540,8 +561,8 @@
     },
     {
       "id": "acne-001",
-      "inci": null,
-      "nameZh": "水杨酸(BHA)",
+      "inci": "Salicylic Acid",
+      "nameZh": "水杨酸（BHA）",
       "aliases": [
         "BHA",
         "β-羟基酸"
@@ -562,20 +583,22 @@
         ],
         "scope": "regulation"
       },
-      "regulation": {
-        "jurisdiction": "US",
-        "status": "allowed-with-conditions",
-        "summary": "OTC痤疮用途0.5%–2%。",
-        "sourceIds": [
-          "FDA-SALICYLIC-ACNE"
-        ],
-        "checkedAt": "2026-07-30"
-      },
+      "regulations": [
+        {
+          "jurisdiction": "US",
+          "status": "allowed-with-conditions",
+          "summary": "OTC痤疮用途0.5%–2%。",
+          "sourceIds": [
+            "FDA-SALICYLIC-ACNE"
+          ],
+          "checkedAt": "2026-07-30"
+        }
+      ],
       "cautions": [
         "按产品标签使用；高浓度焕肤、较大面积或破损皮肤使用应先咨询专业人士。"
       ],
       "targetSection": "acne",
-      "updatedAt": "2026-12-15",
+      "updatedAt": "2026-12-17",
       "safetyProfile": {
         "irritationPotential": "开始使用外用水杨酸祛痘产品时可能出现干燥和刺激，避免涂在破损、红肿皮肤上。",
         "sensitization": null,
@@ -596,12 +619,25 @@
     {
       "id": "acne-002",
       "inci": null,
-      "nameZh": "果酸(AHA)",
+      "nameZh": "果酸（AHA）",
       "aliases": [
         "AHA",
-        "α-羟基酸",
-        "甘醇酸",
-        "乳酸"
+        "α-羟基酸"
+      ],
+      "substances": [
+        {
+          "nameZh": "羟基乙酸",
+          "inci": "Glycolic Acid",
+          "aliases": [
+            "甘醇酸",
+            "乙醇酸"
+          ]
+        },
+        {
+          "nameZh": "乳酸",
+          "inci": "Lactic Acid",
+          "aliases": []
+        }
       ],
       "categories": [
         "acne"
@@ -619,10 +655,10 @@
         ],
         "scope": "safety"
       },
-      "regulation": null,
+      "regulations": [],
       "cautions": [],
       "targetSection": "acne",
-      "updatedAt": "2026-12-15",
+      "updatedAt": "2026-12-17",
       "safetyProfile": {
         "irritationPotential": "可能出现刺痛、脱皮和日晒敏感。使用期间及停用后一周注意防晒。",
         "sensitization": null,
@@ -642,7 +678,7 @@
     },
     {
       "id": "acne-003",
-      "inci": null,
+      "inci": "Azelaic Acid",
       "nameZh": "壬二酸",
       "aliases": [],
       "categories": [
@@ -660,10 +696,10 @@
         ],
         "scope": "safety"
       },
-      "regulation": null,
+      "regulations": [],
       "cautions": [],
       "targetSection": "acne",
-      "updatedAt": "2026-12-15",
+      "updatedAt": "2026-12-17",
       "safetyProfile": {
         "irritationPotential": "外用壬二酸可能出现刺痛、灼热、干燥或发红。",
         "sensitization": null,
@@ -683,9 +719,13 @@
     },
     {
       "id": "acne-004",
-      "inci": null,
+      "inci": "Melaleuca Alternifolia (Tea Tree) Leaf Oil",
       "nameZh": "茶树精油",
-      "aliases": [],
+      "aliases": [
+        "互生叶白千层叶油",
+        "Tea Tree Oil",
+        "Melaleuca Alternifolia Leaf Oil"
+      ],
       "categories": [
         "acne"
       ],
@@ -701,10 +741,10 @@
           "NCCIH-TEA-TREE"
         ]
       },
-      "regulation": null,
+      "regulations": [],
       "cautions": [],
       "targetSection": "acne",
-      "updatedAt": "2026-12-15",
+      "updatedAt": "2026-12-17",
       "safetyProfile": {
         "irritationPotential": "茶树油外用后可能出现发红或刺激。",
         "sensitization": "有接触过敏报告，氧化可增强茶树油的致敏性。",
@@ -739,7 +779,7 @@
           "PMID-38567908"
         ]
       },
-      "regulation": null,
+      "regulations": [],
       "cautions": [],
       "targetSection": "repair",
       "updatedAt": "2026-12-15",
@@ -775,7 +815,7 @@
           "NCCIH-ALOE"
         ]
       },
-      "regulation": null,
+      "regulations": [],
       "cautions": [],
       "targetSection": "repair",
       "updatedAt": "2026-12-15",
@@ -792,7 +832,7 @@
     },
     {
       "id": "repair-003",
-      "inci": null,
+      "inci": "Allantoin",
       "nameZh": "尿囊素",
       "aliases": [],
       "categories": [
@@ -810,10 +850,10 @@
           "PMID-20448269"
         ]
       },
-      "regulation": null,
+      "regulations": [],
       "cautions": [],
       "targetSection": "repair",
-      "updatedAt": "2026-12-15",
+      "updatedAt": "2026-12-17",
       "safetyProfile": {
         "irritationPotential": null,
         "sensitization": null,
@@ -841,18 +881,20 @@
         ],
         "scope": "regulation"
       },
-      "regulation": {
-        "jurisdiction": "CN",
-        "status": "naming-boundary",
-        "summary": "EGF不得作为化妆品原料使用，配方或标签不得以EGF名义宣称；寡肽-1不能与EGF混同。",
-        "sourceIds": [
-          "CN-NMPA-EGF-2019"
-        ],
-        "checkedAt": "2026-07-30"
-      },
+      "regulations": [
+        {
+          "jurisdiction": "CN",
+          "status": "naming-boundary",
+          "summary": "EGF不得作为化妆品原料使用，配方或标签不得以EGF名义宣称；寡肽-1不能与EGF混同。",
+          "sourceIds": [
+            "CN-NMPA-EGF-2019"
+          ],
+          "checkedAt": "2026-07-30"
+        }
+      ],
       "cautions": [],
       "targetSection": "repair",
-      "updatedAt": "2026-07-30",
+      "updatedAt": "2026-12-17",
       "safetyProfile": {
         "irritationPotential": null,
         "sensitization": null,
@@ -861,11 +903,13 @@
     },
     {
       "id": "safety-001",
-      "inci": null,
-      "nameZh": "氧苯酮(二苯甲酮-3)",
+      "inci": "Benzophenone-3",
+      "nameZh": "氧苯酮（二苯甲酮-3）",
       "aliases": [
         "二苯甲酮-3",
-        "防晒剂"
+        "防晒剂",
+        "二苯酮-3",
+        "Oxybenzone"
       ],
       "categories": [
         "safety",
@@ -885,19 +929,34 @@
         ],
         "scope": "regulation"
       },
-      "regulation": {
-        "jurisdiction": "EU/US",
-        "status": "restricted-or-under-review",
-        "summary": "欧盟：脸/手/唇6%、身体2.2%、其他用途0.5%；美国拟议评估为数据不足，不等于不安全。",
-        "sourceIds": [
-          "EU-2022-1176",
-          "FDA-SUNSCREEN-ORDER"
-        ],
-        "checkedAt": "2026-07-30"
-      },
+      "regulations": [
+        {
+          "jurisdiction": "EU",
+          "status": "restricted",
+          "summary": "按产品部位、剂型和用途区分氧苯酮限量。",
+          "limit": "面、手、唇产品（不含推进剂和泵式喷雾）最高 6%，身体产品（含推进剂和泵式喷雾）最高 2.2%，其他产品最高 0.5%。",
+          "conditions": "前两类产品中用于保护配方的量不得超过 0.5%，兼作配方保护剂时须相应调低防晒用途的量。",
+          "sourceIds": [
+            "EU-2022-1176"
+          ],
+          "checkedAt": "2026-12-17"
+        },
+        {
+          "jurisdiction": "US",
+          "status": "monograph-and-proposal",
+          "summary": "美国非处方防晒专论 M020 列有氧苯酮。",
+          "limit": "最高 6%。",
+          "conditions": "FDA 2021 年拟议评估仍要求补充安全数据，不能据此认定已禁用。",
+          "sourceIds": [
+            "FDA-M020-2026",
+            "FDA-SUNSCREEN-ORDER"
+          ],
+          "checkedAt": "2026-12-17"
+        }
+      ],
       "cautions": [],
       "targetSection": "sunscreen",
-      "updatedAt": "2026-12-15",
+      "updatedAt": "2026-12-17",
       "safetyProfile": {
         "irritationPotential": null,
         "sensitization": "防晒剂过敏相关研究记录过二苯甲酮-3 斑贴试验阳性。",
@@ -915,10 +974,23 @@
       "nameZh": "二氧化钛+氧化锌",
       "aliases": [
         "物理防晒",
-        "矿物防晒",
-        "CI",
-        "77891",
-        "CI77891"
+        "矿物防晒"
+      ],
+      "substances": [
+        {
+          "nameZh": "二氧化钛",
+          "inci": "Titanium Dioxide",
+          "aliases": [
+            "CI 77891"
+          ]
+        },
+        {
+          "nameZh": "氧化锌",
+          "inci": "Zinc Oxide",
+          "aliases": [
+            "CI 77947"
+          ]
+        }
       ],
       "categories": [
         "safety",
@@ -937,18 +1009,23 @@
         ],
         "scope": "function"
       },
-      "regulation": {
-        "jurisdiction": "US",
-        "status": "proposed-assessment",
-        "summary": "FDA 拟议评估支持在规定条件下将氧化锌、二氧化钛各最高 25% 的防晒用途认定为一般公认安全有效（GRASE）。这是拟议评估，不能外推至所有剂型或吸入暴露。",
-        "sourceIds": [
-          "FDA-SUNSCREEN-ORDER"
-        ],
-        "checkedAt": "2026-12-15"
-      },
+      "regulations": [
+        {
+          "jurisdiction": "US",
+          "status": "monograph-and-proposal",
+          "summary": "美国非处方防晒专论 M020 列有二氧化钛和氧化锌。",
+          "limit": "各最高 25%。",
+          "conditions": "FDA 拟议评估支持在规定条件下认定为一般公认安全有效（GRASE）。不能外推至所有剂型或吸入暴露。",
+          "sourceIds": [
+            "FDA-M020-2026",
+            "FDA-SUNSCREEN-ORDER"
+          ],
+          "checkedAt": "2026-12-17"
+        }
+      ],
       "cautions": [],
       "targetSection": "sunscreen",
-      "updatedAt": "2026-12-15",
+      "updatedAt": "2026-12-17",
       "safetyProfile": {
         "irritationPotential": null,
         "sensitization": null,
@@ -959,10 +1036,22 @@
       "id": "safety-003",
       "inci": null,
       "nameZh": "糖皮质激素",
-      "aliases": [
-        "地塞米松",
-        "激素",
-        "氯倍他索"
+      "aliases": [],
+      "substances": [
+        {
+          "nameZh": "地塞米松",
+          "inci": null,
+          "aliases": [
+            "Dexamethasone"
+          ]
+        },
+        {
+          "nameZh": "氯倍他索",
+          "inci": null,
+          "aliases": [
+            "Clobetasol"
+          ]
+        }
       ],
       "categories": [
         "safety"
@@ -979,20 +1068,22 @@
         ],
         "scope": "regulation"
       },
-      "regulation": {
-        "jurisdiction": "CN",
-        "status": "prohibited-in-cosmetics",
-        "summary": "激素类（含糖皮质激素）不得作为化妆品原料。",
-        "sourceIds": [
-          "CN-NMPA-BANNED-2021"
-        ],
-        "checkedAt": "2026-07-30"
-      },
+      "regulations": [
+        {
+          "jurisdiction": "CN",
+          "status": "prohibited-in-cosmetics",
+          "summary": "激素类（含糖皮质激素）不得作为化妆品原料。",
+          "sourceIds": [
+            "CN-NMPA-BANNED-2021"
+          ],
+          "checkedAt": "2026-07-30"
+        }
+      ],
       "cautions": [
         "怀疑化妆品违法添加时停止继续使用并尽快就医；正在按医嘱使用药品者不要自行停药。"
       ],
       "targetSection": "safety",
-      "updatedAt": "2026-12-15",
+      "updatedAt": "2026-12-17",
       "safetyProfile": {
         "irritationPotential": null,
         "sensitization": null,
@@ -1002,17 +1093,31 @@
     {
       "id": "safety-004",
       "inci": null,
-      "nameZh": "Parabens(尼泊金酯)",
+      "nameZh": "Parabens（尼泊金酯）",
       "aliases": [
-        "对羟基苯甲酸酯",
-        "羟苯甲酯",
-        "羟苯乙酯",
-        "羟苯丙酯",
-        "羟苯丁酯",
-        "methylparaben",
-        "ethylparaben",
-        "propylparaben",
-        "butylparaben"
+        "对羟基苯甲酸酯"
+      ],
+      "substances": [
+        {
+          "nameZh": "羟苯甲酯",
+          "inci": "Methylparaben",
+          "aliases": []
+        },
+        {
+          "nameZh": "羟苯乙酯",
+          "inci": "Ethylparaben",
+          "aliases": []
+        },
+        {
+          "nameZh": "羟苯丙酯",
+          "inci": "Propylparaben",
+          "aliases": []
+        },
+        {
+          "nameZh": "羟苯丁酯",
+          "inci": "Butylparaben",
+          "aliases": []
+        }
       ],
       "categories": [
         "safety"
@@ -1031,20 +1136,32 @@
         ],
         "scope": "regulation"
       },
-      "regulation": {
-        "jurisdiction": "EU/US",
-        "status": "restricted-by-member-and-use",
-        "summary": "欧盟Methylparaben、Ethylparaben单酯0.4%，酯类混合物总量0.8%；Butylparaben与Propylparaben合计0.14%并有儿童尿布区限制。美国FDA未把整个家族判定为当前化妆品用法有害。",
-        "sourceIds": [
-          "EU-PARABENS-2014",
-          "EU-COSMETICS-CONSOLIDATED-2026",
-          "FDA-PARABENS"
-        ],
-        "checkedAt": "2026-07-30"
-      },
+      "regulations": [
+        {
+          "jurisdiction": "EU",
+          "status": "restricted-by-member-and-use",
+          "summary": "防腐用途按具体酯及组合计限。",
+          "limit": "羟苯甲酯、羟苯乙酯单酯最高 0.4%，允许酯类混合物合计最高 0.8%，其中羟苯丁酯与羟苯丙酯合计最高 0.14%（均以酸计）。",
+          "conditions": "羟苯丁酯和羟苯丙酯另有儿童尿布区用途限制。",
+          "sourceIds": [
+            "EU-PARABENS-2014",
+            "EU-COSMETICS-CONSOLIDATED-2026"
+          ],
+          "checkedAt": "2026-07-30"
+        },
+        {
+          "jurisdiction": "US",
+          "status": "agency-position",
+          "summary": "FDA 现有资料不足以证明该家族在化妆品中的现有用法有害。",
+          "sourceIds": [
+            "FDA-PARABENS"
+          ],
+          "checkedAt": "2026-07-30"
+        }
+      ],
       "cautions": [],
       "targetSection": "safety",
-      "updatedAt": "2026-12-15",
+      "updatedAt": "2026-12-17",
       "safetyProfile": {
         "irritationPotential": null,
         "sensitization": null,
@@ -1063,8 +1180,26 @@
       "inci": null,
       "nameZh": "MIT/CMIT",
       "aliases": [
-        "甲基异噻唑啉酮",
-        "甲基氯异噻唑啉酮"
+        "MCI/MI",
+        "CMIT/MIT"
+      ],
+      "substances": [
+        {
+          "nameZh": "甲基异噻唑啉酮",
+          "inci": "Methylisothiazolinone",
+          "aliases": [
+            "MIT",
+            "MI"
+          ]
+        },
+        {
+          "nameZh": "甲基氯异噻唑啉酮",
+          "inci": "Methylchloroisothiazolinone",
+          "aliases": [
+            "CMIT",
+            "MCI"
+          ]
+        }
       ],
       "categories": [
         "safety"
@@ -1082,19 +1217,21 @@
         ],
         "scope": "regulation"
       },
-      "regulation": {
-        "jurisdiction": "EU",
-        "status": "restricted",
-        "summary": "仅限淋洗类，最高0.0015%；MIT单用与MCI/MI混合物不能在同一产品并用。",
-        "sourceIds": [
-          "EU-MIT-2017",
-          "EU-MCI-MI-2014"
-        ],
-        "checkedAt": "2026-07-30"
-      },
+      "regulations": [
+        {
+          "jurisdiction": "EU",
+          "status": "restricted",
+          "summary": "仅限淋洗类，最高0.0015%；MIT单用与MCI/MI混合物不能在同一产品并用。",
+          "sourceIds": [
+            "EU-MIT-2017",
+            "EU-MCI-MI-2014"
+          ],
+          "checkedAt": "2026-07-30"
+        }
+      ],
       "cautions": [],
       "targetSection": "safety",
-      "updatedAt": "2026-12-15",
+      "updatedAt": "2026-12-17",
       "safetyProfile": {
         "irritationPotential": null,
         "sensitization": "MIT 和 CMIT 均为已知接触过敏原，淋洗用途也不能排除已致敏者的反应。",
@@ -1110,11 +1247,10 @@
     },
     {
       "id": "whitening-006",
-      "inci": null,
-      "nameZh": "377(苯乙基间苯二酚)",
+      "inci": "Phenylethyl Resorcinol",
+      "nameZh": "377（苯乙基间苯二酚）",
       "aliases": [
-        "苯乙基间苯二酚",
-        "phenylethyl resorcinol"
+        "苯乙基间苯二酚"
       ],
       "categories": [
         "whitening"
@@ -1131,10 +1267,10 @@
         ],
         "scope": "efficacy"
       },
-      "regulation": null,
+      "regulations": [],
       "cautions": [],
       "targetSection": "whitening",
-      "updatedAt": "2026-07-30",
+      "updatedAt": "2026-12-17",
       "safetyProfile": {
         "irritationPotential": null,
         "sensitization": null,
@@ -1143,11 +1279,9 @@
     },
     {
       "id": "whitening-007",
-      "inci": null,
+      "inci": "Ferulic Acid",
       "nameZh": "阿魏酸",
-      "aliases": [
-        "ferulic acid"
-      ],
+      "aliases": [],
       "categories": [
         "whitening"
       ],
@@ -1163,10 +1297,10 @@
         ],
         "scope": "efficacy"
       },
-      "regulation": null,
+      "regulations": [],
       "cautions": [],
       "targetSection": "whitening",
-      "updatedAt": "2026-12-15",
+      "updatedAt": "2026-12-17",
       "safetyProfile": {
         "irritationPotential": null,
         "sensitization": null,
@@ -1197,7 +1331,7 @@
           "PMID-19624730"
         ]
       },
-      "regulation": null,
+      "regulations": [],
       "cautions": [],
       "targetSection": "repair",
       "updatedAt": "2026-12-15",
@@ -1209,7 +1343,7 @@
     },
     {
       "id": "antiaging-006",
-      "inci": null,
+      "inci": "Caffeine",
       "nameZh": "咖啡因",
       "aliases": [],
       "categories": [
@@ -1227,10 +1361,10 @@
           "JAPS-CAFFEINE"
         ]
       },
-      "regulation": null,
+      "regulations": [],
       "cautions": [],
       "targetSection": "antiaging",
-      "updatedAt": "2026-12-15",
+      "updatedAt": "2026-12-17",
       "safetyProfile": {
         "irritationPotential": null,
         "sensitization": null,
@@ -1239,11 +1373,10 @@
     },
     {
       "id": "acne-005",
-      "inci": null,
+      "inci": "Capryloyl Salicylic Acid",
       "nameZh": "辛酰水杨酸",
       "aliases": [
-        "LHA",
-        "辛酰水杨酸"
+        "LHA"
       ],
       "categories": [
         "acne"
@@ -1261,10 +1394,10 @@
           "PMID-21896127"
         ]
       },
-      "regulation": null,
+      "regulations": [],
       "cautions": [],
       "targetSection": "acne",
-      "updatedAt": "2026-12-15",
+      "updatedAt": "2026-12-17",
       "safetyProfile": {
         "irritationPotential": "一项换肤对照试验中两种方案总体耐受良好。结论限于受试方案，不适用于任意浓度或叠加用酸。",
         "sensitization": null,
@@ -1278,10 +1411,9 @@
     },
     {
       "id": "sunscreen-001",
-      "inci": null,
+      "inci": "Octocrylene",
       "nameZh": "奥克立林",
       "aliases": [
-        "octocrylene",
         "化学防晒"
       ],
       "categories": [
@@ -1300,19 +1432,33 @@
         ],
         "scope": "regulation"
       },
-      "regulation": {
-        "jurisdiction": "EU/US",
-        "status": "restricted-or-under-review",
-        "summary": "欧盟推进剂喷雾最高9%，其他产品最高10%；美国拟议评估仍需更多数据。",
-        "sourceIds": [
-          "EU-2022-1176",
-          "FDA-SUNSCREEN-ORDER"
-        ],
-        "checkedAt": "2026-07-30"
-      },
+      "regulations": [
+        {
+          "jurisdiction": "EU",
+          "status": "restricted",
+          "summary": "奥克立林作为紫外线吸收剂按产品剂型计限。",
+          "limit": "推进剂喷雾最高 9%，其他产品最高 10%。",
+          "sourceIds": [
+            "EU-2022-1176"
+          ],
+          "checkedAt": "2026-12-17"
+        },
+        {
+          "jurisdiction": "US",
+          "status": "monograph-and-proposal",
+          "summary": "美国非处方防晒专论 M020 列有奥克立林。",
+          "limit": "最高 10%。",
+          "conditions": "FDA 2021 年拟议评估要求补充更多安全数据。",
+          "sourceIds": [
+            "FDA-M020-2026",
+            "FDA-SUNSCREEN-ORDER"
+          ],
+          "checkedAt": "2026-12-17"
+        }
+      ],
       "cautions": [],
       "targetSection": "sunscreen",
-      "updatedAt": "2026-12-15",
+      "updatedAt": "2026-12-17",
       "safetyProfile": {
         "irritationPotential": null,
         "sensitization": "已有接触过敏及光接触过敏报告，部分光过敏病例有外用酮洛芬相关病史。",
@@ -1331,7 +1477,7 @@
     },
     {
       "id": "sunscreen-002",
-      "inci": null,
+      "inci": "Butyl Methoxydibenzoylmethane",
       "nameZh": "阿伏苯宗",
       "aliases": [
         "avobenzone",
@@ -1353,10 +1499,10 @@
         ],
         "scope": "function"
       },
-      "regulation": null,
+      "regulations": [],
       "cautions": [],
       "targetSection": "sunscreen",
-      "updatedAt": "2026-12-15",
+      "updatedAt": "2026-12-17",
       "safetyProfile": {
         "irritationPotential": null,
         "sensitization": null,
@@ -1365,11 +1511,10 @@
     },
     {
       "id": "safety-006",
-      "inci": null,
-      "nameZh": "乙醇(酒精)",
+      "inci": "Alcohol",
+      "nameZh": "乙醇（酒精）",
       "aliases": [
-        "酒精",
-        "alcohol"
+        "酒精"
       ],
       "categories": [
         "safety"
@@ -1387,10 +1532,10 @@
           "PMID-40954169"
         ]
       },
-      "regulation": null,
+      "regulations": [],
       "cautions": [],
       "targetSection": "safety",
-      "updatedAt": "2026-12-15",
+      "updatedAt": "2026-12-17",
       "safetyProfile": {
         "irritationPotential": "特定乳霜的短期耐受结果不能外推到所有含乙醇产品，浓度、载体和屏障状态都需考虑。",
         "sensitization": null,
@@ -1408,7 +1553,8 @@
       "nameZh": "香精",
       "aliases": [
         "fragrance",
-        "香料"
+        "香料",
+        "Parfum"
       ],
       "categories": [
         "safety"
@@ -1425,19 +1571,22 @@
         ],
         "scope": "regulation"
       },
-      "regulation": {
-        "jurisdiction": "EU",
-        "status": "labelled-above-threshold",
-        "summary": "欧盟 2023/1545 规定，相关过敏原通常在驻留产品中超过 0.001%、淋洗产品中超过 0.01% 时须单独标示。新投放市场的过渡期已结束，符合旧规及过渡条件的库存可继续供应至 2028-07-31。",
-        "sourceIds": [
-          "EU-FRAGRANCE-2023"
-        ],
-        "checkedAt": "2026-12-15",
-        "reviewOn": "2028-07-31"
-      },
+      "regulations": [
+        {
+          "jurisdiction": "EU",
+          "status": "labelled-above-threshold",
+          "summary": "欧盟 2023/1545 规定，相关过敏原通常在驻留产品中超过 0.001%、淋洗产品中超过 0.01% 时须单独标示。新投放市场的过渡期已结束，符合旧规及过渡条件的库存可继续供应至 2028-07-31。",
+          "transitionEnd": "2028-07-31",
+          "reviewOn": "2028-07-31",
+          "sourceIds": [
+            "EU-FRAGRANCE-2023"
+          ],
+          "checkedAt": "2026-12-15"
+        }
+      ],
       "cautions": [],
       "targetSection": "safety",
-      "updatedAt": "2026-12-15",
+      "updatedAt": "2026-12-17",
       "safetyProfile": {
         "irritationPotential": null,
         "sensitization": "香料是常见接触过敏原。标示阈值用于提示成分，低于阈值仍不能排除个体反应。",
@@ -1452,11 +1601,9 @@
     },
     {
       "id": "safety-008",
-      "inci": null,
+      "inci": "Phenoxyethanol",
       "nameZh": "苯氧乙醇",
-      "aliases": [
-        "phenoxyethanol"
-      ],
+      "aliases": [],
       "categories": [
         "safety"
       ],
@@ -1473,18 +1620,20 @@
           "PMID-27168163"
         ]
       },
-      "regulation": {
-        "jurisdiction": "EU",
-        "status": "restricted-as-preservative",
-        "summary": "欧盟化妆品法规附录 V 第 29 项规定，苯氧乙醇作为防腐剂时，即用成品中最高浓度为 1.0%。",
-        "sourceIds": [
-          "EU-ANNEX-V"
-        ],
-        "checkedAt": "2026-12-15"
-      },
+      "regulations": [
+        {
+          "jurisdiction": "EU",
+          "status": "restricted-as-preservative",
+          "summary": "欧盟化妆品法规附录 V 第 29 项规定，苯氧乙醇作为防腐剂时，即用成品中最高浓度为 1.0%。",
+          "sourceIds": [
+            "EU-ANNEX-V"
+          ],
+          "checkedAt": "2026-12-15"
+        }
+      ],
       "cautions": [],
       "targetSection": "safety",
-      "updatedAt": "2026-12-15",
+      "updatedAt": "2026-12-17",
       "safetyProfile": {
         "irritationPotential": "小型实验记录了含苯氧乙醇配方引起的局部刺感，感到刺痛并不等于已经过敏。",
         "sensitization": "综述认为苯氧乙醇接触致敏较少见，仍有个体差异。",
@@ -1501,10 +1650,9 @@
     },
     {
       "id": "acne-006",
-      "inci": null,
+      "inci": "Citric Acid",
       "nameZh": "柠檬酸",
       "aliases": [
-        "citric acid",
         "AHA"
       ],
       "categories": [
@@ -1524,10 +1672,10 @@
         ],
         "scope": "efficacy"
       },
-      "regulation": null,
+      "regulations": [],
       "cautions": [],
       "targetSection": "acne",
-      "updatedAt": "2026-12-15",
+      "updatedAt": "2026-12-17",
       "safetyProfile": {
         "irritationPotential": "用于角质调理时，应考虑果酸浓度和成品 pH。仅用作 pH 调节剂时，不能照搬焕肤产品的刺激判断。",
         "sensitization": null,
@@ -1542,10 +1690,10 @@
     },
     {
       "id": "acne-007",
-      "inci": null,
+      "inci": "Ananas Sativus (Pineapple) Fruit Extract",
       "nameZh": "菠萝果提取物",
       "aliases": [
-        "凤梨"
+        "凤梨果提取物"
       ],
       "categories": [
         "acne"
@@ -1560,10 +1708,10 @@
         "summary": "本站尚未收录该成分的单项证据。配方用途仅供参考。",
         "sourceIds": []
       },
-      "regulation": null,
+      "regulations": [],
       "cautions": [],
       "targetSection": "acne",
-      "updatedAt": "2026-12-15",
+      "updatedAt": "2026-12-17",
       "safetyProfile": {
         "irritationPotential": null,
         "sensitization": null,
@@ -1572,11 +1720,9 @@
     },
     {
       "id": "acne-008",
-      "inci": null,
+      "inci": "Papain",
       "nameZh": "木瓜蛋白酶",
-      "aliases": [
-        "papain"
-      ],
+      "aliases": [],
       "categories": [
         "acne"
       ],
@@ -1592,10 +1738,10 @@
         ],
         "scope": "safety"
       },
-      "regulation": null,
+      "regulations": [],
       "cautions": [],
       "targetSection": "acne",
-      "updatedAt": "2026-12-15",
+      "updatedAt": "2026-12-17",
       "safetyProfile": {
         "irritationPotential": "体外研究观察到紧密连接蛋白受损，不能由此计算成品对人体的刺激强度。",
         "sensitization": "小鼠经皮暴露研究观察到致敏反应，不能换算为人体过敏率。",
@@ -1612,11 +1758,9 @@
     },
     {
       "id": "moisture-006",
-      "inci": null,
+      "inci": "Butylene Glycol",
       "nameZh": "丁二醇",
-      "aliases": [
-        "butylene glycol"
-      ],
+      "aliases": [],
       "categories": [
         "moisture"
       ],
@@ -1633,10 +1777,10 @@
           "PMID-25182293"
         ]
       },
-      "regulation": null,
+      "regulations": [],
       "cautions": [],
       "targetSection": "moisture",
-      "updatedAt": "2026-12-15",
+      "updatedAt": "2026-12-17",
       "safetyProfile": {
         "irritationPotential": null,
         "sensitization": "曾报告 1,3-丁二醇相关过敏性接触性皮炎，证据为个案。",
@@ -1650,11 +1794,9 @@
     },
     {
       "id": "moisture-007",
-      "inci": null,
+      "inci": "Pentylene Glycol",
       "nameZh": "1,2-戊二醇",
-      "aliases": [
-        "pentylene glycol"
-      ],
+      "aliases": [],
       "categories": [
         "moisture"
       ],
@@ -1671,10 +1813,10 @@
           "PMID-21585401"
         ]
       },
-      "regulation": null,
+      "regulations": [],
       "cautions": [],
       "targetSection": "moisture",
-      "updatedAt": "2026-12-15",
+      "updatedAt": "2026-12-17",
       "safetyProfile": {
         "irritationPotential": "试验中的主观刺感与客观皮肤反应并不总是一致，成品耐受性还取决于用量和配方。",
         "sensitization": null,
@@ -1688,11 +1830,9 @@
     },
     {
       "id": "moisture-008",
-      "inci": null,
+      "inci": "Propylene Glycol",
       "nameZh": "丙二醇",
-      "aliases": [
-        "propylene glycol"
-      ],
+      "aliases": [],
       "categories": [
         "moisture"
       ],
@@ -1709,10 +1849,10 @@
           "PMID-29064881"
         ]
       },
-      "regulation": null,
+      "regulations": [],
       "cautions": [],
       "targetSection": "moisture",
-      "updatedAt": "2026-12-15",
+      "updatedAt": "2026-12-17",
       "safetyProfile": {
         "irritationPotential": "丙二醇可引起刺激性接触反应，不能将所有局部反应都归为过敏。",
         "sensitization": "亦有过敏性接触性皮炎报告，需与刺激反应鉴别。",
@@ -1729,7 +1869,7 @@
     },
     {
       "id": "base-001",
-      "inci": null,
+      "inci": "Isopropyl Lauroyl Sarcosinate",
       "nameZh": "月桂酰肌氨酸异丙酯",
       "aliases": [],
       "categories": [
@@ -1746,10 +1886,10 @@
         "summary": "本站尚未收录该成分的单项证据。配方用途仅供参考。",
         "sourceIds": []
       },
-      "regulation": null,
+      "regulations": [],
       "cautions": [],
       "targetSection": "base",
-      "updatedAt": "2026-12-15",
+      "updatedAt": "2026-12-17",
       "safetyProfile": {
         "irritationPotential": null,
         "sensitization": null,
@@ -1758,7 +1898,7 @@
     },
     {
       "id": "base-002",
-      "inci": null,
+      "inci": "Hydroxyethylpiperazine Ethane Sulfonic Acid",
       "nameZh": "羟乙基哌嗪乙烷磺酸",
       "aliases": [
         "HEPES"
@@ -1776,10 +1916,10 @@
         "summary": "本站尚未收录该成分的单项证据。配方用途仅供参考。",
         "sourceIds": []
       },
-      "regulation": null,
+      "regulations": [],
       "cautions": [],
       "targetSection": "base",
-      "updatedAt": "2026-12-15",
+      "updatedAt": "2026-12-17",
       "safetyProfile": {
         "irritationPotential": null,
         "sensitization": null,
@@ -1788,11 +1928,9 @@
     },
     {
       "id": "base-003",
-      "inci": null,
+      "inci": "Acrylamide/Sodium Acryloyldimethyltaurate Copolymer",
       "nameZh": "丙烯酰胺/丙烯酰基二甲基牛磺酸钠共聚物",
-      "aliases": [
-        "AVC共聚物"
-      ],
+      "aliases": [],
       "categories": [
         "base"
       ],
@@ -1808,10 +1946,10 @@
         "summary": "本站尚未收录该成分的单项证据。配方用途仅供参考。",
         "sourceIds": []
       },
-      "regulation": null,
+      "regulations": [],
       "cautions": [],
       "targetSection": "base",
-      "updatedAt": "2026-12-15",
+      "updatedAt": "2026-12-17",
       "safetyProfile": {
         "irritationPotential": null,
         "sensitization": null,
@@ -1820,7 +1958,7 @@
     },
     {
       "id": "base-004",
-      "inci": null,
+      "inci": "Octyldodecanol",
       "nameZh": "辛基十二醇",
       "aliases": [],
       "categories": [
@@ -1837,10 +1975,10 @@
         "summary": "本站尚未收录该成分的单项证据。配方用途仅供参考。",
         "sourceIds": []
       },
-      "regulation": null,
+      "regulations": [],
       "cautions": [],
       "targetSection": "base",
-      "updatedAt": "2026-12-15",
+      "updatedAt": "2026-12-17",
       "safetyProfile": {
         "irritationPotential": null,
         "sensitization": null,
@@ -1849,7 +1987,7 @@
     },
     {
       "id": "base-005",
-      "inci": null,
+      "inci": "Isohexadecane",
       "nameZh": "异十六烷",
       "aliases": [
         "异构十六烷"
@@ -1868,10 +2006,10 @@
         "summary": "本站尚未收录该成分的单项证据。配方用途仅供参考。",
         "sourceIds": []
       },
-      "regulation": null,
+      "regulations": [],
       "cautions": [],
       "targetSection": "base",
-      "updatedAt": "2026-12-15",
+      "updatedAt": "2026-12-17",
       "safetyProfile": {
         "irritationPotential": null,
         "sensitization": null,
@@ -1880,7 +2018,7 @@
     },
     {
       "id": "base-006",
-      "inci": null,
+      "inci": "Octyldodecyl Xyloside",
       "nameZh": "辛基十二醇木糖苷",
       "aliases": [],
       "categories": [
@@ -1897,10 +2035,10 @@
         "summary": "本站尚未收录该成分的单项证据。配方用途仅供参考。",
         "sourceIds": []
       },
-      "regulation": null,
+      "regulations": [],
       "cautions": [],
       "targetSection": "base",
-      "updatedAt": "2026-12-15",
+      "updatedAt": "2026-12-17",
       "safetyProfile": {
         "irritationPotential": null,
         "sensitization": null,
@@ -1909,7 +2047,7 @@
     },
     {
       "id": "base-007",
-      "inci": null,
+      "inci": "Polysorbate 80",
       "nameZh": "聚山梨醇酯-80",
       "aliases": [
         "Tween-80"
@@ -1928,10 +2066,10 @@
         "summary": "本站尚未收录该成分的单项证据。配方用途仅供参考。",
         "sourceIds": []
       },
-      "regulation": null,
+      "regulations": [],
       "cautions": [],
       "targetSection": "base",
-      "updatedAt": "2026-12-15",
+      "updatedAt": "2026-12-17",
       "safetyProfile": {
         "irritationPotential": null,
         "sensitization": null,
@@ -1940,7 +2078,7 @@
     },
     {
       "id": "base-008",
-      "inci": null,
+      "inci": "Trisodium Ethylenediamine Disuccinate",
       "nameZh": "乙二胺二琥珀酸三钠",
       "aliases": [
         "EDDS"
@@ -1958,10 +2096,10 @@
         "summary": "本站尚未收录该成分的单项证据。配方用途仅供参考。",
         "sourceIds": []
       },
-      "regulation": null,
+      "regulations": [],
       "cautions": [],
       "targetSection": "base",
-      "updatedAt": "2026-12-15",
+      "updatedAt": "2026-12-17",
       "safetyProfile": {
         "irritationPotential": null,
         "sensitization": null,
@@ -1970,11 +2108,9 @@
     },
     {
       "id": "base-009",
-      "inci": null,
+      "inci": "Ammonium Polyacryloyldimethyl Taurate",
       "nameZh": "聚丙烯酰基二甲基牛磺酸铵",
-      "aliases": [
-        "Aristoflex"
-      ],
+      "aliases": [],
       "categories": [
         "base"
       ],
@@ -1989,10 +2125,10 @@
         "summary": "本站尚未收录该成分的单项证据。配方用途仅供参考。",
         "sourceIds": []
       },
-      "regulation": null,
+      "regulations": [],
       "cautions": [],
       "targetSection": "base",
-      "updatedAt": "2026-12-15",
+      "updatedAt": "2026-12-17",
       "safetyProfile": {
         "irritationPotential": null,
         "sensitization": null,
@@ -2001,7 +2137,7 @@
     },
     {
       "id": "base-010",
-      "inci": null,
+      "inci": "Sorbitan Oleate",
       "nameZh": "山梨坦油酸酯",
       "aliases": [
         "司盘-80"
@@ -2019,10 +2155,10 @@
         "summary": "本站尚未收录该成分的单项证据。配方用途仅供参考。",
         "sourceIds": []
       },
-      "regulation": null,
+      "regulations": [],
       "cautions": [],
       "targetSection": "base",
-      "updatedAt": "2026-12-15",
+      "updatedAt": "2026-12-17",
       "safetyProfile": {
         "irritationPotential": null,
         "sensitization": null,
@@ -2031,7 +2167,7 @@
     },
     {
       "id": "base-011",
-      "inci": null,
+      "inci": "Tin Oxide",
       "nameZh": "氧化锡",
       "aliases": [
         "二氧化锡"
@@ -2050,10 +2186,10 @@
         "summary": "本站尚未收录该成分的单项证据。配方用途仅供参考。",
         "sourceIds": []
       },
-      "regulation": null,
+      "regulations": [],
       "cautions": [],
       "targetSection": "base",
-      "updatedAt": "2026-12-15",
+      "updatedAt": "2026-12-17",
       "safetyProfile": {
         "irritationPotential": null,
         "sensitization": null,
@@ -2062,11 +2198,9 @@
     },
     {
       "id": "base-012",
-      "inci": null,
+      "inci": "PEG-32",
       "nameZh": "聚乙二醇-32",
-      "aliases": [
-        "PEG-32"
-      ],
+      "aliases": [],
       "categories": [
         "base"
       ],
@@ -2081,10 +2215,10 @@
         "summary": "本站尚未收录该成分的单项证据。配方用途仅供参考。",
         "sourceIds": []
       },
-      "regulation": null,
+      "regulations": [],
       "cautions": [],
       "targetSection": "base",
-      "updatedAt": "2026-12-15",
+      "updatedAt": "2026-12-17",
       "safetyProfile": {
         "irritationPotential": null,
         "sensitization": null,
@@ -2093,11 +2227,9 @@
     },
     {
       "id": "base-013",
-      "inci": null,
+      "inci": "Silica Silylate",
       "nameZh": "甲硅烷基化硅石",
-      "aliases": [
-        "甲硅烷基化硅石"
-      ],
+      "aliases": [],
       "categories": [
         "base"
       ],
@@ -2112,10 +2244,10 @@
         "summary": "本站尚未收录该成分的单项证据。配方用途仅供参考。",
         "sourceIds": []
       },
-      "regulation": null,
+      "regulations": [],
       "cautions": [],
       "targetSection": "base",
-      "updatedAt": "2026-12-15",
+      "updatedAt": "2026-12-17",
       "safetyProfile": {
         "irritationPotential": null,
         "sensitization": null,
@@ -2124,11 +2256,9 @@
     },
     {
       "id": "moisture-009",
-      "inci": null,
+      "inci": "1,2-Hexanediol",
       "nameZh": "1,2-己二醇",
-      "aliases": [
-        "1,2-hexanediol"
-      ],
+      "aliases": [],
       "categories": [
         "moisture"
       ],
@@ -2146,10 +2276,10 @@
           "PMID-21585401"
         ]
       },
-      "regulation": null,
+      "regulations": [],
       "cautions": [],
       "targetSection": "moisture",
-      "updatedAt": "2026-12-15",
+      "updatedAt": "2026-12-17",
       "safetyProfile": {
         "irritationPotential": "试验中的主观刺感与客观皮肤反应并不总是一致，成品耐受性还取决于用量和配方。",
         "sensitization": null,
@@ -2163,11 +2293,9 @@
     },
     {
       "id": "moisture-010",
-      "inci": null,
+      "inci": "Trehalose",
       "nameZh": "海藻糖",
-      "aliases": [
-        "trehalose"
-      ],
+      "aliases": [],
       "categories": [
         "moisture"
       ],
@@ -2182,10 +2310,10 @@
         "summary": "本站尚未收录该成分的单项证据。配方用途仅供参考。",
         "sourceIds": []
       },
-      "regulation": null,
+      "regulations": [],
       "cautions": [],
       "targetSection": "moisture",
-      "updatedAt": "2026-12-15",
+      "updatedAt": "2026-12-17",
       "safetyProfile": {
         "irritationPotential": null,
         "sensitization": null,
@@ -2194,7 +2322,7 @@
     },
     {
       "id": "base-014",
-      "inci": null,
+      "inci": "PEG-12 Dimethicone Crosspolymer",
       "nameZh": "PEG-12聚二甲基硅氧烷交联聚合物",
       "aliases": [
         "硅油聚合物"
@@ -2213,10 +2341,10 @@
         "summary": "本站尚未收录该成分的单项证据。配方用途仅供参考。",
         "sourceIds": []
       },
-      "regulation": null,
+      "regulations": [],
       "cautions": [],
       "targetSection": "base",
-      "updatedAt": "2026-12-15",
+      "updatedAt": "2026-12-17",
       "safetyProfile": {
         "irritationPotential": null,
         "sensitization": null,
@@ -2225,7 +2353,7 @@
     },
     {
       "id": "safety-009",
-      "inci": null,
+      "inci": "Hydroxyacetophenone",
       "nameZh": "对羟基苯乙酮",
       "aliases": [
         "馨鲜酮"
@@ -2246,10 +2374,10 @@
           "PMID-42972972"
         ]
       },
-      "regulation": null,
+      "regulations": [],
       "cautions": [],
       "targetSection": "safety",
-      "updatedAt": "2026-12-15",
+      "updatedAt": "2026-12-17",
       "safetyProfile": {
         "irritationPotential": null,
         "sensitization": "有面霜中对羟基苯乙酮引起接触性皮炎的个案，不能由病例推算发生率。",
@@ -2263,7 +2391,7 @@
     },
     {
       "id": "repair-006",
-      "inci": null,
+      "inci": "Bifida Ferment Filtrate",
       "nameZh": "二裂酵母发酵产物滤液",
       "aliases": [
         "二裂酵母滤液"
@@ -2282,10 +2410,10 @@
         "summary": "本站尚未收录该成分的单项证据。配方用途仅供参考。",
         "sourceIds": []
       },
-      "regulation": null,
+      "regulations": [],
       "cautions": [],
       "targetSection": "repair",
-      "updatedAt": "2026-12-15",
+      "updatedAt": "2026-12-17",
       "safetyProfile": {
         "irritationPotential": null,
         "sensitization": null,
@@ -2294,7 +2422,7 @@
     },
     {
       "id": "base-015",
-      "inci": null,
+      "inci": "Ammonium Acryloyldimethyltaurate/Beheneth-25 Methacrylate Crosspolymer",
       "nameZh": "丙烯酰二甲基牛磺酸铵/山嵛醇聚醚-25甲基丙烯酸酯交联聚合物",
       "aliases": [],
       "categories": [
@@ -2311,10 +2439,10 @@
         "summary": "本站尚未收录该成分的单项证据。配方用途仅供参考。",
         "sourceIds": []
       },
-      "regulation": null,
+      "regulations": [],
       "cautions": [],
       "targetSection": "base",
-      "updatedAt": "2026-12-15",
+      "updatedAt": "2026-12-17",
       "safetyProfile": {
         "irritationPotential": null,
         "sensitization": null,
@@ -2323,7 +2451,7 @@
     },
     {
       "id": "whitening-008",
-      "inci": null,
+      "inci": "3-O-Ethyl Ascorbic Acid",
       "nameZh": "3-邻-乙基抗坏血酸",
       "aliases": [
         "VC乙基醚",
@@ -2344,10 +2472,10 @@
           "PMID-31066077"
         ]
       },
-      "regulation": null,
+      "regulations": [],
       "cautions": [],
       "targetSection": "whitening",
-      "updatedAt": "2026-12-15",
+      "updatedAt": "2026-12-17",
       "safetyProfile": {
         "irritationPotential": null,
         "sensitization": "有外用该衍生物后发生过敏性接触性皮炎的病例。",
@@ -2361,11 +2489,9 @@
     },
     {
       "id": "antiaging-007",
-      "inci": null,
+      "inci": "Carnosine",
       "nameZh": "肌肽",
-      "aliases": [
-        "carnosine"
-      ],
+      "aliases": [],
       "categories": [
         "antiaging"
       ],
@@ -2381,10 +2507,10 @@
           "PMID-30199874"
         ]
       },
-      "regulation": null,
+      "regulations": [],
       "cautions": [],
       "targetSection": "antiaging",
-      "updatedAt": "2026-12-15",
+      "updatedAt": "2026-12-17",
       "safetyProfile": {
         "irritationPotential": null,
         "sensitization": null,
@@ -2393,11 +2519,9 @@
     },
     {
       "id": "whitening-009",
-      "inci": null,
+      "inci": "Glycyrrhiza Glabra (Licorice) Root Extract",
       "nameZh": "光果甘草根提取物",
-      "aliases": [
-        "光甘草定"
-      ],
+      "aliases": [],
       "categories": [
         "whitening"
       ],
@@ -2413,10 +2537,10 @@
           "PMID-9870547"
         ]
       },
-      "regulation": null,
+      "regulations": [],
       "cautions": [],
       "targetSection": "whitening",
-      "updatedAt": "2026-12-15",
+      "updatedAt": "2026-12-17",
       "safetyProfile": {
         "irritationPotential": null,
         "sensitization": null,
@@ -2425,7 +2549,7 @@
     },
     {
       "id": "whitening-010",
-      "inci": null,
+      "inci": "Ziziphus Jujuba Fruit Extract",
       "nameZh": "枣果提取物",
       "aliases": [],
       "categories": [
@@ -2441,10 +2565,10 @@
         "summary": "本站尚未收录该成分的单项证据。配方用途仅供参考。",
         "sourceIds": []
       },
-      "regulation": null,
+      "regulations": [],
       "cautions": [],
       "targetSection": "whitening",
-      "updatedAt": "2026-12-15",
+      "updatedAt": "2026-12-17",
       "safetyProfile": {
         "irritationPotential": null,
         "sensitization": null,
@@ -2453,7 +2577,7 @@
     },
     {
       "id": "repair-007",
-      "inci": null,
+      "inci": "Artemisia Capillaris Flower Extract",
       "nameZh": "茵陈蒿花提取物",
       "aliases": [],
       "categories": [
@@ -2469,10 +2593,10 @@
         "summary": "本站尚未收录该成分的单项证据。配方用途仅供参考。",
         "sourceIds": []
       },
-      "regulation": null,
+      "regulations": [],
       "cautions": [],
       "targetSection": "repair",
-      "updatedAt": "2026-12-15",
+      "updatedAt": "2026-12-17",
       "safetyProfile": {
         "irritationPotential": null,
         "sensitization": null,
@@ -2481,11 +2605,9 @@
     },
     {
       "id": "repair-008",
-      "inci": null,
+      "inci": "Scutellaria Baicalensis Root Extract",
       "nameZh": "黄芩根提取物",
-      "aliases": [
-        "黄芩苷"
-      ],
+      "aliases": [],
       "categories": [
         "repair"
       ],
@@ -2499,10 +2621,10 @@
         "summary": "本站尚未收录该成分的单项证据。配方用途仅供参考。",
         "sourceIds": []
       },
-      "regulation": null,
+      "regulations": [],
       "cautions": [],
       "targetSection": "repair",
-      "updatedAt": "2026-12-15",
+      "updatedAt": "2026-12-17",
       "safetyProfile": {
         "irritationPotential": null,
         "sensitization": null,
@@ -2511,7 +2633,7 @@
     },
     {
       "id": "whitening-011",
-      "inci": null,
+      "inci": "Morus Alba Root Extract",
       "nameZh": "桑根提取物",
       "aliases": [],
       "categories": [
@@ -2527,10 +2649,10 @@
         "summary": "本站尚未收录该成分的单项证据。配方用途仅供参考。",
         "sourceIds": []
       },
-      "regulation": null,
+      "regulations": [],
       "cautions": [],
       "targetSection": "whitening",
-      "updatedAt": "2026-12-15",
+      "updatedAt": "2026-12-17",
       "safetyProfile": {
         "irritationPotential": null,
         "sensitization": null,
@@ -2539,7 +2661,7 @@
     },
     {
       "id": "base-016",
-      "inci": null,
+      "inci": "Disodium EDTA",
       "nameZh": "EDTA二钠",
       "aliases": [
         "EDTA-2Na"
@@ -2557,10 +2679,10 @@
         "summary": "本站尚未收录该成分的单项证据。配方用途仅供参考。",
         "sourceIds": []
       },
-      "regulation": null,
+      "regulations": [],
       "cautions": [],
       "targetSection": "base",
-      "updatedAt": "2026-12-15",
+      "updatedAt": "2026-12-17",
       "safetyProfile": {
         "irritationPotential": null,
         "sensitization": null,
@@ -2569,7 +2691,7 @@
     },
     {
       "id": "base-017",
-      "inci": null,
+      "inci": "PEG-40 Hydrogenated Castor Oil",
       "nameZh": "PEG-40氢化蓖麻油",
       "aliases": [],
       "categories": [
@@ -2586,10 +2708,10 @@
         "summary": "本站尚未收录该成分的单项证据。配方用途仅供参考。",
         "sourceIds": []
       },
-      "regulation": null,
+      "regulations": [],
       "cautions": [],
       "targetSection": "base",
-      "updatedAt": "2026-12-15",
+      "updatedAt": "2026-12-17",
       "safetyProfile": {
         "irritationPotential": null,
         "sensitization": null,
@@ -2598,11 +2720,9 @@
     },
     {
       "id": "base-018",
-      "inci": null,
+      "inci": "Sodium Citrate",
       "nameZh": "柠檬酸钠",
-      "aliases": [
-        "sodium citrate"
-      ],
+      "aliases": [],
       "categories": [
         "base"
       ],
@@ -2617,10 +2737,10 @@
         "summary": "本站尚未收录该成分的单项证据。配方用途仅供参考。",
         "sourceIds": []
       },
-      "regulation": null,
+      "regulations": [],
       "cautions": [],
       "targetSection": "base",
-      "updatedAt": "2026-12-15",
+      "updatedAt": "2026-12-17",
       "safetyProfile": {
         "irritationPotential": null,
         "sensitization": null,
@@ -2633,7 +2753,8 @@
       "nameZh": "酸橙果皮油",
       "aliases": [
         "bitter orange peel oil",
-        "sour orange peel oil"
+        "sour orange peel oil",
+        "苦橙果皮油"
       ],
       "categories": [
         "base"
@@ -2650,10 +2771,10 @@
           "PMID-31522650"
         ]
       },
-      "regulation": null,
+      "regulations": [],
       "cautions": [],
       "targetSection": "base",
-      "updatedAt": "2026-12-15",
+      "updatedAt": "2026-12-17",
       "safetyProfile": {
         "irritationPotential": "柑橘果皮油的评估涉及配方刺激性和光毒性控制。仅凭名称或气味无法判断成品的光毒性。",
         "sensitization": null,
@@ -2667,7 +2788,7 @@
     },
     {
       "id": "base-020",
-      "inci": null,
+      "inci": "Sodium Stearoyl Glutamate",
       "nameZh": "硬脂酰谷氨酸钠",
       "aliases": [],
       "categories": [
@@ -2684,10 +2805,10 @@
         "summary": "本站尚未收录该成分的单项证据。配方用途仅供参考。",
         "sourceIds": []
       },
-      "regulation": null,
+      "regulations": [],
       "cautions": [],
       "targetSection": "base",
-      "updatedAt": "2026-12-15",
+      "updatedAt": "2026-12-17",
       "safetyProfile": {
         "irritationPotential": null,
         "sensitization": null,
@@ -2696,10 +2817,9 @@
     },
     {
       "id": "base-021",
-      "inci": null,
+      "inci": "Phosphatidylcholine",
       "nameZh": "磷脂酰胆碱",
       "aliases": [
-        "卵磷脂",
         "PC"
       ],
       "categories": [
@@ -2716,10 +2836,10 @@
         "summary": "本站尚未收录该成分的单项证据。配方用途仅供参考。",
         "sourceIds": []
       },
-      "regulation": null,
+      "regulations": [],
       "cautions": [],
       "targetSection": "base",
-      "updatedAt": "2026-12-15",
+      "updatedAt": "2026-12-17",
       "safetyProfile": {
         "irritationPotential": null,
         "sensitization": null,
@@ -2728,9 +2848,11 @@
     },
     {
       "id": "base-022",
-      "inci": null,
+      "inci": "Pentaerythrityl Tetraethylhexanoate",
       "nameZh": "季戊四醇四乙基己酸酯",
-      "aliases": [],
+      "aliases": [
+        "季戊四醇四（乙基己酸）酯"
+      ],
       "categories": [
         "base"
       ],
@@ -2744,10 +2866,10 @@
         "summary": "本站尚未收录该成分的单项证据。配方用途仅供参考。",
         "sourceIds": []
       },
-      "regulation": null,
+      "regulations": [],
       "cautions": [],
       "targetSection": "base",
-      "updatedAt": "2026-12-15",
+      "updatedAt": "2026-12-17",
       "safetyProfile": {
         "irritationPotential": null,
         "sensitization": null,
@@ -2756,7 +2878,7 @@
     },
     {
       "id": "base-023",
-      "inci": null,
+      "inci": "Caprylyl Methicone",
       "nameZh": "辛基聚甲基硅氧烷",
       "aliases": [],
       "categories": [
@@ -2772,10 +2894,10 @@
         "summary": "本站尚未收录该成分的单项证据。配方用途仅供参考。",
         "sourceIds": []
       },
-      "regulation": null,
+      "regulations": [],
       "cautions": [],
       "targetSection": "base",
-      "updatedAt": "2026-12-15",
+      "updatedAt": "2026-12-17",
       "safetyProfile": {
         "irritationPotential": null,
         "sensitization": null,
@@ -2784,7 +2906,7 @@
     },
     {
       "id": "base-024",
-      "inci": null,
+      "inci": "Behenyl Alcohol",
       "nameZh": "山嵛醇",
       "aliases": [
         "二十二醇"
@@ -2804,10 +2926,10 @@
         "summary": "本站尚未收录该成分的单项证据。配方用途仅供参考。",
         "sourceIds": []
       },
-      "regulation": null,
+      "regulations": [],
       "cautions": [],
       "targetSection": "base",
-      "updatedAt": "2026-12-15",
+      "updatedAt": "2026-12-17",
       "safetyProfile": {
         "irritationPotential": null,
         "sensitization": null,
@@ -2816,9 +2938,11 @@
     },
     {
       "id": "base-025",
-      "inci": null,
+      "inci": "Sodium Acrylates Copolymer",
       "nameZh": "丙烯酸酯类共聚物钠",
-      "aliases": [],
+      "aliases": [
+        "丙烯酸（酯）类共聚物钠"
+      ],
       "categories": [
         "base"
       ],
@@ -2833,10 +2957,10 @@
         "summary": "本站尚未收录该成分的单项证据。配方用途仅供参考。",
         "sourceIds": []
       },
-      "regulation": null,
+      "regulations": [],
       "cautions": [],
       "targetSection": "base",
-      "updatedAt": "2026-12-15",
+      "updatedAt": "2026-12-17",
       "safetyProfile": {
         "irritationPotential": null,
         "sensitization": null,
@@ -2845,7 +2969,7 @@
     },
     {
       "id": "base-026",
-      "inci": null,
+      "inci": "Hydrogenated Polyisobutene",
       "nameZh": "氢化聚异丁烯",
       "aliases": [],
       "categories": [
@@ -2861,10 +2985,10 @@
         "summary": "本站尚未收录该成分的单项证据。配方用途仅供参考。",
         "sourceIds": []
       },
-      "regulation": null,
+      "regulations": [],
       "cautions": [],
       "targetSection": "base",
-      "updatedAt": "2026-12-15",
+      "updatedAt": "2026-12-17",
       "safetyProfile": {
         "irritationPotential": null,
         "sensitization": null,
@@ -2873,11 +2997,9 @@
     },
     {
       "id": "base-027",
-      "inci": null,
+      "inci": "Lecithin",
       "nameZh": "卵磷脂",
-      "aliases": [
-        "lecithin"
-      ],
+      "aliases": [],
       "categories": [
         "base"
       ],
@@ -2892,10 +3014,10 @@
         "summary": "本站尚未收录该成分的单项证据。配方用途仅供参考。",
         "sourceIds": []
       },
-      "regulation": null,
+      "regulations": [],
       "cautions": [],
       "targetSection": "base",
-      "updatedAt": "2026-12-15",
+      "updatedAt": "2026-12-17",
       "safetyProfile": {
         "irritationPotential": null,
         "sensitization": null,
@@ -2904,7 +3026,7 @@
     },
     {
       "id": "antiaging-008",
-      "inci": null,
+      "inci": "Retinyl Palmitate",
       "nameZh": "视黄醇棕榈酸酯",
       "aliases": [
         "维生素A棕榈酸酯"
@@ -2925,19 +3047,23 @@
         ],
         "scope": "regulation"
       },
-      "regulation": {
-        "jurisdiction": "EU",
-        "status": "restricted",
-        "summary": "欧盟对视黄醇、视黄醇乙酸酯和视黄醇棕榈酸酯按视黄醇当量（RE）计限。身体乳最高 0.05% RE，其他驻留及淋洗产品最高 0.3% RE，须附维生素 A 摄入提示。不合规产品自 2025-11-01 起不得新投放市场，自 2027-05-01 起不得继续供应。",
-        "sourceIds": [
-          "EU-2024-996"
-        ],
-        "checkedAt": "2026-12-15",
-        "reviewOn": "2027-05-01"
-      },
+      "regulations": [
+        {
+          "jurisdiction": "EU",
+          "status": "restricted",
+          "summary": "欧盟对视黄醇、视黄醇乙酸酯和视黄醇棕榈酸酯按视黄醇当量（RE）计限。身体乳最高 0.05% RE，其他驻留及淋洗产品最高 0.3% RE，须附维生素 A 摄入提示。不合规产品自 2025-11-01 起不得新投放市场，自 2027-05-01 起不得继续供应。",
+          "effectiveDate": "2025-11-01",
+          "transitionEnd": "2027-05-01",
+          "reviewOn": "2027-05-01",
+          "sourceIds": [
+            "EU-2024-996"
+          ],
+          "checkedAt": "2026-12-15"
+        }
+      ],
       "cautions": [],
       "targetSection": "antiaging",
-      "updatedAt": "2026-12-15",
+      "updatedAt": "2026-12-17",
       "safetyProfile": {
         "irritationPotential": null,
         "sensitization": null,
@@ -2955,11 +3081,9 @@
     },
     {
       "id": "base-028",
-      "inci": null,
+      "inci": "Arginine",
       "nameZh": "精氨酸",
-      "aliases": [
-        "arginine"
-      ],
+      "aliases": [],
       "categories": [
         "base"
       ],
@@ -2976,10 +3100,10 @@
           "PMID-24335967"
         ]
       },
-      "regulation": null,
+      "regulations": [],
       "cautions": [],
       "targetSection": "base",
-      "updatedAt": "2026-07-30",
+      "updatedAt": "2026-12-17",
       "safetyProfile": {
         "irritationPotential": null,
         "sensitization": null,
@@ -2991,7 +3115,6 @@
       "inci": "Acrylates/C10-30 Alkyl Acrylate Crosspolymer",
       "nameZh": "丙烯酸酯类/C10-30烷醇丙烯酸酯交联聚合物",
       "aliases": [
-        "卡波姆共聚物",
         "丙烯酸（酯）类/C10-30烷醇丙烯酸酯交联聚合物"
       ],
       "categories": [
@@ -3009,10 +3132,10 @@
         "summary": "本站尚未收录该成分的单项证据。配方用途仅供参考。",
         "sourceIds": []
       },
-      "regulation": null,
+      "regulations": [],
       "cautions": [],
       "targetSection": "base",
-      "updatedAt": "2026-12-15",
+      "updatedAt": "2026-12-17",
       "safetyProfile": {
         "irritationPotential": null,
         "sensitization": null,
@@ -3039,7 +3162,7 @@
         "summary": "本站尚未收录该成分的单项证据。配方用途仅供参考。",
         "sourceIds": []
       },
-      "regulation": null,
+      "regulations": [],
       "cautions": [],
       "targetSection": "whitening",
       "updatedAt": "2026-12-15",
@@ -3051,11 +3174,9 @@
     },
     {
       "id": "base-030",
-      "inci": null,
+      "inci": "Inositol",
       "nameZh": "肌醇",
-      "aliases": [
-        "inositol"
-      ],
+      "aliases": [],
       "categories": [
         "base"
       ],
@@ -3070,10 +3191,10 @@
         "summary": "本站尚未收录该成分的单项证据。配方用途仅供参考。",
         "sourceIds": []
       },
-      "regulation": null,
+      "regulations": [],
       "cautions": [],
       "targetSection": "base",
-      "updatedAt": "2026-07-30",
+      "updatedAt": "2026-12-17",
       "safetyProfile": {
         "irritationPotential": null,
         "sensitization": null,
@@ -3082,7 +3203,7 @@
     },
     {
       "id": "moisture-011",
-      "inci": null,
+      "inci": "Simmondsia Chinensis (Jojoba) Seed Oil",
       "nameZh": "霍霍巴籽油",
       "aliases": [
         "荷荷巴油",
@@ -3101,10 +3222,10 @@
         "summary": "本站尚未收录该成分的单项证据。配方用途仅供参考。",
         "sourceIds": []
       },
-      "regulation": null,
+      "regulations": [],
       "cautions": [],
       "targetSection": "moisture",
-      "updatedAt": "2026-12-15",
+      "updatedAt": "2026-12-17",
       "safetyProfile": {
         "irritationPotential": null,
         "sensitization": null,
@@ -3115,9 +3236,7 @@
       "id": "antiaging-009",
       "inci": "Phytol",
       "nameZh": "植醇",
-      "aliases": [
-        "phytol"
-      ],
+      "aliases": [],
       "categories": [
         "antiaging"
       ],
@@ -3132,10 +3251,10 @@
         "summary": "本站尚未收录该成分的单项证据。配方用途仅供参考。",
         "sourceIds": []
       },
-      "regulation": null,
+      "regulations": [],
       "cautions": [],
       "targetSection": "antiaging",
-      "updatedAt": "2026-07-30",
+      "updatedAt": "2026-12-17",
       "safetyProfile": {
         "irritationPotential": null,
         "sensitization": null,
@@ -3144,7 +3263,7 @@
     },
     {
       "id": "antiaging-010",
-      "inci": null,
+      "inci": "Retinyl Propionate",
       "nameZh": "视黄醇丙酸酯",
       "aliases": [],
       "categories": [
@@ -3164,10 +3283,10 @@
         ],
         "scope": "safety"
       },
-      "regulation": null,
+      "regulations": [],
       "cautions": [],
       "targetSection": "antiaging",
-      "updatedAt": "2026-12-15",
+      "updatedAt": "2026-12-17",
       "safetyProfile": {
         "irritationPotential": null,
         "sensitization": null,
@@ -3185,9 +3304,11 @@
     },
     {
       "id": "repair-009",
-      "inci": null,
+      "inci": "Madecassoside",
       "nameZh": "羟基积雪草苷",
-      "aliases": [],
+      "aliases": [
+        "羟基积雪草甙"
+      ],
       "categories": [
         "repair"
       ],
@@ -3203,10 +3324,10 @@
           "PMID-18503551"
         ]
       },
-      "regulation": null,
+      "regulations": [],
       "cautions": [],
       "targetSection": "repair",
-      "updatedAt": "2026-12-15",
+      "updatedAt": "2026-12-17",
       "safetyProfile": {
         "irritationPotential": null,
         "sensitization": null,
@@ -3236,7 +3357,7 @@
         ],
         "scope": "efficacy"
       },
-      "regulation": null,
+      "regulations": [],
       "cautions": [],
       "targetSection": "antiaging",
       "updatedAt": "2026-12-15",
@@ -3275,7 +3396,7 @@
         "summary": "本站尚未收录该成分的单项证据。配方用途仅供参考。",
         "sourceIds": []
       },
-      "regulation": null,
+      "regulations": [],
       "cautions": [],
       "targetSection": "base",
       "updatedAt": "2026-12-15",
@@ -3303,7 +3424,7 @@
         "summary": "本站尚未收录该成分的单项证据。配方用途仅供参考。",
         "sourceIds": []
       },
-      "regulation": null,
+      "regulations": [],
       "cautions": [],
       "targetSection": "repair",
       "updatedAt": "2026-07-30",
@@ -3315,11 +3436,9 @@
     },
     {
       "id": "moisture-012",
-      "inci": null,
+      "inci": "Chondrus Crispus Extract",
       "nameZh": "皱波角叉菜提取物",
-      "aliases": [
-        "卡拉胶"
-      ],
+      "aliases": [],
       "categories": [
         "moisture"
       ],
@@ -3335,10 +3454,10 @@
         "summary": "本站尚未收录该成分的单项证据。配方用途仅供参考。",
         "sourceIds": []
       },
-      "regulation": null,
+      "regulations": [],
       "cautions": [],
       "targetSection": "moisture",
-      "updatedAt": "2026-12-15",
+      "updatedAt": "2026-12-17",
       "safetyProfile": {
         "irritationPotential": null,
         "sensitization": null,
@@ -3347,7 +3466,7 @@
     },
     {
       "id": "moisture-013",
-      "inci": null,
+      "inci": "Cocos Nucifera (Coconut) Fruit Extract",
       "nameZh": "椰子果提取物",
       "aliases": [],
       "categories": [
@@ -3363,10 +3482,10 @@
         "summary": "本站尚未收录该成分的单项证据。配方用途仅供参考。",
         "sourceIds": []
       },
-      "regulation": null,
+      "regulations": [],
       "cautions": [],
       "targetSection": "moisture",
-      "updatedAt": "2026-07-30",
+      "updatedAt": "2026-12-17",
       "safetyProfile": {
         "irritationPotential": null,
         "sensitization": null,
@@ -3375,7 +3494,7 @@
     },
     {
       "id": "safety-010",
-      "inci": null,
+      "inci": "Ethyl Lauroyl Arginate HCl",
       "nameZh": "月桂酰精氨酸乙酯盐酸盐",
       "aliases": [],
       "categories": [
@@ -3394,18 +3513,20 @@
         ],
         "scope": "regulation"
       },
-      "regulation": {
-        "jurisdiction": "EU",
-        "status": "restricted-as-preservative",
-        "summary": "漱口水0.15%，不得用于10岁以下儿童；其他产品0.4%，排除唇部、其他口腔和喷雾产品。",
-        "sourceIds": [
-          "EU-ETHYL-LAUROYL-2016"
-        ],
-        "checkedAt": "2026-12-15"
-      },
+      "regulations": [
+        {
+          "jurisdiction": "EU",
+          "status": "restricted-as-preservative",
+          "summary": "漱口水0.15%，不得用于10岁以下儿童；其他产品0.4%，排除唇部、其他口腔和喷雾产品。",
+          "sourceIds": [
+            "EU-ETHYL-LAUROYL-2016"
+          ],
+          "checkedAt": "2026-12-15"
+        }
+      ],
       "cautions": [],
       "targetSection": "safety",
-      "updatedAt": "2026-12-15",
+      "updatedAt": "2026-12-17",
       "safetyProfile": {
         "irritationPotential": null,
         "sensitization": null,
@@ -3439,7 +3560,7 @@
         ],
         "scope": "efficacy"
       },
-      "regulation": null,
+      "regulations": [],
       "cautions": [],
       "targetSection": "antiaging",
       "updatedAt": "2026-07-30",
@@ -3451,7 +3572,7 @@
     },
     {
       "id": "moisture-014",
-      "inci": null,
+      "inci": "Fucus Vesiculosus Extract",
       "nameZh": "墨角藻提取物",
       "aliases": [],
       "categories": [
@@ -3468,10 +3589,10 @@
         "summary": "本站尚未收录该成分的单项证据。配方用途仅供参考。",
         "sourceIds": []
       },
-      "regulation": null,
+      "regulations": [],
       "cautions": [],
       "targetSection": "moisture",
-      "updatedAt": "2026-12-15",
+      "updatedAt": "2026-12-17",
       "safetyProfile": {
         "irritationPotential": null,
         "sensitization": null,
@@ -3480,7 +3601,7 @@
     },
     {
       "id": "repair-011",
-      "inci": null,
+      "inci": "Hydrolyzed Royal Jelly Protein",
       "nameZh": "水解蜂王浆蛋白",
       "aliases": [],
       "categories": [
@@ -3497,10 +3618,10 @@
         "summary": "本站尚未收录该水解蛋白的单项证据。致敏提示所引病例只涉及普通蜂王浆。",
         "sourceIds": []
       },
-      "regulation": null,
+      "regulations": [],
       "cautions": [],
       "targetSection": "repair",
-      "updatedAt": "2026-12-15",
+      "updatedAt": "2026-12-17",
       "safetyProfile": {
         "irritationPotential": null,
         "sensitization": "普通蜂王浆有接触性皮炎个案。该间接资料不能证明水解蛋白具有相同致敏性。",
@@ -3514,7 +3635,7 @@
     },
     {
       "id": "moisture-015",
-      "inci": null,
+      "inci": "Cladosiphon Novae-Caledoniae Extract",
       "nameZh": "海星枝管藻提取物",
       "aliases": [],
       "categories": [
@@ -3531,10 +3652,10 @@
         "summary": "本站尚未收录该成分的单项证据。配方用途仅供参考。",
         "sourceIds": []
       },
-      "regulation": null,
+      "regulations": [],
       "cautions": [],
       "targetSection": "moisture",
-      "updatedAt": "2026-12-15",
+      "updatedAt": "2026-12-17",
       "safetyProfile": {
         "irritationPotential": null,
         "sensitization": null,
@@ -3543,7 +3664,7 @@
     },
     {
       "id": "base-032",
-      "inci": null,
+      "inci": "Caprylic/Capric Triglyceride",
       "nameZh": "辛酸/癸酸甘油三酯",
       "aliases": [
         "MCT",
@@ -3563,10 +3684,10 @@
         "summary": "本站尚未收录该成分的单项证据。配方用途仅供参考。",
         "sourceIds": []
       },
-      "regulation": null,
+      "regulations": [],
       "cautions": [],
       "targetSection": "base",
-      "updatedAt": "2026-12-15",
+      "updatedAt": "2026-12-17",
       "safetyProfile": {
         "irritationPotential": null,
         "sensitization": null,
@@ -3575,11 +3696,9 @@
     },
     {
       "id": "base-033",
-      "inci": null,
+      "inci": "Carbomer",
       "nameZh": "卡波姆",
-      "aliases": [
-        "carbomer"
-      ],
+      "aliases": [],
       "categories": [
         "base"
       ],
@@ -3594,10 +3713,10 @@
         "summary": "本站尚未收录该成分的单项证据。配方用途仅供参考。",
         "sourceIds": []
       },
-      "regulation": null,
+      "regulations": [],
       "cautions": [],
       "targetSection": "base",
-      "updatedAt": "2026-12-15",
+      "updatedAt": "2026-12-17",
       "safetyProfile": {
         "irritationPotential": null,
         "sensitization": null,
@@ -3606,7 +3725,7 @@
     },
     {
       "id": "base-034",
-      "inci": null,
+      "inci": "Polysorbate 20",
       "nameZh": "聚山梨醇酯-20",
       "aliases": [
         "Tween-20"
@@ -3625,10 +3744,10 @@
         "summary": "本站尚未收录该成分的单项证据。配方用途仅供参考。",
         "sourceIds": []
       },
-      "regulation": null,
+      "regulations": [],
       "cautions": [],
       "targetSection": "base",
-      "updatedAt": "2026-12-15",
+      "updatedAt": "2026-12-17",
       "safetyProfile": {
         "irritationPotential": null,
         "sensitization": null,
@@ -3637,11 +3756,9 @@
     },
     {
       "id": "base-035",
-      "inci": null,
+      "inci": "Xanthan Gum",
       "nameZh": "黄原胶",
-      "aliases": [
-        "xanthan gum"
-      ],
+      "aliases": [],
       "categories": [
         "base"
       ],
@@ -3656,10 +3773,10 @@
         "summary": "本站尚未收录该成分的单项证据。配方用途仅供参考。",
         "sourceIds": []
       },
-      "regulation": null,
+      "regulations": [],
       "cautions": [],
       "targetSection": "base",
-      "updatedAt": "2026-12-15",
+      "updatedAt": "2026-12-17",
       "safetyProfile": {
         "irritationPotential": null,
         "sensitization": null,
@@ -3668,11 +3785,9 @@
     },
     {
       "id": "safety-011",
-      "inci": null,
+      "inci": "BHT",
       "nameZh": "丁羟甲苯",
-      "aliases": [
-        "BHT"
-      ],
+      "aliases": [],
       "categories": [
         "safety"
       ],
@@ -3688,18 +3803,20 @@
         ],
         "scope": "regulation"
       },
-      "regulation": {
-        "jurisdiction": "EU",
-        "status": "restricted",
-        "summary": "漱口水0.001%、牙膏0.1%、其他驻留或淋洗产品0.8%。",
-        "sourceIds": [
-          "EU-BHT-2022"
-        ],
-        "checkedAt": "2026-07-30"
-      },
+      "regulations": [
+        {
+          "jurisdiction": "EU",
+          "status": "restricted",
+          "summary": "漱口水0.001%、牙膏0.1%、其他驻留或淋洗产品0.8%。",
+          "sourceIds": [
+            "EU-BHT-2022"
+          ],
+          "checkedAt": "2026-07-30"
+        }
+      ],
       "cautions": [],
       "targetSection": "safety",
-      "updatedAt": "2026-12-15",
+      "updatedAt": "2026-12-17",
       "safetyProfile": {
         "irritationPotential": null,
         "sensitization": null,
@@ -3708,7 +3825,7 @@
     },
     {
       "id": "base-036",
-      "inci": null,
+      "inci": "C20-22 Alcohols",
       "nameZh": "C20-22醇",
       "aliases": [],
       "categories": [
@@ -3725,10 +3842,10 @@
         "summary": "本站尚未收录该成分的单项证据。配方用途仅供参考。",
         "sourceIds": []
       },
-      "regulation": null,
+      "regulations": [],
       "cautions": [],
       "targetSection": "base",
-      "updatedAt": "2026-12-15",
+      "updatedAt": "2026-12-17",
       "safetyProfile": {
         "irritationPotential": null,
         "sensitization": null,
@@ -3737,11 +3854,9 @@
     },
     {
       "id": "base-037",
-      "inci": null,
+      "inci": "PEG-20",
       "nameZh": "聚乙二醇-20",
-      "aliases": [
-        "PEG-20"
-      ],
+      "aliases": [],
       "categories": [
         "base"
       ],
@@ -3756,10 +3871,10 @@
         "summary": "本站尚未收录该成分的单项证据。配方用途仅供参考。",
         "sourceIds": []
       },
-      "regulation": null,
+      "regulations": [],
       "cautions": [],
       "targetSection": "base",
-      "updatedAt": "2026-12-15",
+      "updatedAt": "2026-12-17",
       "safetyProfile": {
         "irritationPotential": null,
         "sensitization": null,
@@ -3768,7 +3883,7 @@
     },
     {
       "id": "base-038",
-      "inci": null,
+      "inci": "Zea Mays (Corn) Oil",
       "nameZh": "玉米油",
       "aliases": [
         "corn oil"
@@ -3786,10 +3901,10 @@
         "summary": "本站尚未收录该成分的单项证据。配方用途仅供参考。",
         "sourceIds": []
       },
-      "regulation": null,
+      "regulations": [],
       "cautions": [],
       "targetSection": "base",
-      "updatedAt": "2026-12-15",
+      "updatedAt": "2026-12-17",
       "safetyProfile": {
         "irritationPotential": null,
         "sensitization": null,
@@ -3798,11 +3913,9 @@
     },
     {
       "id": "base-039",
-      "inci": null,
+      "inci": "Phospholipids",
       "nameZh": "磷脂",
-      "aliases": [
-        "phospholipids"
-      ],
+      "aliases": [],
       "categories": [
         "base"
       ],
@@ -3817,10 +3930,10 @@
         "summary": "本站尚未收录该成分的单项证据。配方用途仅供参考。",
         "sourceIds": []
       },
-      "regulation": null,
+      "regulations": [],
       "cautions": [],
       "targetSection": "base",
-      "updatedAt": "2026-12-15",
+      "updatedAt": "2026-12-17",
       "safetyProfile": {
         "irritationPotential": null,
         "sensitization": null,
@@ -3829,11 +3942,9 @@
     },
     {
       "id": "antiaging-013",
-      "inci": null,
+      "inci": "Beta-Carotene",
       "nameZh": "β-胡萝卜素",
-      "aliases": [
-        "beta-carotene"
-      ],
+      "aliases": [],
       "categories": [
         "antiaging"
       ],
@@ -3848,10 +3959,10 @@
         "summary": "本站尚未收录该成分的单项证据。配方用途仅供参考。",
         "sourceIds": []
       },
-      "regulation": null,
+      "regulations": [],
       "cautions": [],
       "targetSection": "antiaging",
-      "updatedAt": "2026-12-15",
+      "updatedAt": "2026-12-17",
       "safetyProfile": {
         "irritationPotential": null,
         "sensitization": null,
@@ -3860,7 +3971,7 @@
     },
     {
       "id": "whitening-013",
-      "inci": null,
+      "inci": "Ascorbyl Palmitate",
       "nameZh": "抗坏血酸棕榈酸酯",
       "aliases": [
         "AA6P"
@@ -3878,10 +3989,10 @@
         "summary": "本站尚未收录该成分的单项证据。配方用途仅供参考。",
         "sourceIds": []
       },
-      "regulation": null,
+      "regulations": [],
       "cautions": [],
       "targetSection": "whitening",
-      "updatedAt": "2026-12-15",
+      "updatedAt": "2026-12-17",
       "safetyProfile": {
         "irritationPotential": null,
         "sensitization": null,
@@ -3890,11 +4001,10 @@
     },
     {
       "id": "cleanse-001",
-      "inci": null,
-      "nameZh": "月桂醇硫酸酯钠(SLS)",
+      "inci": "Sodium Lauryl Sulfate",
+      "nameZh": "月桂醇硫酸酯钠（SLS）",
       "aliases": [
         "SLS",
-        "sodium lauryl sulfate",
         "月桂基硫酸钠",
         "硫酸盐表活"
       ],
@@ -3914,10 +4024,10 @@
         ],
         "scope": "safety"
       },
-      "regulation": null,
+      "regulations": [],
       "cautions": [],
       "targetSection": "cleanse",
-      "updatedAt": "2026-12-15",
+      "updatedAt": "2026-12-17",
       "safetyProfile": {
         "irritationPotential": "SLS 的刺激程度与浓度、接触时长有关，斑贴试验条件和短时冲洗的暴露不同。",
         "sensitization": null,
@@ -3932,11 +4042,10 @@
     },
     {
       "id": "cleanse-002",
-      "inci": null,
-      "nameZh": "月桂醇聚醚硫酸酯钠(SLES)",
+      "inci": "Sodium Laureth Sulfate",
+      "nameZh": "月桂醇聚醚硫酸酯钠（SLES）",
       "aliases": [
         "SLES",
-        "sodium laureth sulfate",
         "硫酸盐表活"
       ],
       "categories": [
@@ -3955,18 +4064,20 @@
         ],
         "scope": "regulation"
       },
-      "regulation": {
-        "jurisdiction": "US-NY",
-        "status": "impurity-limits",
-        "summary": "纽约州按法定产品类别限制成品中的 1,4-二氧六环。个人护理产品上限为 1 ppm，化妆品类上限为 10 ppm。该规则针对工艺杂质，不是 SLES 本身的浓度上限。",
-        "sourceIds": [
-          "NY-1-4-DIOXANE"
-        ],
-        "checkedAt": "2026-12-15"
-      },
+      "regulations": [
+        {
+          "jurisdiction": "US-NY",
+          "status": "impurity-limits",
+          "summary": "纽约州按法定产品类别限制成品中的 1,4-二氧六环。个人护理产品上限为 1 ppm，化妆品类上限为 10 ppm。该规则针对工艺杂质，不是 SLES 本身的浓度上限。",
+          "sourceIds": [
+            "NY-1-4-DIOXANE"
+          ],
+          "checkedAt": "2026-12-17"
+        }
+      ],
       "cautions": [],
       "targetSection": "cleanse",
-      "updatedAt": "2026-12-15",
+      "updatedAt": "2026-12-17",
       "safetyProfile": {
         "irritationPotential": "SLES 有皮肤和眼刺激潜力，成品刺激性与完整配方有关。",
         "sensitization": null,
@@ -3980,11 +4091,10 @@
     },
     {
       "id": "cleanse-003",
-      "inci": null,
-      "nameZh": "椰油酰胺丙基甜菜碱(CAPB)",
+      "inci": "Cocamidopropyl Betaine",
+      "nameZh": "椰油酰胺丙基甜菜碱（CAPB）",
       "aliases": [
-        "CAPB",
-        "cocamidopropyl betaine"
+        "CAPB"
       ],
       "categories": [
         "cleanse"
@@ -4002,10 +4112,10 @@
           "PMID-22869896"
         ]
       },
-      "regulation": null,
+      "regulations": [],
       "cautions": [],
       "targetSection": "cleanse",
-      "updatedAt": "2026-12-15",
+      "updatedAt": "2026-12-17",
       "safetyProfile": {
         "irritationPotential": "评价 CAPB 的耐受性需要考虑使用浓度和成品条件，仅凭复配了这种表活无法保证温和。",
         "sensitization": "接触过敏可能与残留的 DMAPA 或酰胺胺等致敏杂质有关。",
@@ -4022,10 +4132,9 @@
     },
     {
       "id": "cleanse-004",
-      "inci": null,
+      "inci": "Cocamide DEA",
       "nameZh": "椰油酰胺DEA",
       "aliases": [
-        "cocamide DEA",
         "椰油二乙醇酰胺"
       ],
       "categories": [
@@ -4045,10 +4154,10 @@
           "CA-COCAMIDE"
         ]
       },
-      "regulation": null,
+      "regulations": [],
       "cautions": [],
       "targetSection": "cleanse",
-      "updatedAt": "2026-12-15",
+      "updatedAt": "2026-12-17",
       "safetyProfile": {
         "irritationPotential": null,
         "sensitization": null,
@@ -4058,14 +4167,22 @@
     {
       "id": "cleanse-005",
       "inci": null,
-      "nameZh": "葡糖苷类(APG/癸基葡糖苷)",
+      "nameZh": "葡糖苷类（APG/癸基葡糖苷）",
       "aliases": [
         "APG",
-        "癸基葡糖苷",
-        "椰油基葡糖苷",
-        "decyl glucoside",
-        "coco glucoside",
         "烷基糖苷"
+      ],
+      "substances": [
+        {
+          "nameZh": "癸基葡糖苷",
+          "inci": "Decyl Glucoside",
+          "aliases": []
+        },
+        {
+          "nameZh": "椰油基葡糖苷",
+          "inci": "Coco-Glucoside",
+          "aliases": []
+        }
       ],
       "categories": [
         "cleanse"
@@ -4084,10 +4201,10 @@
         ],
         "scope": "safety"
       },
-      "regulation": null,
+      "regulations": [],
       "cautions": [],
       "targetSection": "cleanse",
-      "updatedAt": "2026-12-15",
+      "updatedAt": "2026-12-17",
       "safetyProfile": {
         "irritationPotential": "专家评估的前提包括将产品配制至不引起刺激，不能由原料类别推定成品温和。",
         "sensitization": "癸基和月桂基葡糖苷均有斑贴试验阳性记录。试验人群不能代表所有使用者。",
@@ -4105,12 +4222,21 @@
     {
       "id": "cleanse-006",
       "inci": null,
-      "nameZh": "SCI/椰油酰甘氨酸钠(不同类型表活)",
-      "aliases": [
-        "SCI",
-        "椰油酰羟乙磺酸酯钠",
-        "sodium cocoyl isethionate",
-        "椰油酰甘氨酸钠"
+      "nameZh": "SCI/椰油酰甘氨酸钠（不同类型表活）",
+      "aliases": [],
+      "substances": [
+        {
+          "nameZh": "椰油酰羟乙磺酸酯钠",
+          "inci": "Sodium Cocoyl Isethionate",
+          "aliases": [
+            "SCI"
+          ]
+        },
+        {
+          "nameZh": "椰油酰甘氨酸钠",
+          "inci": "Sodium Cocoyl Glycinate",
+          "aliases": []
+        }
       ],
       "categories": [
         "cleanse"
@@ -4128,10 +4254,10 @@
           "PMID-28553736"
         ]
       },
-      "regulation": null,
+      "regulations": [],
       "cautions": [],
       "targetSection": "cleanse",
-      "updatedAt": "2026-12-15",
+      "updatedAt": "2026-12-17",
       "safetyProfile": {
         "irritationPotential": "羟乙磺酸盐的评估要求配方不致刺激。该结论不能替代另一种表活或混合体系的耐受测试。",
         "sensitization": null,
@@ -4146,16 +4272,46 @@
     {
       "id": "cleanse-007",
       "inci": null,
-      "nameZh": "硅油(聚二甲基硅氧烷/Dimethicone)",
+      "nameZh": "硅油（聚二甲基硅氧烷/Dimethicone）",
       "aliases": [
-        "dimethicone",
-        "二甲基硅油",
-        "氨端硅油",
-        "amodimethicone",
-        "D4",
-        "D5",
-        "D6",
         "环硅氧烷"
+      ],
+      "substances": [
+        {
+          "nameZh": "聚二甲基硅氧烷",
+          "inci": "Dimethicone",
+          "aliases": [
+            "二甲基硅油"
+          ]
+        },
+        {
+          "nameZh": "氨端聚二甲基硅氧烷",
+          "inci": "Amodimethicone",
+          "aliases": [
+            "氨端硅油"
+          ]
+        },
+        {
+          "nameZh": "环四聚二甲基硅氧烷",
+          "inci": "Cyclotetrasiloxane",
+          "aliases": [
+            "D4"
+          ]
+        },
+        {
+          "nameZh": "环五聚二甲基硅氧烷",
+          "inci": "Cyclopentasiloxane",
+          "aliases": [
+            "D5"
+          ]
+        },
+        {
+          "nameZh": "环己硅氧烷",
+          "inci": "Cyclohexasiloxane",
+          "aliases": [
+            "D6"
+          ]
+        }
       ],
       "categories": [
         "cleanse"
@@ -4173,19 +4329,21 @@
         ],
         "scope": "regulation"
       },
-      "regulation": {
-        "jurisdiction": "EU",
-        "status": "transitioning-restriction",
-        "summary": "欧盟 REACH 附录 XVII 第 70 项已限制淋洗化妆品中 D4、D5 各自达到或超过 0.1% 的情形。其余化妆品情形（含淋洗产品中的 D6）在 2027-06-06 之后适用各物质 0.1% 的限制。该条不针对线性 Dimethicone。",
-        "sourceIds": [
-          "EU-REACH-2024-1328"
-        ],
-        "checkedAt": "2026-12-15",
-        "reviewOn": "2027-06-06"
-      },
+      "regulations": [
+        {
+          "jurisdiction": "EU",
+          "status": "transitioning-restriction",
+          "summary": "欧盟 REACH 附录 XVII 第 70 项已限制淋洗化妆品中 D4、D5 各自达到或超过 0.1% 的情形。其余化妆品情形（含淋洗产品中的 D6）在 2027-06-06 之后适用各物质 0.1% 的限制。该条不针对线性 Dimethicone。",
+          "reviewOn": "2027-06-06",
+          "sourceIds": [
+            "EU-REACH-2024-1328"
+          ],
+          "checkedAt": "2026-12-15"
+        }
+      ],
       "cautions": [],
       "targetSection": "cleanse",
-      "updatedAt": "2026-12-15",
+      "updatedAt": "2026-12-17",
       "safetyProfile": {
         "irritationPotential": null,
         "sensitization": null,
@@ -4197,8 +4355,20 @@
       "inci": null,
       "nameZh": "聚季铵盐-7/-10",
       "aliases": [
-        "polyquaternium",
-        "聚季铵盐"
+        "聚季铵盐",
+        "Polyquaternium"
+      ],
+      "substances": [
+        {
+          "nameZh": "聚季铵盐-7",
+          "inci": "Polyquaternium-7",
+          "aliases": []
+        },
+        {
+          "nameZh": "聚季铵盐-10",
+          "inci": "Polyquaternium-10",
+          "aliases": []
+        }
       ],
       "categories": [
         "cleanse"
@@ -4216,10 +4386,10 @@
           "PMID-21635839"
         ]
       },
-      "regulation": null,
+      "regulations": [],
       "cautions": [],
       "targetSection": "cleanse",
-      "updatedAt": "2026-12-15",
+      "updatedAt": "2026-12-17",
       "safetyProfile": {
         "irritationPotential": null,
         "sensitization": null,
@@ -4228,11 +4398,11 @@
     },
     {
       "id": "cleanse-009",
-      "inci": null,
+      "inci": "Guar Hydroxypropyltrimonium Chloride",
       "nameZh": "瓜尔胶羟丙基三甲基氯化铵",
       "aliases": [
-        "guar hydroxypropyltrimonium chloride",
-        "阳离子瓜尔胶"
+        "阳离子瓜尔胶",
+        "瓜儿胶羟丙基三甲基氯化铵"
       ],
       "categories": [
         "cleanse"
@@ -4251,10 +4421,10 @@
           "PMID-21635839"
         ]
       },
-      "regulation": null,
+      "regulations": [],
       "cautions": [],
       "targetSection": "cleanse",
-      "updatedAt": "2026-12-15",
+      "updatedAt": "2026-12-17",
       "safetyProfile": {
         "irritationPotential": "半乳甘露聚糖类评估限于报告涉及的用途及浓度，不保证每款阳离子瓜尔胶成品对个人都无刺激。",
         "sensitization": null,
@@ -4269,11 +4439,10 @@
     },
     {
       "id": "cleanse-010",
-      "inci": null,
-      "nameZh": "吡硫鎓锌(ZPT)",
+      "inci": "Zinc Pyrithione",
+      "nameZh": "吡硫鎓锌（ZPT）",
       "aliases": [
         "ZPT",
-        "zinc pyrithione",
         "吡啶硫酮锌",
         "去屑"
       ],
@@ -4293,19 +4462,30 @@
         ],
         "scope": "regulation"
       },
-      "regulation": {
-        "jurisdiction": "EU/US",
-        "status": "jurisdiction-dependent",
-        "summary": "欧盟化妆品禁用；美国按OTC去屑药专论管理。",
-        "sourceIds": [
-          "EU-ZPT-2021",
-          "FDA-DANDRUFF-M032"
-        ],
-        "checkedAt": "2026-07-30"
-      },
+      "regulations": [
+        {
+          "jurisdiction": "EU",
+          "status": "prohibited-in-cosmetics",
+          "summary": "自 2022-03-01 起禁用于化妆品。",
+          "effectiveDate": "2022-03-01",
+          "sourceIds": [
+            "EU-ZPT-2021"
+          ],
+          "checkedAt": "2026-07-30"
+        },
+        {
+          "jurisdiction": "US",
+          "status": "drug-approval-paths",
+          "summary": "按非处方去屑药专论 M032 的条件管理。",
+          "sourceIds": [
+            "FDA-DANDRUFF-M032"
+          ],
+          "checkedAt": "2026-07-30"
+        }
+      ],
       "cautions": [],
       "targetSection": "cleanse",
-      "updatedAt": "2026-07-30",
+      "updatedAt": "2026-12-17",
       "safetyProfile": {
         "irritationPotential": null,
         "sensitization": null,
@@ -4314,10 +4494,9 @@
     },
     {
       "id": "cleanse-011",
-      "inci": null,
+      "inci": "Piroctone Olamine",
       "nameZh": "吡罗克酮乙醇胺盐",
       "aliases": [
-        "piroctone olamine",
         "奥克锭",
         "去屑"
       ],
@@ -4337,18 +4516,20 @@
         ],
         "scope": "regulation"
       },
-      "regulation": {
-        "jurisdiction": "EU",
-        "status": "preservative-limits-only",
-        "summary": "作为防腐剂：淋洗产品1.0%，其他产品0.5%；非防腐去屑用途不能直接套用该条目。",
-        "sourceIds": [
-          "EU-COSMETICS-CONSOLIDATED-2026"
-        ],
-        "checkedAt": "2026-07-30"
-      },
+      "regulations": [
+        {
+          "jurisdiction": "EU",
+          "status": "preservative-limits-only",
+          "summary": "作为防腐剂：淋洗产品1.0%，其他产品0.5%；非防腐去屑用途不能直接套用该条目。",
+          "sourceIds": [
+            "EU-COSMETICS-CONSOLIDATED-2026"
+          ],
+          "checkedAt": "2026-07-30"
+        }
+      ],
       "cautions": [],
       "targetSection": "cleanse",
-      "updatedAt": "2026-07-30",
+      "updatedAt": "2026-12-17",
       "safetyProfile": {
         "irritationPotential": null,
         "sensitization": null,
@@ -4357,10 +4538,9 @@
     },
     {
       "id": "cleanse-012",
-      "inci": null,
-      "nameZh": "氯咪巴唑(Climbazole)",
+      "inci": "Climbazole",
+      "nameZh": "氯咪巴唑（Climbazole）",
       "aliases": [
-        "climbazole",
         "去屑"
       ],
       "categories": [
@@ -4379,18 +4559,20 @@
         ],
         "scope": "regulation"
       },
-      "regulation": {
-        "jurisdiction": "EU",
-        "status": "restricted",
-        "summary": "去屑淋洗洗发水最高2%；防腐用途依产品类别最高0.5%或0.2%。",
-        "sourceIds": [
-          "EU-CLIMBAZOLE-2019"
-        ],
-        "checkedAt": "2026-07-30"
-      },
+      "regulations": [
+        {
+          "jurisdiction": "EU",
+          "status": "restricted",
+          "summary": "去屑淋洗洗发水最高2%；防腐用途依产品类别最高0.5%或0.2%。",
+          "sourceIds": [
+            "EU-CLIMBAZOLE-2019"
+          ],
+          "checkedAt": "2026-07-30"
+        }
+      ],
       "cautions": [],
       "targetSection": "cleanse",
-      "updatedAt": "2026-07-30",
+      "updatedAt": "2026-12-17",
       "safetyProfile": {
         "irritationPotential": null,
         "sensitization": null,
@@ -4400,15 +4582,32 @@
     {
       "id": "cleanse-013",
       "inci": null,
-      "nameZh": "二硫化硒/煤焦油/酮康唑(药用去屑)",
+      "nameZh": "二硫化硒/煤焦油/酮康唑（药用去屑）",
       "aliases": [
-        "selenium sulfide",
-        "二硫化硒",
-        "coal tar",
-        "煤焦油",
-        "ketoconazole",
-        "酮康唑",
         "药用去屑"
+      ],
+      "substances": [
+        {
+          "nameZh": "二硫化硒",
+          "inci": "Selenium Disulphide",
+          "aliases": [
+            "Selenium Sulfide"
+          ]
+        },
+        {
+          "nameZh": "煤焦油",
+          "inci": null,
+          "aliases": [
+            "Coal Tar"
+          ]
+        },
+        {
+          "nameZh": "酮康唑",
+          "inci": null,
+          "aliases": [
+            "Ketoconazole"
+          ]
+        }
       ],
       "categories": [
         "cleanse"
@@ -4427,20 +4626,22 @@
         ],
         "scope": "regulation"
       },
-      "regulation": {
-        "jurisdiction": "US",
-        "status": "drug-approval-paths",
-        "summary": "美国非处方药专论 M032 的去屑条款列有煤焦油 0.5%–5%、二硫化硒 1% 及符合定义的微粉化二硫化硒 0.6%。酮康唑洗发水另走药品审批路径，Nizoral A-D 1% 属非处方药，2% 洗发水按处方药管理。",
-        "sourceIds": [
-          "FDA-DANDRUFF-M032",
-          "FDA-KETOCONAZOLE-NDA",
-          "FDA-KETOCONAZOLE-2-RX"
-        ],
-        "checkedAt": "2026-12-15"
-      },
+      "regulations": [
+        {
+          "jurisdiction": "US",
+          "status": "drug-approval-paths",
+          "summary": "美国非处方药专论 M032 的去屑条款列有煤焦油 0.5%–5%、二硫化硒 1% 及符合定义的微粉化二硫化硒 0.6%。酮康唑洗发水另走药品审批路径，Nizoral A-D 1% 属非处方药，2% 洗发水按处方药管理。",
+          "sourceIds": [
+            "FDA-DANDRUFF-M032",
+            "FDA-KETOCONAZOLE-NDA",
+            "FDA-KETOCONAZOLE-2-RX"
+          ],
+          "checkedAt": "2026-12-15"
+        }
+      ],
       "cautions": [],
       "targetSection": "cleanse",
-      "updatedAt": "2026-12-15",
+      "updatedAt": "2026-12-17",
       "safetyProfile": {
         "irritationPotential": null,
         "sensitization": null,
@@ -4451,11 +4652,18 @@
       "id": "cleanse-014",
       "inci": null,
       "nameZh": "苯甲酸钠/山梨酸钾",
-      "aliases": [
-        "sodium benzoate",
-        "potassium sorbate",
-        "山梨酸钾",
-        "苯甲酸钠"
+      "aliases": [],
+      "substances": [
+        {
+          "nameZh": "苯甲酸钠",
+          "inci": "Sodium Benzoate",
+          "aliases": []
+        },
+        {
+          "nameZh": "山梨酸钾",
+          "inci": "Potassium Sorbate",
+          "aliases": []
+        }
       ],
       "categories": [
         "cleanse"
@@ -4472,10 +4680,10 @@
         ],
         "scope": "safety"
       },
-      "regulation": null,
+      "regulations": [],
       "cautions": [],
       "targetSection": "cleanse",
-      "updatedAt": "2026-12-15",
+      "updatedAt": "2026-12-17",
       "safetyProfile": {
         "irritationPotential": null,
         "sensitization": null,
@@ -4484,11 +4692,10 @@
     },
     {
       "id": "cleanse-015",
-      "inci": null,
+      "inci": "DMDM Hydantoin",
       "nameZh": "DMDM乙内酰脲",
       "aliases": [
         "DMDM",
-        "DMDM hydantoin",
         "甲醛释放体"
       ],
       "categories": [
@@ -4506,18 +4713,21 @@
         ],
         "scope": "regulation"
       },
-      "regulation": {
-        "jurisdiction": "EU",
-        "status": "labelled-with-threshold",
-        "summary": "欧盟 2022/1181 规定，成品中相关防腐剂释放的甲醛总量超过 0.001%（10 ppm）须标示“releases formaldehyde”。旧规库存过渡期已于 2026-07-31 结束。",
-        "sourceIds": [
-          "EU-FORMALDEHYDE-2022"
-        ],
-        "checkedAt": "2026-12-15"
-      },
+      "regulations": [
+        {
+          "jurisdiction": "EU",
+          "status": "labelled-with-threshold",
+          "summary": "欧盟 2022/1181 规定，成品中相关防腐剂释放的甲醛总量超过 0.001%（10 ppm）须标示“releases formaldehyde”。旧规库存过渡期已于 2026-07-31 结束。",
+          "transitionEnd": "2026-07-31",
+          "sourceIds": [
+            "EU-FORMALDEHYDE-2022"
+          ],
+          "checkedAt": "2026-12-15"
+        }
+      ],
       "cautions": [],
       "targetSection": "cleanse",
-      "updatedAt": "2026-12-15",
+      "updatedAt": "2026-12-17",
       "safetyProfile": {
         "irritationPotential": null,
         "sensitization": "甲醛释放体可能诱发已对甲醛致敏者的接触性皮炎。",
@@ -4532,10 +4742,9 @@
     },
     {
       "id": "cleanse-016",
-      "inci": null,
-      "nameZh": "乙二醇二硬脂酸酯(珠光剂)",
+      "inci": "Glycol Distearate",
+      "nameZh": "乙二醇二硬脂酸酯（珠光剂）",
       "aliases": [
-        "glycol distearate",
         "珠光剂",
         "EGDS"
       ],
@@ -4555,10 +4764,10 @@
           "CIR-GLYCOL-ESTERS"
         ]
       },
-      "regulation": null,
+      "regulations": [],
       "cautions": [],
       "targetSection": "cleanse",
-      "updatedAt": "2026-12-15",
+      "updatedAt": "2026-12-17",
       "safetyProfile": {
         "irritationPotential": null,
         "sensitization": null,
@@ -4573,8 +4782,7 @@
         "OMC",
         "EHMC",
         "octinoxate",
-        "甲氧基肉桂酸辛酯",
-        "奥克立林酯"
+        "甲氧基肉桂酸辛酯"
       ],
       "categories": [
         "sunscreen"
@@ -4585,7 +4793,7 @@
       "summary": "以吸收 UVB 波段为主的有机防晒剂，是全球使用最广的 UVB 滤剂之一。单独使用时光稳定性有限，成品的实际防护范围、光稳定性与耐水性取决于完整复配与实测，不能由这一条推断成品的 SPF 或 PA 值。",
       "evidence": {
         "level": "strong",
-        "summary": "作为 UVB 吸收剂的用途与限量有官方法规和 SCCS 安全评估支持；成品防护力仍须以整品实测为准。",
+        "summary": "作为 UVB 吸收剂的用途与限量有官方法规和 SCCS 安全评估支持；成品防护力仍须以整品实测为准。 SCCS/1671/24（2025-06-26 通过）认为在防晒产品及面部、手部、唇部产品中最高 10% 使用安全，儿童安全边际亦足够，同时记录其在体外与体内具有雌激素样活性和弱抗雄激素活性。",
         "sourceIds": [
           "EU-ANNEX-VI-UV-FILTERS",
           "SCCS-EHMC-2025",
@@ -4593,24 +4801,37 @@
         ],
         "scope": "regulation"
       },
-      "regulation": {
-        "jurisdiction": "EU/US",
-        "status": "allowed-with-limits",
-        "summary": "欧盟：Regulation (EC) No 1223/2009 附录 VI 第 12 项准用紫外线吸收剂，即用型产品中最高 10%；SCCS/1671/24（2025-06-26 通过）认为在防晒产品及面部、手部、唇部产品中最高 10% 使用安全，儿童安全边际亦足够，同时记录其在体外与体内具有雌激素样活性和弱抗雄激素活性。美国：属于 FDA 尚未作出 GRASE 阳性判定、要求补充安全数据的防晒活性成分之一，目前在 deemed final order 下按既有 OTC 专论条件继续销售。",
-        "sourceIds": [
-          "EU-ANNEX-VI-UV-FILTERS",
-          "SCCS-EHMC-2025",
-          "FDA-SUNSCREEN-ORDER"
-        ],
-        "checkedAt": "2026-07-31"
-      },
+      "regulations": [
+        {
+          "jurisdiction": "EU",
+          "status": "allowed-with-limits",
+          "summary": "化妆品法规附录 VI 第 12 项允许作紫外线吸收剂。",
+          "limit": "即用成品最高 10%。",
+          "sourceIds": [
+            "EU-ANNEX-VI-UV-FILTERS"
+          ],
+          "checkedAt": "2026-07-31"
+        },
+        {
+          "jurisdiction": "US",
+          "status": "monograph-and-proposal",
+          "summary": "美国非处方防晒专论 M020 列有甲氧基肉桂酸乙基己酯（Octinoxate）。",
+          "limit": "最高 7.5%。",
+          "conditions": "FDA 2021 年拟议评估要求补充安全数据，专论销售条件与拟议评估需分开看。",
+          "sourceIds": [
+            "FDA-M020-2026",
+            "FDA-SUNSCREEN-ORDER"
+          ],
+          "checkedAt": "2026-12-17"
+        }
+      ],
       "cautions": [
         "SCCS 记录的“内分泌活性”是危害识别层面的实验观察，其同一份意见的结论仍是按限量使用安全；不宜据此单条判定成品不安全。",
         "“FDA 要求补充数据”表示证据不足以作出阳性 GRASE 判定，不等于已判定不安全。",
         "中国以《化妆品安全技术规范》表5 的准用防晒剂目录＋限量方式管理防晒剂；本条未逐项核对该表中的中国限量，选购国内产品时应以官方最新文本和成品标签为准。"
       ],
       "targetSection": "sunscreen",
-      "updatedAt": "2026-12-15",
+      "updatedAt": "2026-12-17",
       "safetyProfile": {
         "irritationPotential": null,
         "sensitization": null,
@@ -4630,8 +4851,7 @@
       "nameZh": "甲酚曲唑三硅氧烷",
       "aliases": [
         "Mexoryl XL",
-        "麦色滤XL",
-        "drometrizole trisiloxane"
+        "麦色滤XL"
       ],
       "categories": [
         "sunscreen"
@@ -4649,22 +4869,33 @@
         ],
         "scope": "regulation"
       },
-      "regulation": {
-        "jurisdiction": "EU/US",
-        "status": "allowed-with-limits",
-        "summary": "欧盟：附录 VI 第 16 项准用紫外线吸收剂，即用型产品中最高 15%。美国：不在 OTC 防晒专论的活性成分清单中，不能作为 OTC 防晒活性成分在美国上市。",
-        "sourceIds": [
-          "EU-ANNEX-VI-UV-FILTERS",
-          "FDA-SUNSCREEN-ORDER"
-        ],
-        "checkedAt": "2026-07-31"
-      },
+      "regulations": [
+        {
+          "jurisdiction": "EU",
+          "status": "allowed-with-limits",
+          "summary": "化妆品法规附录 VI 第 16 项允许作紫外线吸收剂。",
+          "limit": "即用成品最高 15%。",
+          "sourceIds": [
+            "EU-ANNEX-VI-UV-FILTERS"
+          ],
+          "checkedAt": "2026-07-31"
+        },
+        {
+          "jurisdiction": "US",
+          "status": "not-listed",
+          "summary": "M020 未将该成分列为非处方防晒活性成分。不能依据该专论上市，个别药品的审批需另查。",
+          "sourceIds": [
+            "FDA-M020-2026"
+          ],
+          "checkedAt": "2026-12-17"
+        }
+      ],
       "cautions": [
         "未列入美国 OTC 专论只反映监管路径差异，不能读作“已被美国判定为不安全”。",
         "中国以《化妆品安全技术规范》表5 的准用防晒剂目录＋限量方式管理防晒剂；本条未逐项核对该表中的中国限量，选购国内产品时应以官方最新文本和成品标签为准。"
       ],
       "targetSection": "sunscreen",
-      "updatedAt": "2026-07-31",
+      "updatedAt": "2026-12-17",
       "safetyProfile": {
         "irritationPotential": null,
         "sensitization": null,
@@ -4698,21 +4929,32 @@
         ],
         "scope": "regulation"
       },
-      "regulation": {
-        "jurisdiction": "EU/US",
-        "status": "allowed-with-limits",
-        "summary": "欧盟：附录 VI 第 7 项准用紫外线吸收剂，即用型产品中最高 10%（以酸计）。美国：不在 OTC 防晒专论活性成分清单中。",
-        "sourceIds": [
-          "EU-ANNEX-VI-UV-FILTERS",
-          "FDA-SUNSCREEN-ORDER"
-        ],
-        "checkedAt": "2026-07-31"
-      },
+      "regulations": [
+        {
+          "jurisdiction": "EU",
+          "status": "allowed-with-limits",
+          "summary": "化妆品法规附录 VI 第 7 项允许作紫外线吸收剂。",
+          "limit": "即用成品最高 10%（以酸计）。",
+          "sourceIds": [
+            "EU-ANNEX-VI-UV-FILTERS"
+          ],
+          "checkedAt": "2026-07-31"
+        },
+        {
+          "jurisdiction": "US",
+          "status": "not-listed",
+          "summary": "M020 未将该成分列为非处方防晒活性成分。不能依据该专论上市，个别药品的审批需另查。",
+          "sourceIds": [
+            "FDA-M020-2026"
+          ],
+          "checkedAt": "2026-12-17"
+        }
+      ],
       "cautions": [
         "中国以《化妆品安全技术规范》表5 的准用防晒剂目录＋限量方式管理防晒剂；本条未逐项核对该表中的中国限量，选购国内产品时应以官方最新文本和成品标签为准。"
       ],
       "targetSection": "sunscreen",
-      "updatedAt": "2026-07-31",
+      "updatedAt": "2026-12-17",
       "safetyProfile": {
         "irritationPotential": null,
         "sensitization": null,
@@ -4744,23 +4986,37 @@
         ],
         "scope": "regulation"
       },
-      "regulation": {
-        "jurisdiction": "EU/US",
-        "status": "allowed-with-limits",
-        "summary": "欧盟允许 DHHB 作为紫外线吸收剂，即用成品中最高为 10%。欧盟 2026/909 修订附录 VI 第 28 项，要求 DHHB 原料中不可避免的 DnHexP 痕量杂质不超过 10 ppm。不合规产品自 2027-01-01 起不得新投放欧盟市场，自 2028-07-01 起不得继续供应。美国 OTC 防晒专论未列入该活性成分。",
-        "sourceIds": [
-          "EU-2026-909",
-          "FDA-SUNSCREEN-ORDER"
-        ],
-        "checkedAt": "2026-12-15",
-        "reviewOn": "2027-01-01"
-      },
+      "regulations": [
+        {
+          "jurisdiction": "EU",
+          "status": "allowed-with-limits",
+          "summary": "欧盟 2026/909 修订化妆品法规附录 VI 第 28 项。",
+          "limit": "DHHB 作为紫外线吸收剂在即用成品中最高 10%。DHHB 原料中不可避免的 DnHexP 痕量杂质不得超过 10 ppm。",
+          "conditions": "不合规产品自 2027-01-01 起不得新投放市场，自 2028-07-01 起不得继续供应。",
+          "effectiveDate": "2027-01-01",
+          "transitionEnd": "2028-07-01",
+          "reviewOn": "2027-01-01",
+          "sourceIds": [
+            "EU-2026-909"
+          ],
+          "checkedAt": "2026-12-17"
+        },
+        {
+          "jurisdiction": "US",
+          "status": "not-listed",
+          "summary": "M020 未将该成分列为非处方防晒活性成分。不能依据该专论上市，个别药品的审批需另查。",
+          "sourceIds": [
+            "FDA-M020-2026"
+          ],
+          "checkedAt": "2026-12-17"
+        }
+      ],
       "cautions": [
         "DnHexP 是原料合成带入的杂质，取决于供应商与工艺；不能仅凭成分表出现 DHHB 就判断某件成品的杂质水平。",
         "中国以《化妆品安全技术规范》表5 的准用防晒剂目录＋限量方式管理防晒剂；本条未逐项核对该表中的中国限量，选购国内产品时应以官方最新文本和成品标签为准。"
       ],
       "targetSection": "sunscreen",
-      "updatedAt": "2026-12-15",
+      "updatedAt": "2026-12-17",
       "safetyProfile": {
         "irritationPotential": null,
         "sensitization": null,
@@ -4793,22 +5049,36 @@
         ],
         "scope": "regulation"
       },
-      "regulation": {
-        "jurisdiction": "EU/US",
-        "status": "allowed-with-limits",
-        "summary": "欧盟附录 VI 第 25 项规定，即用型产品中最高为 10%。美国 FDA 最终行政命令 OTC000039 规定最高为 6%，适用剂型包括油、乳液、霜、凝胶、脂膏、糊剂、软膏、棒剂和符合条件的喷雾，不包括粉剂。喷雾须无推进剂，或在容器内使推进剂与配方完全隔离、互不接触。不得与 PABA 或水杨酸三乙醇胺合用，其他组合及标签条件见原文。",
-        "sourceIds": [
-          "EU-ANNEX-VI-UV-FILTERS",
-          "FDA-BEMOTRIZINOL-2026"
-        ],
-        "checkedAt": "2026-12-15"
-      },
+      "regulations": [
+        {
+          "jurisdiction": "EU",
+          "status": "allowed-with-limits",
+          "summary": "化妆品法规附录 VI 第 25 项允许作紫外线吸收剂。",
+          "limit": "即用成品最高 10%。",
+          "sourceIds": [
+            "EU-ANNEX-VI-UV-FILTERS"
+          ],
+          "checkedAt": "2026-12-15"
+        },
+        {
+          "jurisdiction": "US",
+          "status": "allowed-with-limits",
+          "summary": "FDA 最终行政命令 OTC000039 将 Bemotrizinol 纳入防晒专论 M020。",
+          "limit": "最高 6%。",
+          "conditions": "适用剂型包括油、乳液、霜、凝胶、脂膏、糊剂、软膏、棒剂和符合条件的喷雾，不包括粉剂。喷雾须无推进剂，或在容器内使推进剂与配方完全隔离。不得与 PABA 或水杨酸三乙醇胺合用。另有针对 DSM 及其被许可人、受让人或权益继承人的 18 个月独占安排，起算及其他条件见命令第 V、VI 节。",
+          "sourceIds": [
+            "FDA-BEMOTRIZINOL-2026",
+            "FDA-M020-2026"
+          ],
+          "checkedAt": "2026-12-17"
+        }
+      ],
       "cautions": [
         "欧盟 10% 与美国 6% 是两套独立的法域上限，同一支产品在不同市场的合规浓度可能不同。",
         "中国以《化妆品安全技术规范》表5 的准用防晒剂目录＋限量方式管理防晒剂；本条未逐项核对该表中的中国限量，选购国内产品时应以官方最新文本和成品标签为准。"
       ],
       "targetSection": "sunscreen",
-      "updatedAt": "2026-12-15",
+      "updatedAt": "2026-12-17",
       "safetyProfile": {
         "irritationPotential": null,
         "sensitization": null,
@@ -4848,22 +5118,33 @@
         ],
         "scope": "regulation"
       },
-      "regulation": {
-        "jurisdiction": "EU/US",
-        "status": "allowed-with-limits",
-        "summary": "欧盟：附录 VI 第 15 项准用紫外线吸收剂，即用型产品中最高 5%。美国：不在 OTC 防晒专论活性成分清单中。",
-        "sourceIds": [
-          "EU-ANNEX-VI-UV-FILTERS",
-          "FDA-SUNSCREEN-ORDER"
-        ],
-        "checkedAt": "2026-07-31"
-      },
+      "regulations": [
+        {
+          "jurisdiction": "EU",
+          "status": "allowed-with-limits",
+          "summary": "化妆品法规附录 VI 第 15 项允许作紫外线吸收剂。",
+          "limit": "即用成品最高 5%。",
+          "sourceIds": [
+            "EU-ANNEX-VI-UV-FILTERS"
+          ],
+          "checkedAt": "2026-07-31"
+        },
+        {
+          "jurisdiction": "US",
+          "status": "not-listed",
+          "summary": "M020 未将该成分列为非处方防晒活性成分。不能依据该专论上市，个别药品的审批需另查。",
+          "sourceIds": [
+            "FDA-M020-2026"
+          ],
+          "checkedAt": "2026-12-17"
+        }
+      ],
       "cautions": [
         "它只覆盖 UVB；成分表里出现它不能推断该产品的 UVA 防护水平。",
         "中国以《化妆品安全技术规范》表5 的准用防晒剂目录＋限量方式管理防晒剂；本条未逐项核对该表中的中国限量，选购国内产品时应以官方最新文本和成品标签为准。"
       ],
       "targetSection": "sunscreen",
-      "updatedAt": "2026-07-31",
+      "updatedAt": "2026-12-17",
       "safetyProfile": {
         "irritationPotential": null,
         "sensitization": null,
@@ -4896,22 +5177,33 @@
         ],
         "scope": "regulation"
       },
-      "regulation": {
-        "jurisdiction": "EU/US",
-        "status": "allowed-with-limits",
-        "summary": "欧盟：附录 VI 第 23 项准用紫外线吸收剂，即用型产品中最高 10%。美国：不在 OTC 防晒专论活性成分清单中。",
-        "sourceIds": [
-          "EU-ANNEX-VI-UV-FILTERS",
-          "FDA-SUNSCREEN-ORDER"
-        ],
-        "checkedAt": "2026-07-31"
-      },
+      "regulations": [
+        {
+          "jurisdiction": "EU",
+          "status": "allowed-with-limits",
+          "summary": "化妆品法规附录 VI 第 23 项允许作紫外线吸收剂。",
+          "limit": "即用成品最高 10%。",
+          "sourceIds": [
+            "EU-ANNEX-VI-UV-FILTERS"
+          ],
+          "checkedAt": "2026-07-31"
+        },
+        {
+          "jurisdiction": "US",
+          "status": "not-listed",
+          "summary": "M020 未将该成分列为非处方防晒活性成分。不能依据该专论上市，个别药品的审批需另查。",
+          "sourceIds": [
+            "FDA-M020-2026"
+          ],
+          "checkedAt": "2026-12-17"
+        }
+      ],
       "cautions": [
         "欧盟附录 VI 对该滤剂的准用条件按具体条目文本执行，纳米形态另有单独的管理要求；本条记录的是非纳米条目的上限。",
         "中国以《化妆品安全技术规范》表5 的准用防晒剂目录＋限量方式管理防晒剂；本条未逐项核对该表中的中国限量，选购国内产品时应以官方最新文本和成品标签为准。"
       ],
       "targetSection": "sunscreen",
-      "updatedAt": "2026-07-31",
+      "updatedAt": "2026-12-17",
       "safetyProfile": {
         "irritationPotential": null,
         "sensitization": null,
@@ -4924,7 +5216,6 @@
       "nameZh": "辛甘醇",
       "aliases": [
         "1,2-辛二醇",
-        "caprylyl glycol",
         "octane-1,2-diol"
       ],
       "categories": [
@@ -4944,12 +5235,12 @@
           "PMID-21585401"
         ]
       },
-      "regulation": null,
+      "regulations": [],
       "cautions": [
         "“无传统防腐剂”是整个防腐体系的属性，不能由单一原料判断。"
       ],
       "targetSection": "moisture",
-      "updatedAt": "2026-12-15",
+      "updatedAt": "2026-12-17",
       "safetyProfile": {
         "irritationPotential": "试验中的主观刺感与客观皮肤反应并不总是一致，成品耐受性还取决于用量和配方。",
         "sensitization": null,
@@ -4966,8 +5257,7 @@
       "inci": "Dipropylene Glycol",
       "nameZh": "双丙甘醇",
       "aliases": [
-        "DPG",
-        "dipropylene glycol"
+        "DPG"
       ],
       "categories": [
         "moisture"
@@ -4984,10 +5274,10 @@
         "summary": "本站尚未收录该成分的单项证据。配方用途仅供参考。",
         "sourceIds": []
       },
-      "regulation": null,
+      "regulations": [],
       "cautions": [],
       "targetSection": "moisture",
-      "updatedAt": "2026-07-31",
+      "updatedAt": "2026-12-17",
       "safetyProfile": {
         "irritationPotential": null,
         "sensitization": null,
@@ -5020,7 +5310,7 @@
           "PMID-34238818"
         ]
       },
-      "regulation": null,
+      "regulations": [],
       "cautions": [],
       "targetSection": "antiaging",
       "updatedAt": "2026-12-15",
@@ -5040,7 +5330,6 @@
       "inci": "Sodium Cocoyl Sarcosinate",
       "nameZh": "椰油酰肌氨酸钠",
       "aliases": [
-        "sodium cocoyl sarcosinate",
         "肌氨酸表活"
       ],
       "categories": [
@@ -5057,10 +5346,10 @@
         "summary": "本站尚未收录该成分的单项证据。配方用途仅供参考。",
         "sourceIds": []
       },
-      "regulation": null,
+      "regulations": [],
       "cautions": [],
       "targetSection": "cleanse",
-      "updatedAt": "2026-07-31",
+      "updatedAt": "2026-12-17",
       "safetyProfile": {
         "irritationPotential": null,
         "sensitization": null,
@@ -5072,7 +5361,6 @@
       "inci": "Chlorphenesin",
       "nameZh": "氯苯甘醚",
       "aliases": [
-        "chlorphenesin",
         "3-(4-氯苯氧基)丙-1,2-二醇"
       ],
       "categories": [
@@ -5091,21 +5379,33 @@
           "CN-STSC-TABLE4"
         ]
       },
-      "regulation": {
-        "jurisdiction": "CN/EU",
-        "status": "restricted-as-preservative",
-        "summary": "中国《化妆品安全技术规范》（2015 年版）第三章表 4 第 15 项与欧盟化妆品法规附录 V 第 50 项均规定，氯苯甘醚作为防腐剂使用时，成品中最高浓度为 0.3%。",
-        "sourceIds": [
-          "CN-STSC-TABLE4",
-          "EU-ANNEX-V"
-        ],
-        "checkedAt": "2026-12-15"
-      },
+      "regulations": [
+        {
+          "jurisdiction": "CN",
+          "status": "restricted-as-preservative",
+          "summary": "《化妆品安全技术规范》（2015 年版）第三章表 4 第 15 项。",
+          "limit": "氯苯甘醚作为防腐剂时，成品中最高 0.3%。",
+          "sourceIds": [
+            "CN-STSC-TABLE4"
+          ],
+          "checkedAt": "2026-12-15"
+        },
+        {
+          "jurisdiction": "EU",
+          "status": "restricted-as-preservative",
+          "summary": "化妆品法规附录 V 第 50 项。",
+          "limit": "氯苯甘醚作为防腐剂时，成品中最高 0.3%。",
+          "sourceIds": [
+            "EU-ANNEX-V"
+          ],
+          "checkedAt": "2026-12-15"
+        }
+      ],
       "cautions": [
         "“含防腐剂”本身不是风险结论；防腐体系的安全性取决于种类、浓度与整体配方。"
       ],
       "targetSection": "safety",
-      "updatedAt": "2026-12-15",
+      "updatedAt": "2026-12-17",
       "safetyProfile": {
         "irritationPotential": null,
         "sensitization": "已有含氯苯甘醚化妆品相关的面部皮炎病例，个案不能说明普通人群发生率。",
@@ -5122,8 +5422,6 @@
       "inci": "Aqua",
       "nameZh": "水",
       "aliases": [
-        "水",
-        "aqua",
         "purified water"
       ],
       "categories": [
@@ -5140,10 +5438,10 @@
         "summary": "本站尚未收录该成分的单项证据。配方用途仅供参考。",
         "sourceIds": []
       },
-      "regulation": null,
+      "regulations": [],
       "cautions": [],
       "targetSection": "base",
-      "updatedAt": "2026-07-31",
+      "updatedAt": "2026-12-17",
       "safetyProfile": {
         "irritationPotential": null,
         "sensitization": null,
@@ -5154,9 +5452,7 @@
       "id": "base-041",
       "inci": "Isocetyl Stearate",
       "nameZh": "异鲸蜡醇硬脂酸酯",
-      "aliases": [
-        "isocetyl stearate"
-      ],
+      "aliases": [],
       "categories": [
         "base"
       ],
@@ -5171,10 +5467,10 @@
         "summary": "本站尚未收录该成分的单项证据。配方用途仅供参考。",
         "sourceIds": []
       },
-      "regulation": null,
+      "regulations": [],
       "cautions": [],
       "targetSection": "base",
-      "updatedAt": "2026-07-31",
+      "updatedAt": "2026-12-17",
       "safetyProfile": {
         "irritationPotential": null,
         "sensitization": null,
@@ -5187,7 +5483,6 @@
       "nameZh": "三乙醇胺",
       "aliases": [
         "TEA",
-        "triethanolamine",
         "trolamine"
       ],
       "categories": [
@@ -5206,12 +5501,12 @@
           "PMID-23696578"
         ]
       },
-      "regulation": null,
+      "regulations": [],
       "cautions": [
         "本条没有记录已核对的具体限量数字；需要合规判断时请查阅欧盟附录 III 与中国《化妆品安全技术规范》表3 的最新文本。"
       ],
       "targetSection": "base",
-      "updatedAt": "2026-12-15",
+      "updatedAt": "2026-12-17",
       "safetyProfile": {
         "irritationPotential": "三乙醇胺的专家评估以配方不致刺激为前提，不能仅凭成分名判断成品耐受性。",
         "sensitization": null,
@@ -5228,7 +5523,6 @@
       "inci": "Stearic Acid",
       "nameZh": "硬脂酸",
       "aliases": [
-        "stearic acid",
         "十八烷酸"
       ],
       "categories": [
@@ -5246,10 +5540,10 @@
         "summary": "本站尚未收录该成分的单项证据。配方用途仅供参考。",
         "sourceIds": []
       },
-      "regulation": null,
+      "regulations": [],
       "cautions": [],
       "targetSection": "base",
-      "updatedAt": "2026-07-31",
+      "updatedAt": "2026-12-17",
       "safetyProfile": {
         "irritationPotential": null,
         "sensitization": null,
@@ -5261,7 +5555,6 @@
       "inci": "Palmitic Acid",
       "nameZh": "棕榈酸",
       "aliases": [
-        "palmitic acid",
         "十六烷酸"
       ],
       "categories": [
@@ -5278,10 +5571,10 @@
         "summary": "本站尚未收录该成分的单项证据。配方用途仅供参考。",
         "sourceIds": []
       },
-      "regulation": null,
+      "regulations": [],
       "cautions": [],
       "targetSection": "base",
-      "updatedAt": "2026-07-31",
+      "updatedAt": "2026-12-17",
       "safetyProfile": {
         "irritationPotential": null,
         "sensitization": null,
@@ -5293,7 +5586,6 @@
       "inci": "Cetyl Alcohol",
       "nameZh": "鲸蜡醇",
       "aliases": [
-        "cetyl alcohol",
         "十六醇",
         "棕榈醇"
       ],
@@ -5312,10 +5604,10 @@
         "summary": "本站尚未收录该成分的单项证据。配方用途仅供参考。",
         "sourceIds": []
       },
-      "regulation": null,
+      "regulations": [],
       "cautions": [],
       "targetSection": "base",
-      "updatedAt": "2026-07-31",
+      "updatedAt": "2026-12-17",
       "safetyProfile": {
         "irritationPotential": null,
         "sensitization": null,
@@ -5326,9 +5618,7 @@
       "id": "base-046",
       "inci": "Potassium Cetyl Phosphate",
       "nameZh": "鲸蜡醇磷酸酯钾",
-      "aliases": [
-        "potassium cetyl phosphate"
-      ],
+      "aliases": [],
       "categories": [
         "base"
       ],
@@ -5342,10 +5632,10 @@
         "summary": "本站尚未收录该成分的单项证据。配方用途仅供参考。",
         "sourceIds": []
       },
-      "regulation": null,
+      "regulations": [],
       "cautions": [],
       "targetSection": "base",
-      "updatedAt": "2026-07-31",
+      "updatedAt": "2026-12-17",
       "safetyProfile": {
         "irritationPotential": null,
         "sensitization": null,
@@ -5358,7 +5648,6 @@
       "nameZh": "甘油硬脂酯",
       "aliases": [
         "甘油硬脂酸酯",
-        "glyceryl stearate",
         "单甘酯",
         "GMS"
       ],
@@ -5376,10 +5665,10 @@
         "summary": "本站尚未收录该成分的单项证据。配方用途仅供参考。",
         "sourceIds": []
       },
-      "regulation": null,
+      "regulations": [],
       "cautions": [],
       "targetSection": "base",
-      "updatedAt": "2026-07-31",
+      "updatedAt": "2026-12-17",
       "safetyProfile": {
         "irritationPotential": null,
         "sensitization": null,
@@ -5391,7 +5680,6 @@
       "inci": "PEG-100 Stearate",
       "nameZh": "PEG-100硬脂酸酯",
       "aliases": [
-        "PEG-100 stearate",
         "聚乙二醇-100硬脂酸酯"
       ],
       "categories": [
@@ -5407,12 +5695,12 @@
         "summary": "本站尚未收录该成分的单项证据。配方用途仅供参考。",
         "sourceIds": []
       },
-      "regulation": null,
+      "regulations": [],
       "cautions": [
         "PEG 类原料的杂质讨论针对的是原料纯度与工艺，不等于该成分本身有毒性结论。"
       ],
       "targetSection": "base",
-      "updatedAt": "2026-07-31",
+      "updatedAt": "2026-12-17",
       "safetyProfile": {
         "irritationPotential": null,
         "sensitization": null,
@@ -5424,7 +5712,6 @@
       "inci": "Aluminum Hydroxide",
       "nameZh": "氢氧化铝",
       "aliases": [
-        "aluminum hydroxide",
         "aluminium hydroxide"
       ],
       "categories": [
@@ -5441,10 +5728,10 @@
         "summary": "本站尚未收录该成分的单项证据。配方用途仅供参考。",
         "sourceIds": []
       },
-      "regulation": null,
+      "regulations": [],
       "cautions": [],
       "targetSection": "base",
-      "updatedAt": "2026-07-31",
+      "updatedAt": "2026-12-17",
       "safetyProfile": {
         "irritationPotential": null,
         "sensitization": null,
@@ -5453,19 +5740,34 @@
     },
     {
       "id": "base-050",
-      "inci": "Iron Oxides",
-      "nameZh": "氧化铁(CI 77491/77492/77499)",
+      "inci": null,
+      "nameZh": "氧化铁（CI 77491/77492/77499）",
       "aliases": [
-        "CI 77491",
-        "CI 77492",
-        "CI 77499",
-        "CI77491",
-        "CI77492",
-        "CI77499",
-        "iron oxides",
-        "氧化铁红",
-        "氧化铁黄",
-        "氧化铁黑"
+        "氧化铁类",
+        "Iron Oxides"
+      ],
+      "substances": [
+        {
+          "nameZh": "氧化铁红",
+          "inci": "CI 77491",
+          "aliases": [
+            "Iron Oxide Red"
+          ]
+        },
+        {
+          "nameZh": "氧化铁黄",
+          "inci": "CI 77492",
+          "aliases": [
+            "Iron Oxide Yellow"
+          ]
+        },
+        {
+          "nameZh": "氧化铁黑",
+          "inci": "CI 77499",
+          "aliases": [
+            "Iron Oxide Black"
+          ]
+        }
       ],
       "categories": [
         "base"
@@ -5480,10 +5782,10 @@
         "summary": "本站尚未收录该成分的单项证据。配方用途仅供参考。",
         "sourceIds": []
       },
-      "regulation": null,
+      "regulations": [],
       "cautions": [],
       "targetSection": "base",
-      "updatedAt": "2026-07-31",
+      "updatedAt": "2026-12-17",
       "safetyProfile": {
         "irritationPotential": null,
         "sensitization": null,
@@ -5495,7 +5797,6 @@
       "inci": "Tromethamine",
       "nameZh": "氨丁三醇",
       "aliases": [
-        "tromethamine",
         "TRIS",
         "三羟甲基氨基甲烷",
         "trometamol"
@@ -5514,10 +5815,10 @@
         "summary": "本站尚未收录该成分的单项证据。配方用途仅供参考。",
         "sourceIds": []
       },
-      "regulation": null,
+      "regulations": [],
       "cautions": [],
       "targetSection": "base",
-      "updatedAt": "2026-07-31",
+      "updatedAt": "2026-12-17",
       "safetyProfile": {
         "irritationPotential": null,
         "sensitization": null,
@@ -5529,7 +5830,6 @@
       "inci": "Isononyl Isononanoate",
       "nameZh": "异壬酸异壬酯",
       "aliases": [
-        "isononyl isononanoate",
         "INI"
       ],
       "categories": [
@@ -5546,10 +5846,10 @@
         "summary": "本站尚未收录该成分的单项证据。配方用途仅供参考。",
         "sourceIds": []
       },
-      "regulation": null,
+      "regulations": [],
       "cautions": [],
       "targetSection": "base",
-      "updatedAt": "2026-07-31",
+      "updatedAt": "2026-12-17",
       "safetyProfile": {
         "irritationPotential": null,
         "sensitization": null,
@@ -5561,7 +5861,6 @@
       "inci": "Silica",
       "nameZh": "硅石",
       "aliases": [
-        "silica",
         "二氧化硅"
       ],
       "categories": [
@@ -5579,10 +5878,10 @@
         "summary": "本站尚未收录该成分的单项证据。配方用途仅供参考。",
         "sourceIds": []
       },
-      "regulation": null,
+      "regulations": [],
       "cautions": [],
       "targetSection": "base",
-      "updatedAt": "2026-07-31",
+      "updatedAt": "2026-12-17",
       "safetyProfile": {
         "irritationPotential": null,
         "sensitization": null,
@@ -5593,10 +5892,7 @@
       "id": "base-054",
       "inci": "C14-22 Alcohols",
       "nameZh": "C14-22醇",
-      "aliases": [
-        "C14-22 alcohols",
-        "C14-22醇"
-      ],
+      "aliases": [],
       "categories": [
         "base"
       ],
@@ -5611,10 +5907,10 @@
         "summary": "本站尚未收录该成分的单项证据。配方用途仅供参考。",
         "sourceIds": []
       },
-      "regulation": null,
+      "regulations": [],
       "cautions": [],
       "targetSection": "base",
-      "updatedAt": "2026-07-31",
+      "updatedAt": "2026-12-17",
       "safetyProfile": {
         "irritationPotential": null,
         "sensitization": null,
@@ -5626,7 +5922,6 @@
       "inci": "Diisopropyl Sebacate",
       "nameZh": "癸二酸二异丙酯",
       "aliases": [
-        "diisopropyl sebacate",
         "DIS"
       ],
       "categories": [
@@ -5643,10 +5938,10 @@
         "summary": "本站尚未收录该成分的单项证据。配方用途仅供参考。",
         "sourceIds": []
       },
-      "regulation": null,
+      "regulations": [],
       "cautions": [],
       "targetSection": "base",
-      "updatedAt": "2026-07-31",
+      "updatedAt": "2026-12-17",
       "safetyProfile": {
         "irritationPotential": null,
         "sensitization": null,
@@ -5659,7 +5954,8 @@
       "nameZh": "丙烯酰二甲基牛磺酸铵/VP共聚物",
       "aliases": [
         "AVP共聚物",
-        "Aristoflex AVC"
+        "Aristoflex AVC",
+        "AVC共聚物"
       ],
       "categories": [
         "base"
@@ -5675,10 +5971,10 @@
         "summary": "本站尚未收录该成分的单项证据。配方用途仅供参考。",
         "sourceIds": []
       },
-      "regulation": null,
+      "regulations": [],
       "cautions": [],
       "targetSection": "base",
-      "updatedAt": "2026-07-31",
+      "updatedAt": "2026-12-17",
       "safetyProfile": {
         "irritationPotential": null,
         "sensitization": null,
@@ -5689,9 +5985,7 @@
       "id": "base-057",
       "inci": "C12-20 Alkyl Glucoside",
       "nameZh": "C12-20烷基葡糖苷",
-      "aliases": [
-        "C12-20 alkyl glucoside"
-      ],
+      "aliases": [],
       "categories": [
         "base"
       ],
@@ -5705,10 +5999,10 @@
         "summary": "本站尚未收录该混合原料的单项证据。致敏提示引用的是同族其他葡糖苷的资料。",
         "sourceIds": []
       },
-      "regulation": null,
+      "regulations": [],
       "cautions": [],
       "targetSection": "base",
-      "updatedAt": "2026-12-15",
+      "updatedAt": "2026-12-17",
       "safetyProfile": {
         "irritationPotential": null,
         "sensitization": "同族的癸基和月桂基葡糖苷有阳性斑贴试验记录，不能由此认定该 C12-20 混合原料的致敏率。",
@@ -5724,9 +6018,7 @@
       "id": "base-058",
       "inci": "Sodium Methyl Stearoyl Taurate",
       "nameZh": "甲基硬脂酰基牛磺酸钠",
-      "aliases": [
-        "sodium methyl stearoyl taurate"
-      ],
+      "aliases": [],
       "categories": [
         "base"
       ],
@@ -5741,10 +6033,10 @@
         "summary": "本站尚未收录该成分的单项证据。配方用途仅供参考。",
         "sourceIds": []
       },
-      "regulation": null,
+      "regulations": [],
       "cautions": [],
       "targetSection": "base",
-      "updatedAt": "2026-07-31",
+      "updatedAt": "2026-12-17",
       "safetyProfile": {
         "irritationPotential": null,
         "sensitization": null,
@@ -5756,7 +6048,6 @@
       "inci": "Propanediol",
       "nameZh": "1,3-丙二醇",
       "aliases": [
-        "1，3-丙二醇",
         "1,3-Propanediol"
       ],
       "categories": [
@@ -5776,10 +6067,10 @@
         ],
         "scope": "efficacy"
       },
-      "regulation": null,
+      "regulations": [],
       "cautions": [],
       "targetSection": "moisture",
-      "updatedAt": "2026-11-17",
+      "updatedAt": "2026-12-17",
       "safetyProfile": {
         "irritationPotential": null,
         "sensitization": null,
@@ -5810,7 +6101,7 @@
         ],
         "scope": "function"
       },
-      "regulation": null,
+      "regulations": [],
       "cautions": [],
       "targetSection": "base",
       "updatedAt": "2026-11-17",
@@ -5844,7 +6135,7 @@
         ],
         "scope": "efficacy"
       },
-      "regulation": null,
+      "regulations": [],
       "cautions": [],
       "targetSection": "repair",
       "updatedAt": "2026-11-17",
@@ -5878,7 +6169,7 @@
         ],
         "scope": "function"
       },
-      "regulation": null,
+      "regulations": [],
       "cautions": [],
       "targetSection": "base",
       "updatedAt": "2026-11-17",
@@ -5911,7 +6202,7 @@
         ],
         "scope": "function"
       },
-      "regulation": null,
+      "regulations": [],
       "cautions": [],
       "targetSection": "base",
       "updatedAt": "2026-11-17",
@@ -5944,7 +6235,7 @@
         ],
         "scope": "function"
       },
-      "regulation": null,
+      "regulations": [],
       "cautions": [],
       "targetSection": "base",
       "updatedAt": "2026-11-17",
@@ -5976,7 +6267,7 @@
         ],
         "scope": "efficacy"
       },
-      "regulation": null,
+      "regulations": [],
       "cautions": [],
       "targetSection": "repair",
       "updatedAt": "2026-12-15",
@@ -6013,7 +6304,7 @@
         ],
         "scope": "function"
       },
-      "regulation": null,
+      "regulations": [],
       "cautions": [],
       "targetSection": "base",
       "updatedAt": "2026-11-17",
@@ -6046,7 +6337,7 @@
         ],
         "scope": "function"
       },
-      "regulation": null,
+      "regulations": [],
       "cautions": [],
       "targetSection": "base",
       "updatedAt": "2026-11-17",
@@ -6081,7 +6372,7 @@
         ],
         "scope": "efficacy"
       },
-      "regulation": null,
+      "regulations": [],
       "cautions": [],
       "targetSection": "moisture",
       "updatedAt": "2026-11-17",
@@ -6115,7 +6406,7 @@
         ],
         "scope": "function"
       },
-      "regulation": null,
+      "regulations": [],
       "cautions": [],
       "targetSection": "moisture",
       "updatedAt": "2026-11-17",
@@ -6147,7 +6438,7 @@
         ],
         "scope": "efficacy"
       },
-      "regulation": null,
+      "regulations": [],
       "cautions": [],
       "targetSection": "base",
       "updatedAt": "2026-11-17",
@@ -6180,7 +6471,7 @@
         ],
         "scope": "efficacy"
       },
-      "regulation": null,
+      "regulations": [],
       "cautions": [],
       "targetSection": "base",
       "updatedAt": "2026-11-17",
@@ -6213,7 +6504,7 @@
         ],
         "scope": "efficacy"
       },
-      "regulation": null,
+      "regulations": [],
       "cautions": [],
       "targetSection": "moisture",
       "updatedAt": "2026-11-17",
@@ -6247,7 +6538,7 @@
         ],
         "scope": "efficacy"
       },
-      "regulation": null,
+      "regulations": [],
       "cautions": [],
       "targetSection": "moisture",
       "updatedAt": "2026-11-17",
@@ -6280,7 +6571,7 @@
         ],
         "scope": "function"
       },
-      "regulation": null,
+      "regulations": [],
       "cautions": [],
       "targetSection": "base",
       "updatedAt": "2026-11-17",
@@ -6316,7 +6607,7 @@
         ],
         "scope": "function"
       },
-      "regulation": null,
+      "regulations": [],
       "cautions": [],
       "targetSection": "base",
       "updatedAt": "2026-11-17",

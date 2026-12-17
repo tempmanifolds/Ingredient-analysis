@@ -7,10 +7,13 @@
     "dev": "node scripts/serve.mjs",
     "setup:hooks": "git config core.hooksPath .githooks",
     "generate:pinyin": "node scripts/generate-pinyin.mjs",
-    "validate": "node scripts/generate-pinyin.mjs --check && node scripts/validate.mjs",
+    "check:links": "node scripts/check-links.mjs",
+    "test": "node --test",
+    "validate": "node scripts/generate-pinyin.mjs --check && node scripts/validate.mjs && npm test",
     "build": "npm run generate:pinyin && node scripts/prepare-pages.mjs"
   },
   "devDependencies": {
+    "ajv": "^8.20.0",
     "pinyin-pro": "^3.18.2"
   }
 }

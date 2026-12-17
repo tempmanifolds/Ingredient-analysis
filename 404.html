@@ -5,13 +5,24 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="robots" content="noindex,nofollow">
   <title>页面未找到｜护肤品成分分析</title>
-  <link rel="stylesheet" href="./css/main.css">
+  <style>
+    body { margin:0; padding:12vh 24px; font:1rem/1.7 system-ui,sans-serif; background:#f7fafc; color:#2d3748; }
+    main { max-width:32rem; margin:auto; padding:1.5rem; border-left:4px solid #2c7a7b; background:white; }
+    h1 { font-size:1.5rem; margin:0; }
+    a { color:#246667; }
+  </style>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%232c7a7b'/%3E%3Cpath d='M16 4Q7 15 7 19a9 9 0 0 0 18 0Q25 15 16 4' fill='white'/%3E%3Cpath d='M11 19q0 5 5 5' fill='none' stroke='%2338b2ac' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E">
 </head>
 <body>
-  <main class="about-page">
+  <main>
     <h1>页面未找到</h1>
     <p>这个地址不存在，或页面已经移动。</p>
-    <p><a href="./index.html">返回成分数据库</a></p>
+    <p><a id="home" href="./index.html">返回成分数据库</a></p>
   </main>
+  <script>
+    // 404 的地址可能包含任意层级，项目站点只保留仓库名这一段。
+    const project = location.hostname.endsWith('.github.io') && location.pathname.split('/')[1];
+    document.getElementById('home').href = location.origin + (project ? '/' + project : '') + '/index.html';
+  </script>
 </body>
 </html>

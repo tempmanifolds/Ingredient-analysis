@@ -1,4 +1,16 @@
 // 页面、搜索和校验共用同一份分类元数据和排序规则。
+export function resolveRoute(hash, byId) {
+  let route;
+  try {
+    route = decodeURIComponent(hash.replace(/^#/, '')) || 'overview';
+  } catch {
+    route = 'overview';
+  }
+  if (!route.startsWith('ingredient/')) return { target: route };
+  const item = byId.get(route.slice('ingredient/'.length));
+  return item ? { item, target: item.targetSection } : { target: 'overview' };
+}
+
 export function orderedCategories(metadata) {
   return Object.entries(metadata)
     .map(([id, values]) => ({ id, ...values }))
@@ -17,6 +29,19 @@ export const evidenceLabels = {
   safety: { strong: '使用指导', moderate: '安全评估', limited: '安全资料有限' },
   function: { limited: '配方用途', insufficient: '原料资料' },
   background: { insufficient: '缺少单项证据' },
+};
+
+export const jurisdictionLabels = { EU: '欧盟', US: '美国', CN: '中国', 'US-NY': '美国纽约州' };
+
+export const sourceGroups = {
+  'regulation': '法规原文',
+  'guidance': '指引与监管资料',
+  'assessment': '科学与专家评估',
+  'human-observational': '人体与观察研究',
+  'experimental': '实验与比较研究',
+  'review': '文献综述',
+  'database': '参考数据库',
+  'industry-media': '行业与媒体'
 };
 
 export const sourceLabels = {
@@ -60,7 +85,7 @@ export function referencedSources(data, overviewIds) {
   }
   for (const item of data.ingredients) {
     add(item.evidence.sourceIds);
-    add(item.regulation?.sourceIds);
+    for (const rule of item.regulations) add(rule.sourceIds);
     for (const field of Object.keys(safetyFields)) add(item.safetyProfile.sourceIds?.[field]);
   }
   for (const guide of Object.values(data.categoryGuides).flat()) add(guide.sourceIds);

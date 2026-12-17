@@ -1,9 +1,10 @@
 import fs from 'node:fs';
+import { validateSchemas } from './schema.mjs';
 import path from 'node:path';
 import { pinyinInitialsById } from '../js/pinyin.js';
-import { evidenceLabels, orderedCategories, referencedSources, safetyFields, sortIngredients, sourceLabels } from '../js/config.js';
-import { filterIngredients, prepareIngredients } from '../js/search.js';
-import { backgroundIds, functions, publishers } from './vocabulary.mjs';
+import { evidenceLabels, jurisdictionLabels, orderedCategories, referencedSources, safetyFields, sortIngredients, sourceGroups, sourceLabels } from '../js/config.js';
+import { filterIngredients, isGenericTerm, normalizeName, prepareIngredients } from '../js/search.js';
+import { backgroundIds, functions } from './vocabulary.mjs';
 
 const root = process.cwd();
 const failures = [];
@@ -26,6 +27,11 @@ const dataPath = path.join(root, 'data', 'ingredients.json');
 const data = JSON.parse(fs.readFileSync(dataPath, 'utf8'));
 const ingredients = data.ingredients;
 const sourceData = JSON.parse(fs.readFileSync(path.join(root, 'data', 'sources.json'), 'utf8'));
+const schemaErrors = validateSchemas(data, sourceData);
+if (schemaErrors.length) {
+  console.error(schemaErrors.join('\n'));
+  process.exit(1);
+}
 const sourceById = new Map(sourceData.sources.map((source) => [source.id, source]));
 const sourceIds = new Set(sourceById.keys());
 const today = new Intl.DateTimeFormat('sv-SE', { timeZone: 'Asia/Singapore' }).format(new Date());
@@ -40,8 +46,8 @@ if (!validDate(data.updatedAt) || !validDate(sourceData.updatedAt)) fail('数据
 if (sourceIds.size !== sourceData.sources.length) fail('来源 id 重复。');
 for (const source of sourceData.sources) {
   if (!hasText(source.id) || !hasText(source.title)) fail('来源缺少 id 或标题。');
-  if (!Object.hasOwn(sourceLabels, source.type)) fail(`${source.id} 未知来源类型 ${source.type}`);
-  if (!publishers.has(source.publisher)) fail(`${source.id} 未知出版机构 ${source.publisher}`);
+  if (!Object.hasOwn(sourceGroups, source.type) || !Object.hasOwn(sourceLabels, source.subtype)) fail(source.id + ' 来源类型缺少页面标签。');
+  if (new URL(source.url).hostname === 'pubmed.ncbi.nlm.nih.gov' && !/^https:\/\/pubmed\.ncbi\.nlm\.nih\.gov\/[1-9]\d*\/$/.test(source.url)) fail(source.id + ' PubMed 地址必须包含有效的 PMID。');
   if (!/^https:\/\//.test(source.url) || !URL.canParse(source.url) || new URL(source.url).protocol !== 'https:') fail(`${source.id} 链接须为 HTTPS。`);
   if (!validDate(source.checkedAt)) fail(`${source.id} 的 checkedAt 无效。`);
 }
@@ -63,22 +69,25 @@ function checkRegulation(id, reg) {
     return;
   }
   validateRefs(id + ' 法规', reg.sourceIds);
-  if (reg.reviewOn && (!validDate(reg.reviewOn) || !reg.summary?.includes(reg.reviewOn))) {
-    fail(`${id} 法规复核日期无效或与正文不符。`);
-  }
-  // 只对仍待执行的期限提醒，避免把已结束的历史过渡期当作新问题。
-  const dates = new Set(reg.reviewOn ? [reg.reviewOn] : []);
-  for (const part of (reg.summary || '').split(/[，。；]/)) {
-    if (/已于|已结束|已生效|已实施|已适用/.test(part)) continue;
-    if (/过渡|截止|到期|将于|不得继续|起适用|之后适用|可继续|自.+生效|不得新投放/.test(part)) {
-      for (const [date] of part.matchAll(/\d{4}-\d{2}-\d{2}/g)) {
-        // 核对时已经生效的禁令属于历史事实，仍写成过渡或将来时的期限照常提醒。
-        if (date <= reg.checkedAt && /起不得/.test(part) && !/过渡|将于|到期/.test(part)) continue;
-        dates.add(date);
-      }
+  if (!Object.hasOwn(jurisdictionLabels, reg.jurisdiction)) fail(id + ' 法域缺少展示标签。');
+  for (const ref of reg.sourceIds) {
+    const source = sourceById.get(ref);
+    if (source?.jurisdiction !== reg.jurisdiction || !['regulation', 'regulatory-guidance', 'regulatory-record', 'regulatory-review'].includes(source?.subtype)) {
+      fail(id + ' ' + reg.jurisdiction + ' 法规来源不符 ' + ref);
     }
   }
+  const text = [reg.summary, reg.limit, reg.conditions].join(' ');
+  if (reg.effectiveDate && reg.transitionEnd && reg.effectiveDate > reg.transitionEnd) fail(id + ' 法规起止日期颠倒。');
+  const dates = new Set([reg.effectiveDate, reg.transitionEnd, reg.reviewOn].filter(Boolean));
   for (const date of dates) {
+    if (!text.includes(date)) fail(id + ' 法规节点未在正文说明 ' + date);
+  }
+  for (const [date] of text.matchAll(/\d{4}-\d{2}-\d{2}/g)) {
+    if (date > reg.checkedAt && !dates.has(date)) fail(id + ' 缺少结构化日期 ' + date);
+  }
+  const pending = [...dates].filter((date) => date > reg.checkedAt).sort();
+  if (pending[0] !== reg.reviewOn) fail(id + ' reviewOn 须对应下一次复核日期。');
+  for (const date of pending) {
     if (!validDate(date)) fail(`${id} 无效的法规期限 ${date}`);
     const days = (Date.parse(date) - Date.parse(today)) / 86400000;
     if (days <= 183) warnings.push(`${id} 法规期限 ${date} ${days <= 0 ? '已到，请复核表述' : '将在半年内到达'}。`);
@@ -93,7 +102,7 @@ function checkEvidence(id, evidence) {
   validateRefs(id + ' 结论', refs, { optional: scope === 'background' });
   if (!strings(refs)) return;
   if (scope === 'background' && (refs.length || level !== 'insufficient')) fail(`${id} 背景条目不得标示为已有单项证据。`);
-  const types = refs.map((ref) => sourceById.get(ref)?.type);
+  const types = refs.map((ref) => sourceById.get(ref)?.subtype);
   if (scope === 'regulation' && !types.some((type) => /^regulat(ion|ory-(guidance|record|review))$/.test(type))) {
     fail(`${id} 监管结论缺少法规或监管资料。`);
   }
@@ -118,7 +127,7 @@ function checkSafety(item) {
     if (value?.length) validateRefs(id + ' ' + name, map[key]);
     else if (map[key] !== undefined) fail(`${id} 的${name}为空，不能挂载来源。`);
   }
-  const content = [item.summary, item.cautions, item.regulation?.summary].join(' ');
+  const content = [item.summary, item.cautions, ...item.regulations.flatMap((rule) => [rule.summary, rule.limit, rule.conditions])].join(' ');
   for (const [key, pattern] of [
     ['irritationPotential', /刺激潜力|刺激性取决于|引起刺激|出现刺激|刺痛|灼痛|刺激或干燥/],
     ['sensitization', /致敏|过敏|接触性皮炎/],
@@ -153,40 +162,69 @@ for (const { id, icon, title, label, order, quickTitle, examples, description } 
 }
 if (!Array.isArray(ingredients) || !ingredients.length) throw new Error('缺少成分列表。');
 if (ingredients.length !== data.expectedCount) fail('实际成分数与 expectedCount 不一致。');
-if (data.schemaVersion !== 2) fail('成分库需要 schemaVersion 2。');
+if (data.schemaVersion !== 3) fail('成分库需要 schemaVersion 3。');
 
 const editorial = /同\s*\d+\.\d+|页面承认|原页面|原说法|应写|应补|应改|应删除|删除[“"]|医生应|方向合理|建议(?:改|补|删|写)|若保留需|同一卡片内需/;
-const fragments = /^(acid|oil|sodium|glycol|sulfate|glucoside|chloride|lauryl|laureth|distearate)$/i;
 const ids = new Set();
 const names = new Set();
 const inciNames = new Set();
+
+function checkIdentity(label, { nameZh, inci, aliases }) {
+  if (inci !== null) {
+    if (!hasText(inci) || isGenericTerm(inci) || inciNames.has(normalizeName(inci))) {
+      fail(`${label} INCI 无效或重复，未确认时请用 null。`);
+    } else inciNames.add(normalizeName(inci));
+  }
+  const terms = [nameZh, inci, ...(Array.isArray(aliases) ? aliases : [])].filter(hasText);
+  if (!hasText(nameZh) || !strings(aliases) || !unique(terms.map(normalizeName))
+    || aliases.some((v) => isGenericTerm(v) || /^\d{5}$/.test(normalizeName(v)))) {
+    fail(`${label} 名称或别名重复、为空或只包含名称碎片。`);
+  }
+}
+
+function checkSubstances({ id, inci, substances, aliases }) {
+  if (substances === undefined) return;
+  if (inci !== null || !Array.isArray(substances) || substances.length < 2) {
+    fail(`${id} 合并卡应至少列出两个成员，卡片本身不填 INCI。`);
+    return;
+  }
+  const terms = strings(aliases) ? [...aliases] : [];
+  for (const [index, member] of substances.entries()) {
+    const label = `${id} 第 ${index + 1} 个成员`;
+    if (!member || typeof member !== 'object' || Object.keys(member).some((key) => !['nameZh', 'inci', 'aliases'].includes(key))) {
+      fail(`${label} 仅用于名称对照，请单独核实该成员的证据与法规。`);
+      continue;
+    }
+    checkIdentity(label, member);
+    if (member.inci === null && !member.aliases?.length) fail(`${label} 缺少可对照的 INCI 或别名。`);
+    if (strings(member.aliases)) terms.push(member.nameZh, member.inci, ...member.aliases);
+  }
+  if (!unique(terms.filter(hasText).map(normalizeName))) fail(`${id} 不同成员之间或与整卡别名混用了同一名称。`);
+}
+
 for (const item of ingredients) {
-  const { id, nameZh, inci, aliases, targetSection } = item;
+  const { id, nameZh, targetSection } = item;
   if (!/^[a-z]+-\d{3}$/.test(id) || ids.has(id)) fail(`不合法或重复的成分 ID ${id}`);
   ids.add(id);
+  if (/[()]/.test(nameZh)) fail(id + ' 中文展示名应使用全角括号。');
   if (!hasText(nameZh) || names.has(nameZh)) fail(`${id} 中文名为空或重复。`);
   names.add(nameZh);
-  if (inci !== null) {
-    if (!hasText(inci) || inciNames.has(inci.trim().toLowerCase())) fail(`${id} INCI 为空或重复，未确认时请用 null。`);
-    else inciNames.add(inci.trim().toLowerCase());
-  }
-  if (!strings(aliases) || !unique(aliases.map((v) => v.normalize('NFKC').trim().toLowerCase())) || aliases.some((v) => fragments.test(v.trim()))) {
-    fail(`${id} 别名重复、为空或只包含英文碎片。`);
-  }
+  checkIdentity(id, item);
+  checkSubstances(item);
   if (!strings(item.categories) || !unique(item.categories) || !item.categories.includes(targetSection)
     || item.categories.some((c) => !allowedCategories.has(c))) fail(`${id} 分类无效、重复或主分类不在分类列表中。`);
   if (!strings(item.functions) || !item.functions.length || !unique(item.functions)
     || item.functions.some((v) => !functions.has(v))) fail(`${id} 配方用途不在受控词表或重复。`);
   if (!hasText(item.summary) || !strings(item.cautions)) fail(`${id} 说明或注意事项格式无效。`);
-  if (editorial.test([item.summary, item.evidence?.summary, item.regulation?.summary, item.cautions].join(' '))) {
+  if (editorial.test([item.summary, item.evidence?.summary, ...item.regulations.flatMap((rule) => [rule.summary, rule.limit, rule.conditions]), item.cautions].join(' '))) {
     fail(`${id} 含审校批注或编辑指令。`);
   }
   if ('legacyRisk' in item || 'pinyinInitials' in item) fail(`${id} 仍保留旧风险总分或手写拼音。`);
   if (!validDate(item.updatedAt) || item.updatedAt > data.updatedAt) fail(`${id} 条目更新日期无效或晚于成分库日期。`);
   checkEvidence(id, item.evidence);
-  if (item.evidence?.scope === 'regulation' && !item.regulation) fail(`${id} 监管结论缺少结构化法规记录。`);
-  if (item.regulation !== null && (!item.regulation || typeof item.regulation !== 'object')) fail(`${id} 缺少 regulation，没有结论时填 null。`);
-  else if (item.regulation) checkRegulation(id, item.regulation);
+  if (item.evidence?.scope === 'regulation' && !item.regulations.length) fail(`${id} 监管结论缺少结构化法规记录。`);
+  if (!unique(item.regulations.map((rule) => rule.jurisdiction))) fail(id + ' 法域重复。');
+  for (const rule of item.regulations) checkRegulation(id, rule);
   checkSafety(item);
 }
 
@@ -225,13 +263,24 @@ if (!failures.length) {
     fail('分类展示数与条目标签总数不符。');
   }
   for (const item of ingredients) {
-    for (const query of [item.nameZh, item.inci].filter(Boolean)) {
-      if (!search(query).includes(item.id)) fail(`${item.id} 无法按名称检索 ${query}`);
+    for (const { nameZh, inci, aliases } of [item, ...(item.substances ?? [])]) {
+      for (const query of [nameZh, inci, ...aliases].filter(Boolean)) {
+        if (!search(query).includes(item.id)) fail(`${item.id} 无法按名称检索 ${query}`);
+      }
     }
   }
   for (const [query, id] of [['yxa', 'whitening-001'], ['tmzs', 'moisture-001'], ['yhx', 'safety-002'],
-    ['jejjgyw', 'cleanse-007'], ['VC', 'whitening-002'], ['sodium lauryl sulfate', 'cleanse-001']]) {
+    ['jejjgyw', 'cleanse-007'], ['VC', 'whitening-002'], ['sodium lauryl sulfate', 'cleanse-001'],
+    ['ferulic acid', 'whitening-007'], ['Bifida Ferment Filtrate', 'repair-006'], ['Yeast Extract', 'antiaging-004'],
+    ['CI77891', 'safety-002'], ['CI77491', 'base-050'], ['Zinc Oxide', 'safety-002'], ['MCI', 'safety-005'],
+    ['Coco Glucoside', 'cleanse-005'], ['α熊果苷', 'whitening-003'], ['Alpha Arbutin', 'whitening-003'],
+    ['Sodium Cocoyl Glycinate', 'cleanse-006'], ['Coal Tar', 'cleanse-013'], ['Potassium Sorbate', 'cleanse-014'],
+    ['D4', 'cleanse-007'], ['hsjejjgyw', 'cleanse-007'], ['Iron Oxides', 'base-050'], ['Clobetasol', 'safety-003']]) {
     if (search(query)[0] !== id) fail(`${query} 的第一条结果应为 ${id}`);
+  }
+  for (const [query, wrongId] of [['二裂酵母', 'antiaging-004'], ['Bifida', 'antiaging-004'], ['卵磷脂', 'base-021'],
+    ['光甘草定', 'whitening-009'], ['黄芩苷', 'repair-008'], ['奥克立林', 'sunscreen-003'], ['sodium', 'base-008']]) {
+    if (search(query).includes(wrongId)) fail(`${query} 不应按名称命中 ${wrongId}`);
   }
   if (search('   ').length || search('EGF').includes('repair-004') || search('txc').includes('whitening-012')
     || search('vc').includes('cleanse-014') || search('vc').includes('base-003')) fail('空检索、短缩写或默认摘要隔离失效。');
@@ -245,6 +294,7 @@ if (!failures.length) {
 
 for (const htmlFile of ['index.html', 'about.html', '404.html']) {
   const html = fs.readFileSync(path.join(root, htmlFile), 'utf8');
+  if (!html.includes('<link rel="icon"')) fail(`${htmlFile} 缺少站点图标。`);
   if (/\son(?:click|input|change|submit)=/i.test(html)) fail(`${htmlFile} 仍包含内联事件处理器。`);
   if (/(?:href|src)=["']\/(?!\/)/i.test(html)) fail(`${htmlFile} 含域名根路径资源，不兼容 GitHub Pages 项目子路径。`);
   for (const match of html.matchAll(/(?:href|src)=["']([^"'#?]+)["']/gi)) {
@@ -263,7 +313,10 @@ for (const name of ['Ingredient', 'Category', 'Evidence', 'Source']) {
 }
 const appJs = fs.readFileSync(path.join(root, 'js', 'app.js'), 'utf8');
 for (const file of ['ingredients', 'sources']) {
-  if (!appJs.includes(`./data/${file}.json`)) fail(`页面未按相对路径加载 ${file}.json。`);
+  const preload = htmlIds.has(file + 'Data') && indexHtml.match(/<link\b[^>]*>/g)
+    ?.find((link) => link.includes(`id="${file}Data"`));
+  if (!preload || !['rel="preload"', `href="./data/${file}.json"`, 'as="fetch"', 'crossorigin'].every((attr) => preload.includes(attr))
+    || !appJs.includes(`getElementById('${file}Data').href`)) fail(`${file}.json 未共用相对路径预加载和请求地址。`);
 }
 if (!indexHtml.includes('<script type="module" src="./js/app.js"></script>')) fail('页面脚本未使用模块化入口。');
 const preCommitHook = fs.readFileSync(path.join(root, '.githooks', 'pre-commit'), 'utf8');
@@ -356,5 +409,8 @@ if (failures.length) {
   process.exit(1);
 }
 
-console.log(`校验通过：${ingredients.length} 个唯一成分 ID。`);
+const groups = ingredients.filter((item) => item.substances);
+const members = groups.flatMap((item) => item.substances);
+console.log(`校验通过：${ingredients.length} 个唯一条目 ID，${groups.length} 张合并卡，${members.length} 个成员。`);
+console.log(`已填 INCI：主记录 ${ingredients.filter((item) => item.inci).length} 条，合并卡成员 ${members.filter((item) => item.inci).length} 条。`);
 console.log('分类展示计数：' + Object.entries(categoryCounts).map(([key, count]) => `${key}=${count}`).join(', '));

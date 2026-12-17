@@ -1,6 +1,7 @@
 {
-  "schemaVersion": 1,
-  "updatedAt": "2026-12-15",
+  "$schema": "./sources.schema.json",
+  "schemaVersion": 2,
+  "updatedAt": "2026-12-17",
   "reportSourceMap": {
     "EU-01": "EU-COSING-FUNCTIONS",
     "EU-02": "EU-2024-996",
@@ -56,31 +57,37 @@
       "publisher": "国家药品监督管理局",
       "url": "https://www.nmpa.gov.cn/xxgk/ggtg/hzhpggtg/jmhzhptg/20210528174051160.html",
       "type": "regulation",
+      "subtype": "regulation",
       "checkedAt": "2026-07-29",
-      "shortTitle": "中国化妆品禁用原料目录"
+      "shortTitle": "中国化妆品禁用原料目录",
+      "jurisdiction": "CN"
     },
     {
       "id": "CN-NMPA-EGF-2019",
-      "title": "化妆品监督管理常见问题解答（一）：寡肽-1与人寡肽-1（EGF）",
-      "publisher": "国家药品监督管理局（北京市药监局转载）",
+      "title": "化妆品监督管理常见问题解答（一）：寡肽-1与人寡肽-1（EGF）（北京市药监局转载）",
+      "publisher": "国家药品监督管理局",
       "url": "https://yjj.beijing.gov.cn/yjj/zwgk20/gg17/1694879/index.html",
-      "type": "regulatory-guidance",
-      "checkedAt": "2026-07-29"
+      "type": "guidance",
+      "subtype": "regulatory-guidance",
+      "checkedAt": "2026-07-29",
+      "jurisdiction": "CN"
     },
     {
       "id": "SCCNFP-PIROCTONE-2002",
       "title": "Opinion on Piroctone Olamine and its Monoethanolamine Salt (SCCNFP/0525/01)",
-      "publisher": "SCCNFP",
+      "publisher": "European Commission (SCCNFP)",
       "url": "https://ec.europa.eu/health/ph_risk/committees/sccp/documents/out162_en.pdf",
-      "type": "scientific-opinion",
+      "type": "assessment",
+      "subtype": "scientific-opinion",
       "checkedAt": "2026-07-31"
     },
     {
       "id": "SCCS-BUTYLPARABEN-2023",
       "title": "Opinion on Butylparaben (SCCS/1651/23)",
-      "publisher": "SCCS",
+      "publisher": "European Commission (SCCS)",
       "url": "https://health.ec.europa.eu/publications/butylparaben-cas-no-94-26-8-ec-no-202-318-7_en",
-      "type": "scientific-opinion",
+      "type": "assessment",
+      "subtype": "scientific-opinion",
       "checkedAt": "2026-07-31"
     },
     {
@@ -88,7 +95,8 @@
       "title": "Prohibited & Restricted Ingredients in Cosmetics",
       "publisher": "U.S. Food and Drug Administration",
       "url": "https://www.fda.gov/cosmetics/cosmetics-laws-regulations/prohibited-restricted-ingredients-cosmetics",
-      "type": "regulatory-guidance",
+      "type": "guidance",
+      "subtype": "regulatory-guidance",
       "checkedAt": "2026-07-31"
     },
     {
@@ -97,8 +105,10 @@
       "publisher": "EUR-Lex",
       "url": "https://eur-lex.europa.eu/eli/reg/2024/996/oj/eng",
       "type": "regulation",
+      "subtype": "regulation",
       "checkedAt": "2026-12-15",
-      "shortTitle": "欧盟 2024/996"
+      "shortTitle": "欧盟 2024/996",
+      "jurisdiction": "EU"
     },
     {
       "id": "EU-2022-1176",
@@ -106,7 +116,9 @@
       "publisher": "EUR-Lex",
       "url": "https://eur-lex.europa.eu/eli/reg/2022/1176/oj/eng",
       "type": "regulation",
-      "checkedAt": "2026-07-29"
+      "subtype": "regulation",
+      "checkedAt": "2026-07-29",
+      "jurisdiction": "EU"
     },
     {
       "id": "EU-MIT-2017",
@@ -114,7 +126,9 @@
       "publisher": "EUR-Lex",
       "url": "https://eur-lex.europa.eu/eli/reg/2017/1224/oj/eng",
       "type": "regulation",
-      "checkedAt": "2026-07-29"
+      "subtype": "regulation",
+      "checkedAt": "2026-07-29",
+      "jurisdiction": "EU"
     },
     {
       "id": "EU-MCI-MI-2014",
@@ -122,7 +136,9 @@
       "publisher": "EUR-Lex",
       "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX%3A32014R1003",
       "type": "regulation",
-      "checkedAt": "2026-07-29"
+      "subtype": "regulation",
+      "checkedAt": "2026-07-29",
+      "jurisdiction": "EU"
     },
     {
       "id": "EU-FORMALDEHYDE-2022",
@@ -130,7 +146,9 @@
       "publisher": "EUR-Lex",
       "url": "https://eur-lex.europa.eu/eli/reg/2022/1181/oj/eng",
       "type": "regulation",
-      "checkedAt": "2026-12-15"
+      "subtype": "regulation",
+      "checkedAt": "2026-12-15",
+      "jurisdiction": "EU"
     },
     {
       "id": "EU-FRAGRANCE-2023",
@@ -138,7 +156,9 @@
       "publisher": "EUR-Lex",
       "url": "https://eur-lex.europa.eu/eli/reg/2023/1545/oj/eng",
       "type": "regulation",
-      "checkedAt": "2026-12-15"
+      "subtype": "regulation",
+      "checkedAt": "2026-12-15",
+      "jurisdiction": "EU"
     },
     {
       "id": "EU-ZPT-2021",
@@ -146,7 +166,9 @@
       "publisher": "EUR-Lex",
       "url": "https://eur-lex.europa.eu/eli/reg/2021/1902/oj/eng",
       "type": "regulation",
-      "checkedAt": "2026-07-29"
+      "subtype": "regulation",
+      "checkedAt": "2026-07-29",
+      "jurisdiction": "EU"
     },
     {
       "id": "EU-CLIMBAZOLE-2019",
@@ -154,7 +176,9 @@
       "publisher": "EUR-Lex",
       "url": "https://eur-lex.europa.eu/eli/reg/2019/698/oj/eng",
       "type": "regulation",
-      "checkedAt": "2026-07-29"
+      "subtype": "regulation",
+      "checkedAt": "2026-07-29",
+      "jurisdiction": "EU"
     },
     {
       "id": "EU-BHT-2022",
@@ -162,14 +186,17 @@
       "publisher": "EUR-Lex",
       "url": "https://eur-lex.europa.eu/eli/reg/2022/2195/oj/eng",
       "type": "regulation",
-      "checkedAt": "2026-07-29"
+      "subtype": "regulation",
+      "checkedAt": "2026-07-29",
+      "jurisdiction": "EU"
     },
     {
       "id": "EU-BHA-2026",
       "title": "SCCS Scientific Advice on Butylated Hydroxyanisole (BHA), SCCS/1682/25",
-      "publisher": "SCCS",
+      "publisher": "European Commission (SCCS)",
       "url": "https://health.ec.europa.eu/publications/sccs-scientific-advice-butylated-hydroxyanisole-bha_en",
-      "type": "scientific-opinion",
+      "type": "assessment",
+      "subtype": "scientific-opinion",
       "checkedAt": "2026-07-29"
     },
     {
@@ -178,7 +205,9 @@
       "publisher": "EUR-Lex",
       "url": "https://eur-lex.europa.eu/eli/reg/2024/1328/oj/eng",
       "type": "regulation",
-      "checkedAt": "2026-12-15"
+      "subtype": "regulation",
+      "checkedAt": "2026-12-15",
+      "jurisdiction": "EU"
     },
     {
       "id": "EU-PARABENS-2014",
@@ -186,7 +215,9 @@
       "publisher": "EUR-Lex",
       "url": "https://eur-lex.europa.eu/eli/reg/2014/1004/oj/eng",
       "type": "regulation",
-      "checkedAt": "2026-12-15"
+      "subtype": "regulation",
+      "checkedAt": "2026-12-15",
+      "jurisdiction": "EU"
     },
     {
       "id": "EU-COSMETICS-CONSOLIDATED-2026",
@@ -194,7 +225,9 @@
       "publisher": "EUR-Lex",
       "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX%3A02009R1223-20260501",
       "type": "regulation",
-      "checkedAt": "2026-07-29"
+      "subtype": "regulation",
+      "checkedAt": "2026-07-29",
+      "jurisdiction": "EU"
     },
     {
       "id": "EU-ETHYL-LAUROYL-2016",
@@ -202,14 +235,17 @@
       "publisher": "EUR-Lex",
       "url": "https://eur-lex.europa.eu/eli/reg/2016/1121/oj/eng",
       "type": "regulation",
-      "checkedAt": "2026-12-15"
+      "subtype": "regulation",
+      "checkedAt": "2026-12-15",
+      "jurisdiction": "EU"
     },
     {
       "id": "FDA-PREGNANCY-ACOG",
       "title": "Skin Conditions During Pregnancy",
       "publisher": "American College of Obstetricians and Gynecologists",
       "url": "https://www.acog.org/womens-health/faqs/skin-conditions-during-pregnancy",
-      "type": "clinical-guidance",
+      "type": "guidance",
+      "subtype": "clinical-guidance",
       "checkedAt": "2026-07-29",
       "shortTitle": "ACOG 孕期皮肤护理"
     },
@@ -218,15 +254,18 @@
       "title": "Questions and Answers on FDA's Regulatory Actions on Over-the-Counter Sunscreen（OTC 防晒 deemed final order 与 proposed order 说明）",
       "publisher": "U.S. Food and Drug Administration",
       "url": "https://www.fda.gov/drugs/understanding-over-counter-medicines/questions-and-answers-fdas-regulatory-actions-over-counter-sunscreen",
-      "type": "regulatory-guidance",
-      "checkedAt": "2026-12-15"
+      "type": "guidance",
+      "subtype": "regulatory-guidance",
+      "checkedAt": "2026-12-17",
+      "jurisdiction": "US"
     },
     {
       "id": "FDA-SUNSCREEN-USE",
       "title": "Sunscreen: How to Help Protect Your Skin from the Sun",
       "publisher": "U.S. Food and Drug Administration",
       "url": "https://www.fda.gov/drugs/understanding-over-counter-medicines/sunscreen-how-help-protect-your-skin-sun",
-      "type": "consumer-guidance",
+      "type": "guidance",
+      "subtype": "consumer-guidance",
       "checkedAt": "2026-07-29"
     },
     {
@@ -234,7 +273,8 @@
       "title": "Alpha Hydroxy Acids",
       "publisher": "U.S. Food and Drug Administration",
       "url": "https://www.fda.gov/cosmetics/cosmetic-ingredients/alpha-hydroxy-acids",
-      "type": "regulatory-guidance",
+      "type": "guidance",
+      "subtype": "regulatory-guidance",
       "checkedAt": "2026-12-15",
       "shortTitle": "FDA 果酸使用提示"
     },
@@ -244,14 +284,17 @@
       "publisher": "U.S. Food and Drug Administration",
       "url": "https://www.fda.gov/media/80442/download",
       "type": "regulation",
-      "checkedAt": "2026-07-29"
+      "subtype": "regulation",
+      "checkedAt": "2026-07-29",
+      "jurisdiction": "US"
     },
     {
       "id": "FDA-HQ-MERCURY",
       "title": "FDA Warns Consumers of Skin Products Containing Mercury and/or Hydroquinone",
       "publisher": "U.S. Food and Drug Administration",
       "url": "https://www.fda.gov/consumers/health-fraud-scams/fda-warns-consumers-skin-products-containing-mercury-andor-hydroquinone",
-      "type": "regulatory-guidance",
+      "type": "guidance",
+      "subtype": "regulatory-guidance",
       "checkedAt": "2026-12-15"
     },
     {
@@ -259,7 +302,8 @@
       "title": "FDA works to protect consumers from potentially harmful OTC skin lightening products",
       "publisher": "U.S. Food and Drug Administration",
       "url": "https://www.fda.gov/drugs/drug-safety-communications/fda-works-protect-consumers-potentially-harmful-otc-skin-lightening-products",
-      "type": "regulatory-guidance",
+      "type": "guidance",
+      "subtype": "regulatory-guidance",
       "checkedAt": "2026-07-29"
     },
     {
@@ -267,15 +311,18 @@
       "title": "Parabens in Cosmetics",
       "publisher": "U.S. Food and Drug Administration",
       "url": "https://www.fda.gov/cosmetics/cosmetic-ingredients/parabens-cosmetics",
-      "type": "regulatory-guidance",
-      "checkedAt": "2026-12-15"
+      "type": "guidance",
+      "subtype": "regulatory-guidance",
+      "checkedAt": "2026-12-15",
+      "jurisdiction": "US"
     },
     {
       "id": "FDA-PHTHALATES",
       "title": "Phthalates in Cosmetics",
       "publisher": "U.S. Food and Drug Administration",
       "url": "https://www.fda.gov/cosmetics/cosmetic-ingredients/phthalates-cosmetics",
-      "type": "regulatory-guidance",
+      "type": "guidance",
+      "subtype": "regulatory-guidance",
       "checkedAt": "2026-07-29"
     },
     {
@@ -284,23 +331,29 @@
       "publisher": "U.S. Food and Drug Administration",
       "url": "https://www.accessdata.fda.gov/drugsatfda_docs/omuf/monographs/OTC%20Monograph_M032-Drug%20Products%20for%20the%20Control%20of%20Dandruff%20Seborrheic%20Dermatitis%20and%20Psoriasis%2012.16.2021.pdf",
       "type": "regulation",
-      "checkedAt": "2026-12-15"
+      "subtype": "regulation",
+      "checkedAt": "2026-12-15",
+      "jurisdiction": "US"
     },
     {
       "id": "FDA-KETOCONAZOLE-NDA",
       "title": "Nizoral A-D (ketoconazole 1%) NDA 020310",
       "publisher": "U.S. Food and Drug Administration",
       "url": "https://www.accessdata.fda.gov/drugsatfda_docs/nda/97/20310_Nizoral.htm",
-      "type": "regulatory-record",
-      "checkedAt": "2026-07-29"
+      "type": "guidance",
+      "subtype": "regulatory-record",
+      "checkedAt": "2026-07-29",
+      "jurisdiction": "US"
     },
     {
       "id": "FDA-KETOCONAZOLE-2-RX",
       "title": "Nizoral A-D 1% — Clinical Pharmacology and Biopharmaceutics Review, NDA 20-310",
       "publisher": "U.S. Food and Drug Administration",
       "url": "https://www.accessdata.fda.gov/drugsatfda_docs/nda/97/20310_NIZORAL%20A-D%201%25_biopharmr.pdf#page=2",
-      "type": "regulatory-review",
-      "checkedAt": "2026-12-15"
+      "type": "guidance",
+      "subtype": "regulatory-review",
+      "checkedAt": "2026-12-15",
+      "jurisdiction": "US"
     },
     {
       "id": "NY-1-4-DIOXANE",
@@ -308,103 +361,117 @@
       "publisher": "New York State Department of Environmental Conservation",
       "url": "https://dec.ny.gov/environmental-protection/pollution-prevention/household-personal-cosmetic-dioxane-limits",
       "type": "regulation",
-      "checkedAt": "2026-12-15"
+      "subtype": "regulation",
+      "checkedAt": "2026-12-17",
+      "jurisdiction": "US-NY"
     },
     {
       "id": "PUBMED-HA-2024",
-      "title": "Effectiveness of topical hyaluronic acid of different molecular weights in xerosis cutis",
-      "publisher": "PubMed",
+      "title": "Effectiveness of topical hyaluronic acid of different molecular weights in xerosis cutis treatment in elderly: a double-blind, randomized controlled trial.",
+      "publisher": "Archives of Dermatological Research",
       "url": "https://pubmed.ncbi.nlm.nih.gov/38829483/",
-      "type": "randomized-trial",
-      "checkedAt": "2026-07-29"
+      "type": "human-observational",
+      "subtype": "randomized-trial",
+      "checkedAt": "2026-12-17"
     },
     {
       "id": "PUBMED-NIACINAMIDE-2002",
       "title": "The effect of niacinamide on reducing cutaneous pigmentation and suppression of melanosome transfer",
-      "publisher": "PubMed",
+      "publisher": "The British Journal of Dermatology",
       "url": "https://pubmed.ncbi.nlm.nih.gov/12100180/",
-      "type": "clinical-trial",
+      "type": "human-observational",
+      "subtype": "clinical-trial",
       "checkedAt": "2026-07-29"
     },
     {
       "id": "PUBMED-RETINOID-PREG-2015",
-      "title": "Pregnancy outcomes following first-trimester exposure to topical retinoids: systematic review and meta-analysis",
-      "publisher": "PubMed",
+      "title": "Pregnancy outcomes following first-trimester exposure to topical retinoids: a systematic review and meta-analysis.",
+      "publisher": "The British Journal of Dermatology",
       "url": "https://pubmed.ncbi.nlm.nih.gov/26215715/",
-      "type": "systematic-review",
-      "checkedAt": "2026-07-29"
+      "type": "review",
+      "subtype": "systematic-review",
+      "checkedAt": "2026-12-17"
     },
     {
       "id": "PUBMED-PHENYLETHYL-2013",
       "title": "Efficacy of hydroquinone-free skin-lightening cream for photoaging",
-      "publisher": "PubMed",
+      "publisher": "Journal of Cosmetic Dermatology",
       "url": "https://pubmed.ncbi.nlm.nih.gov/23438137/",
-      "type": "clinical-trial",
+      "type": "human-observational",
+      "subtype": "clinical-trial",
       "checkedAt": "2026-12-15"
     },
     {
       "id": "PUBMED-FERULIC-2005",
       "title": "Ferulic acid stabilizes a solution of vitamins C and E and doubles its photoprotection of skin",
-      "publisher": "PubMed",
+      "publisher": "The Journal of Investigative Dermatology",
       "url": "https://pubmed.ncbi.nlm.nih.gov/16185284/",
-      "type": "human-experimental-study",
+      "type": "human-observational",
+      "subtype": "human-experimental-study",
       "checkedAt": "2026-07-29",
       "shortTitle": "维 C、维 E 与阿魏酸复配"
     },
     {
       "id": "PUBMED-HPR-COMBO-2015",
       "title": "Treatment of mild to moderate acne with a fixed combination of hydroxypinacolone retinoate, retinol glycospheres and papain glycospheres",
-      "publisher": "PubMed",
+      "publisher": "Giornale Italiano di Dermatologia e Venereologia",
       "url": "https://pubmed.ncbi.nlm.nih.gov/25876142/",
-      "type": "open-label-combination-study",
+      "type": "human-observational",
+      "subtype": "open-label-combination-study",
       "checkedAt": "2026-07-29"
     },
     {
       "id": "PUBMED-PLANT-ANTIAGING-2025",
       "title": "Efficacy and Safety of Topical Application of Plant-Based Products on Skin Aging in Healthy Individuals: A Systematic Review and Meta-Analysis of Randomized Controlled Trials",
-      "publisher": "PubMed",
+      "publisher": "Journal of Cosmetic Dermatology",
       "url": "https://pubmed.ncbi.nlm.nih.gov/39654386/",
-      "type": "systematic-review",
+      "type": "review",
+      "subtype": "systematic-review",
       "checkedAt": "2026-07-29"
     },
     {
       "id": "PUBMED-GROWTH-FACTOR-2023",
       "title": "Topical growth factor preparations for facial skin rejuvenation: A systematic review",
-      "publisher": "PubMed",
+      "publisher": "Journal of Cosmetic Dermatology",
       "url": "https://pubmed.ncbi.nlm.nih.gov/37222303/",
-      "type": "systematic-review",
+      "type": "review",
+      "subtype": "systematic-review",
       "checkedAt": "2026-07-29"
     },
     {
       "id": "PUBMED-MINERAL-UV-2016",
       "title": "Metal oxide sunscreens protect skin by absorption, not by reflection or scattering",
-      "publisher": "PubMed",
+      "publisher": "Photodermatology, Photoimmunology & Photomedicine",
       "url": "https://pubmed.ncbi.nlm.nih.gov/26431814/",
-      "type": "optical-study",
+      "type": "experimental",
+      "subtype": "optical-study",
       "checkedAt": "2026-07-29"
     },
     {
       "id": "PUBMED-UVA-FILTERS-2010",
       "title": "Characterization of the UVA protection provided by avobenzone, zinc oxide, and titanium dioxide in broad-spectrum sunscreen products",
-      "publisher": "PubMed",
+      "publisher": "American Journal of Clinical Dermatology",
       "url": "https://pubmed.ncbi.nlm.nih.gov/20806994/",
-      "type": "comparative-study",
+      "type": "experimental",
+      "subtype": "comparative-study",
       "checkedAt": "2026-07-29"
     },
     {
       "id": "PUBMED-PAPAIN-2015",
-      "title": "Papain degrades tight junction proteins of human keratinocytes in vitro and sensitizes mice via the skin",
-      "publisher": "PubMed",
+      "title": "Papain Degrades Tight Junction Proteins of Human Keratinocytes In Vitro and Sensitizes C57BL/6 Mice via the Skin Independent of its Enzymatic Activity or TLR4 Activation.",
+      "publisher": "The Journal of Investigative Dermatology",
       "url": "https://pubmed.ncbi.nlm.nih.gov/25705851/",
-      "type": "preclinical-study",
-      "checkedAt": "2026-07-29"
+      "type": "experimental",
+      "subtype": "preclinical-study",
+      "checkedAt": "2026-12-17"
     },
     {
       "id": "CIR-SLS",
       "title": "CIR Quick Reference Table (December 2025) — Sodium Lauryl Sulfate, p. 420",
       "publisher": "Cosmetic Ingredient Review",
       "url": "https://www.cir-safety.org/sites/default/files/QRT-Update-Dec2025.pdf#page=420",
-      "type": "expert-review",
+      "type": "assessment",
+      "subtype": "expert-review",
       "checkedAt": "2026-12-15",
       "originalReportDoi": "10.3109/10915818309142005"
     },
@@ -413,114 +480,132 @@
       "title": "Cosmetic ingredient database (CosIng)：成分功能词汇与收录边界",
       "publisher": "European Commission",
       "url": "https://single-market-economy.ec.europa.eu/sectors/cosmetics/cosmetic-ingredient-database_en",
-      "type": "regulatory-database",
+      "type": "database",
+      "subtype": "regulatory-database",
       "checkedAt": "2026-12-15",
       "shortTitle": "CosIng 介绍"
     },
     {
       "id": "PUBMED-GLYCEROL-2008",
       "title": "Glycerol and the skin: holistic approach to its origin and functions",
-      "publisher": "PubMed",
+      "publisher": "The British Journal of Dermatology",
       "url": "https://pubmed.ncbi.nlm.nih.gov/18510666/",
       "type": "review",
+      "subtype": "review",
       "checkedAt": "2026-07-30"
     },
     {
       "id": "PUBMED-PANTHENOL-2016",
       "title": "A new topical panthenol-containing emollient: Results from two randomized controlled studies assessing its skin moisturization and barrier restoration potential, and the effect on skin microflora (2017)",
-      "publisher": "PubMed",
+      "publisher": "The Journal of Dermatological Treatment",
       "url": "https://pubmed.ncbi.nlm.nih.gov/27425824/",
-      "type": "randomized-trial",
-      "checkedAt": "2026-12-15"
+      "type": "human-observational",
+      "subtype": "randomized-trial",
+      "checkedAt": "2026-12-17",
+      "originalTitle": "A new topical panthenol-containing emollient: Results from two randomized controlled studies assessing its skin moisturization and barrier restoration potential, and the effect on skin microflora."
     },
     {
       "id": "PUBMED-VITAMINC-2023",
       "title": "Efficacy of topical vitamin C in melasma and photoaging: A systematic review",
-      "publisher": "PubMed",
+      "publisher": "Journal of Cosmetic Dermatology",
       "url": "https://pubmed.ncbi.nlm.nih.gov/37128827/",
-      "type": "systematic-review",
+      "type": "review",
+      "subtype": "systematic-review",
       "checkedAt": "2026-12-15"
     },
     {
       "id": "PUBMED-TRANEXAMIC-2024",
       "title": "Tranexamic acid as a therapeutic option for melasma management: meta-analysis and systematic review of randomized controlled trials",
-      "publisher": "PubMed",
+      "publisher": "The Journal of Dermatological Treatment",
       "url": "https://pubmed.ncbi.nlm.nih.gov/38843906/",
-      "type": "systematic-review",
+      "type": "review",
+      "subtype": "systematic-review",
       "checkedAt": "2026-12-15"
     },
     {
       "id": "PUBMED-RETINOL-2022",
       "title": "Topical tretinoin for treating photoaging: A systematic review of randomized controlled trials（处方维A酸，非视黄醇）",
-      "publisher": "PubMed",
+      "publisher": "International Journal of Women's Dermatology",
       "url": "https://pubmed.ncbi.nlm.nih.gov/35620028/",
-      "type": "systematic-review",
-      "checkedAt": "2026-12-15"
+      "type": "review",
+      "subtype": "systematic-review",
+      "checkedAt": "2026-12-17",
+      "originalTitle": "Topical tretinoin for treating photoaging: A systematic review of randomized controlled trials."
     },
     {
       "id": "PUBMED-PEPTIDES-2026",
       "title": "Oral and topical peptides for skin aging: systematic review and meta-analysis of randomized controlled trials",
-      "publisher": "PubMed",
+      "publisher": "Frontiers in Medicine",
       "url": "https://pubmed.ncbi.nlm.nih.gov/41924746/",
-      "type": "systematic-review",
+      "type": "review",
+      "subtype": "systematic-review",
       "checkedAt": "2026-12-15"
     },
     {
       "id": "PUBMED-CXYLOSIDE-2011",
       "title": "Effect of C-xyloside on morphogenesis of the dermal epidermal junction in aged female skin. An ultrastuctural pilot study",
-      "publisher": "PubMed",
+      "publisher": "European Journal of Dermatology",
       "url": "https://pubmed.ncbi.nlm.nih.gov/21454149/",
-      "type": "pilot-study",
+      "type": "human-observational",
+      "subtype": "pilot-study",
       "checkedAt": "2026-12-15"
     },
     {
       "id": "PUBMED-ASTAXANTHIN-2020",
       "title": "Effects of Astaxanthin Supplementation on Skin Health: A Systematic Review of Clinical Studies (2021)",
-      "publisher": "PubMed",
+      "publisher": "Journal of Dietary Supplements",
       "url": "https://pubmed.ncbi.nlm.nih.gov/32202443/",
-      "type": "systematic-review",
-      "checkedAt": "2026-12-15"
+      "type": "review",
+      "subtype": "systematic-review",
+      "checkedAt": "2026-12-17",
+      "originalTitle": "Effects of Astaxanthin Supplementation on Skin Health: A Systematic Review of Clinical Studies."
     },
     {
       "id": "PUBMED-APG-2013",
       "title": "Safety assessment of decyl glucoside and other alkyl glucosides as used in cosmetics",
-      "publisher": "PubMed",
+      "publisher": "International Journal of Toxicology",
       "url": "https://pubmed.ncbi.nlm.nih.gov/24174472/",
-      "type": "expert-review",
+      "type": "assessment",
+      "subtype": "expert-review",
       "checkedAt": "2026-12-15"
     },
     {
       "id": "PUBMED-APG-2024",
       "title": "Occurrence of alkyl glucosides in rinse-off cosmetics marketed as hypoallergenic or for sensitive skin",
-      "publisher": "PubMed",
+      "publisher": "Toxicology and Industrial Health",
       "url": "https://pubmed.ncbi.nlm.nih.gov/38575135/",
-      "type": "observational-study",
+      "type": "human-observational",
+      "subtype": "observational-study",
       "checkedAt": "2026-12-15"
     },
     {
       "id": "PUBMED-500-DALTON-2000",
       "title": "The 500 Dalton rule for the skin penetration of chemical compounds and drugs",
-      "publisher": "PubMed",
+      "publisher": "Experimental Dermatology",
       "url": "https://pubmed.ncbi.nlm.nih.gov/10839713/",
       "type": "review",
+      "subtype": "review",
       "checkedAt": "2026-07-30",
       "shortTitle": "500 Dalton 经验规则"
     },
     {
       "id": "PUBMED-SENSITIVE-SKIN-2023",
       "title": "Epidermal barrier function in dry, flaky and sensitive skin: A narrative review (2024)",
-      "publisher": "PubMed",
+      "publisher": "Journal of the European Academy of Dermatology and Venereology",
       "url": "https://pubmed.ncbi.nlm.nih.gov/38140732/",
       "type": "review",
-      "checkedAt": "2026-12-15",
-      "shortTitle": "敏感皮肤与屏障"
+      "subtype": "review",
+      "checkedAt": "2026-12-17",
+      "shortTitle": "敏感皮肤与屏障",
+      "originalTitle": "Epidermal barrier function in dry, flaky and sensitive skin: A narrative review."
     },
     {
       "id": "FDA-COSMETIC-ALLERGENS",
       "title": "Allergens in Cosmetics",
       "publisher": "U.S. Food and Drug Administration",
       "url": "https://www.fda.gov/cosmetics/cosmetic-ingredients/allergens-cosmetics",
-      "type": "consumer-guidance",
+      "type": "guidance",
+      "subtype": "consumer-guidance",
       "checkedAt": "2026-12-15"
     },
     {
@@ -528,39 +613,45 @@
       "title": "Questions and Answers on the Occurrence of Benzene in Soft Drinks and Other Beverages",
       "publisher": "U.S. Food and Drug Administration",
       "url": "https://www.fda.gov/food/environmental-contaminants-food/questions-and-answers-occurrence-benzene-soft-drinks-and-other-beverages",
-      "type": "regulatory-guidance",
+      "type": "guidance",
+      "subtype": "regulatory-guidance",
       "checkedAt": "2026-07-30"
     },
     {
       "id": "PUBMED-EDC-HUMAN-2018",
       "title": "Evidence of the Possible Harm of Endocrine-Disrupting Chemicals in Humans: Ongoing Debates and Key Issues",
-      "publisher": "PubMed",
+      "publisher": "Endocrinology and Metabolism (Seoul, Korea)",
       "url": "https://pubmed.ncbi.nlm.nih.gov/29589387/",
       "type": "review",
+      "subtype": "review",
       "checkedAt": "2026-07-30"
     },
     {
       "id": "EU-ANNEX-VI-UV-FILTERS",
-      "title": "Regulation (EC) No 1223/2009 Annex VI：欧盟准用紫外线吸收剂清单及最高浓度",
-      "publisher": "European Commission CosIng",
+      "title": "Regulation (EC) No 1223/2009 Annex VI：欧盟准用紫外线吸收剂清单及最高浓度（CosIng）",
+      "publisher": "European Commission",
       "url": "https://ec.europa.eu/growth/tools-databases/cosing/reference/annexes/list/VI",
       "type": "regulation",
-      "checkedAt": "2026-07-31"
+      "subtype": "regulation",
+      "checkedAt": "2026-07-31",
+      "jurisdiction": "EU"
     },
     {
       "id": "SCCS-EHMC-2025",
       "title": "Opinion on Ethylhexyl Methoxycinnamate (EHMC), SCCS/1671/24（2025-06-26 通过）",
-      "publisher": "SCCS",
+      "publisher": "European Commission (SCCS)",
       "url": "https://health.ec.europa.eu/publications/sccs-opinion-ethylhexyl-methoxycinnamate-ehmc-cas-no-5466-77-383834-59-7-ec-no-226-775-7629-661-9_en",
-      "type": "scientific-opinion",
+      "type": "assessment",
+      "subtype": "scientific-opinion",
       "checkedAt": "2026-12-15"
     },
     {
       "id": "SCCS-DHHB-2025",
       "title": "Scientific Advice on the safety of Diethylamino Hydroxybenzoyl Hexyl Benzoate (DHHB), SCCS/1678/25 Final",
-      "publisher": "SCCS",
+      "publisher": "European Commission (SCCS)",
       "url": "https://health.ec.europa.eu/document/download/0bb2a0be-ba7c-4a1f-96df-d57d18c1316f_en?filename=sccs_o_299.pdf",
-      "type": "scientific-opinion",
+      "type": "assessment",
+      "subtype": "scientific-opinion",
       "checkedAt": "2026-12-15"
     },
     {
@@ -569,7 +660,9 @@
       "publisher": "U.S. Food and Drug Administration",
       "url": "https://www.accessdata.fda.gov/drugsatfda_docs/omuf/Order/OTC000039_Final_Administrative_Order062026.pdf",
       "type": "regulation",
-      "checkedAt": "2026-12-15"
+      "subtype": "regulation",
+      "checkedAt": "2026-12-15",
+      "jurisdiction": "US"
     },
     {
       "id": "CN-NMPA-STSC-2015",
@@ -577,14 +670,26 @@
       "publisher": "国家药品监督管理局",
       "url": "https://www.nmpa.gov.cn/hzhp/hzhpfgwj/hzhpgzwj/20151223120001986.html",
       "type": "regulation",
+      "subtype": "regulation",
       "checkedAt": "2026-07-31"
+    },
+    {
+      "id": "CN-IECIC-2025",
+      "title": "《已使用化妆品原料目录》Ⅰ（2025 年第 61 号公告附件 1，上海市药监局转载）",
+      "publisher": "国家药品监督管理局",
+      "url": "https://yjj.sh.gov.cn/qtgzwj/20250625/c55b232ca0944a18932b03f5d001ee5e.html",
+      "type": "database",
+      "subtype": "regulatory-database",
+      "checkedAt": "2026-12-17",
+      "shortTitle": "已使用化妆品原料目录Ⅰ"
     },
     {
       "id": "EU-INGREDIENT-GLOSSARY-2025",
       "title": "欧盟化妆品标签通用成分名称词汇表 (EU) 2025/1175",
       "publisher": "European Commission",
       "url": "https://eur-lex.europa.eu/eli/dec_impl/2025/1175/oj/eng",
-      "type": "regulatory-database",
+      "type": "database",
+      "subtype": "regulatory-database",
       "checkedAt": "2026-11-17",
       "shortTitle": "欧盟成分名称词汇表"
     },
@@ -593,7 +698,8 @@
       "title": "Safety Assessment of Alkane Diols as Used in Cosmetics",
       "publisher": "Expert Panel for Cosmetic Ingredient Safety",
       "url": "https://doi.org/10.1177/10915818231224234",
-      "type": "expert-review",
+      "type": "assessment",
+      "subtype": "expert-review",
       "checkedAt": "2026-11-17"
     },
     {
@@ -601,15 +707,18 @@
       "title": "Effects of 1,3-propanediol associated, or not, with butylene glycol and/or glycerol on skin hydration and skin barrier function（1,3-丙二醇人体水合研究）",
       "publisher": "International Journal of Cosmetic Science",
       "url": "https://pubmed.ncbi.nlm.nih.gov/37699769/",
-      "type": "clinical-trial",
-      "checkedAt": "2026-12-15"
+      "type": "human-observational",
+      "subtype": "clinical-trial",
+      "checkedAt": "2026-12-17",
+      "originalTitle": "Effects of 1,3-propanediol associated, or not, with butylene glycol and/or glycerol on skin hydration and skin barrier function."
     },
     {
       "id": "DOW-SILICONE-ELASTOMER",
       "title": "DOWSIL EL-9081：硅弹性体的 INCI 与流变、肤感用途",
       "publisher": "Dow",
       "url": "https://www.dow.com/en-us/pdp.dowsil-el-9081-silicone-elastomer-blend.4135305z.html",
-      "type": "technical-data",
+      "type": "industry-media",
+      "subtype": "technical-data",
       "checkedAt": "2026-11-17"
     },
     {
@@ -617,63 +726,75 @@
       "title": "甘草酸二钾对敏感皮肤刺激感的研究",
       "publisher": "Journal of Society of Cosmetic Chemists of Japan",
       "url": "https://www.jstage.jst.go.jp/article/sccj/50/4/50_334/_article/-char/en",
-      "type": "clinical-trial",
+      "type": "human-observational",
+      "subtype": "clinical-trial",
       "checkedAt": "2026-11-17"
     },
     {
       "id": "RIFM-METHYLDIHYDROJASMONATE",
-      "title": "二氢茉莉酮酸甲酯香料安全评估",
-      "publisher": "RIFM / Food and Chemical Toxicology",
+      "title": "RIFM · 二氢茉莉酮酸甲酯香料安全评估",
+      "publisher": "Food and Chemical Toxicology",
       "url": "https://pubmed.ncbi.nlm.nih.gov/35447292/",
-      "type": "expert-review",
-      "checkedAt": "2026-11-17"
+      "type": "assessment",
+      "subtype": "expert-review",
+      "checkedAt": "2026-12-17",
+      "originalTitle": "Update to RIFM fragrance ingredient safety assessment, methyl dihydrojasmonate, CAS Registry Number 24851-98-7."
     },
     {
       "id": "COSING-SODIUM-DNA",
       "title": "CosIng：SODIUM DNA",
       "publisher": "European Commission",
       "url": "https://ec.europa.eu/growth/tools-databases/cosing/details/79472",
-      "type": "regulatory-database",
+      "type": "database",
+      "subtype": "regulatory-database",
       "checkedAt": "2026-11-17"
     },
     {
       "id": "EU-SCCNFP-SODIUM-RNA",
       "title": "欧盟化妆品成分历史目录：SODIUM RNA",
-      "publisher": "SCCNFP",
+      "publisher": "European Commission (SCCNFP)",
       "url": "https://ec.europa.eu/health/archive/ph_risk/committees/sccp/documents/out123cm_en.pdf#page=384",
-      "type": "regulatory-database",
+      "type": "database",
+      "subtype": "regulatory-database",
       "checkedAt": "2026-11-17"
     },
     {
       "id": "PUBMED-BISABOLOL-2014",
       "title": "α-红没药醇的皮肤炎症模型研究",
-      "publisher": "Life Sciences",
+      "publisher": "Current Pharmaceutical Biotechnology",
       "url": "https://pubmed.ncbi.nlm.nih.gov/24894548/",
-      "type": "preclinical-study",
-      "checkedAt": "2026-11-17"
+      "type": "experimental",
+      "subtype": "preclinical-study",
+      "checkedAt": "2026-12-17",
+      "originalTitle": "α-(-)-bisabolol reduces pro-inflammatory cytokine production and ameliorates skin inflammation."
     },
     {
       "id": "PUBMED-BISABOLOL-2010",
       "title": "含红没药醇润肤剂的疑似接触过敏病例",
       "publisher": "Pediatric Dermatology",
       "url": "https://pubmed.ncbi.nlm.nih.gov/20199429/",
-      "type": "case-report",
-      "checkedAt": "2026-11-17"
+      "type": "human-observational",
+      "subtype": "case-report",
+      "checkedAt": "2026-12-17",
+      "originalTitle": "Reactions to Aquaphor: is bisabolol the culprit?"
     },
     {
       "id": "RIFM-ETHYL-LINALOOL",
-      "title": "乙基芳樟醇香料安全评估",
-      "publisher": "RIFM / Food and Chemical Toxicology",
+      "title": "RIFM · 乙基芳樟醇香料安全评估",
+      "publisher": "Food and Chemical Toxicology",
       "url": "https://pubmed.ncbi.nlm.nih.gov/41248700/",
-      "type": "expert-review",
-      "checkedAt": "2026-11-17"
+      "type": "assessment",
+      "subtype": "expert-review",
+      "checkedAt": "2026-12-17",
+      "originalTitle": "2nd update to RIFM fragrance ingredient safety assessment, 3,7-dimethyl-1,6-nonadien-3-ol, CAS Registry Number 10339-55-6."
     },
     {
       "id": "DSM-PENTADECALACTONE",
       "title": "Exaltolide：十五内酯的原料身份和麝香气味",
       "publisher": "dsm-firmenich",
       "url": "https://studio.dsm-firmenich.com/product/exaltolider-pe-941962",
-      "type": "technical-data",
+      "type": "industry-media",
+      "subtype": "technical-data",
       "checkedAt": "2026-11-17"
     },
     {
@@ -681,7 +802,8 @@
       "title": "Safety Assessment of Hyaluronates as Used in Cosmetics",
       "publisher": "Expert Panel for Cosmetic Ingredient Safety",
       "url": "https://cir-safety.org/panelbook/safety-assessment-hyaluronates-used-cosmetics-0",
-      "type": "expert-review",
+      "type": "assessment",
+      "subtype": "expert-review",
       "checkedAt": "2026-11-17"
     },
     {
@@ -689,7 +811,8 @@
       "title": "特定乙酰化透明质酸钠规格的体外研究与人体试验",
       "publisher": "Journal of Cosmetic Dermatology",
       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9543187/",
-      "type": "clinical-trial",
+      "type": "human-observational",
+      "subtype": "clinical-trial",
       "checkedAt": "2026-11-17"
     },
     {
@@ -697,7 +820,8 @@
       "title": "可拉酸钠的研发、原料功能及中国新原料备案背景",
       "publisher": "中国科学报（中国科学院转载）",
       "url": "https://www.cas.cn/cm/202611/t20261116_5124228.shtml",
-      "type": "institutional-report",
+      "type": "industry-media",
+      "subtype": "institutional-report",
       "checkedAt": "2026-11-17"
     },
     {
@@ -705,39 +829,45 @@
       "title": "可拉酸盐及不同分子量规格的研发披露（WO2026001394A1）",
       "publisher": "WIPO / PCT 申请人",
       "url": "https://patents.google.com/patent/WO2026001394A1/en",
-      "type": "patent",
-      "checkedAt": "2026-11-17"
+      "type": "industry-media",
+      "subtype": "patent",
+      "checkedAt": "2026-12-17"
     },
     {
       "id": "PUBMED-POMEGRANATE-2008",
       "title": "标准化石榴果多酚提取物的体外研究",
       "publisher": "Journal of Agricultural and Food Chemistry",
       "url": "https://pubmed.ncbi.nlm.nih.gov/18717570/",
-      "type": "preclinical-study",
-      "checkedAt": "2026-11-17"
+      "type": "experimental",
+      "subtype": "preclinical-study",
+      "checkedAt": "2026-12-17",
+      "originalTitle": "Protective effects of standardized pomegranate (Punica granatum L.) polyphenolic extract in ultraviolet-irradiated human skin fibroblasts."
     },
     {
       "id": "PMC-GENTIANA-2017",
       "title": "黄龙胆根提取物与皮肤脂质合成研究",
       "publisher": "International Journal of Molecular Sciences",
       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5578200/",
-      "type": "clinical-trial",
+      "type": "human-observational",
+      "subtype": "clinical-trial",
       "checkedAt": "2026-11-17"
     },
     {
       "id": "RIFM-HEXENOL",
-      "title": "3-己烯-1-醇香料评估（包含异构体区分）",
-      "publisher": "RIFM / Food and Chemical Toxicology",
+      "title": "RIFM · 3-己烯-1-醇香料评估（包含异构体区分）",
+      "publisher": "Food and Chemical Toxicology",
       "url": "https://fragrancematerialsafetyresource.elsevier.com/sites/default/files/544-12-7.pdf",
-      "type": "expert-review",
+      "type": "assessment",
+      "subtype": "expert-review",
       "checkedAt": "2026-11-17"
     },
     {
       "id": "EU-SCCS-BUTYL-ACETATE",
       "title": "化妆品中潜在溶剂示例：乙酸丁酯",
-      "publisher": "SCCS",
+      "publisher": "European Commission (SCCS)",
       "url": "https://ec.europa.eu/health/scientific_committees/opinions_layman/products-resembling-food/en/figtableboxes/5.htm",
-      "type": "scientific-opinion",
+      "type": "assessment",
+      "subtype": "scientific-opinion",
       "checkedAt": "2026-11-17"
     },
     {
@@ -745,8 +875,9 @@
       "title": "IFRA 香料原料词汇表：乙酸丁酯等",
       "publisher": "IFRA",
       "url": "https://ifrafragrance.org/docs/default-source/glossary/ifra-fragrance-ingredient-glossary---april-2020.pdf?sfvrsn=7eafe0a9_2",
-      "type": "technical-data",
-      "checkedAt": "2026-11-17"
+      "type": "industry-media",
+      "subtype": "technical-data",
+      "checkedAt": "2026-12-17"
     },
     {
       "id": "EU-ANNEX-V",
@@ -754,7 +885,9 @@
       "publisher": "European Commission",
       "url": "https://webgate.ec.europa.eu/reqs2/public/v2/requirement/auxi/eu/32009R1223_spcosmet_annex_5.pdf",
       "type": "regulation",
-      "checkedAt": "2026-12-15"
+      "subtype": "regulation",
+      "checkedAt": "2026-12-15",
+      "jurisdiction": "EU"
     },
     {
       "id": "CN-STSC-TABLE4",
@@ -762,14 +895,17 @@
       "publisher": "国家药品监督管理局",
       "url": "https://www.nmpa.gov.cn/directory/web/nmpa/images/MjAxNcTqtdoyNji6xbmruOa4vbz%2BLnBkZg%3D%3D.pdf#page=121",
       "type": "regulation",
-      "checkedAt": "2026-12-15"
+      "subtype": "regulation",
+      "checkedAt": "2026-12-15",
+      "jurisdiction": "CN"
     },
     {
       "id": "AAD-RETINOL",
       "title": "Retinoid or retinol?",
       "publisher": "American Academy of Dermatology",
       "url": "https://www.aad.org/public/everyday-care/skin-care-secrets/anti-aging/retinoid-retinol",
-      "type": "clinical-guidance",
+      "type": "guidance",
+      "subtype": "clinical-guidance",
       "checkedAt": "2026-12-15"
     },
     {
@@ -777,7 +913,8 @@
       "title": "Updated measures for pregnancy prevention during retinoid use",
       "publisher": "European Medicines Agency",
       "url": "https://www.ema.europa.eu/en/news/updated-measures-pregnancy-prevention-during-retinoid-use",
-      "type": "regulatory-guidance",
+      "type": "guidance",
+      "subtype": "regulatory-guidance",
       "checkedAt": "2026-12-15"
     },
     {
@@ -785,7 +922,8 @@
       "title": "Topical Acne Treatments",
       "publisher": "MotherToBaby",
       "url": "https://mothertobaby.org/fact-sheets/topical-acne-treatments-pregnancy/",
-      "type": "clinical-guidance",
+      "type": "guidance",
+      "subtype": "clinical-guidance",
       "checkedAt": "2026-12-15"
     },
     {
@@ -793,7 +931,8 @@
       "title": "Acne — Treatment",
       "publisher": "NHS 111 Wales",
       "url": "https://111.wales.nhs.uk/encyclopaedia/k/article/acne/",
-      "type": "consumer-guidance",
+      "type": "guidance",
+      "subtype": "consumer-guidance",
       "checkedAt": "2026-12-15"
     },
     {
@@ -801,7 +940,8 @@
       "title": "Salicylic Acid Topical",
       "publisher": "MedlinePlus",
       "url": "https://medlineplus.gov/druginfo/meds/a607072.html",
-      "type": "consumer-guidance",
+      "type": "guidance",
+      "subtype": "consumer-guidance",
       "checkedAt": "2026-12-15"
     },
     {
@@ -809,7 +949,8 @@
       "title": "Tea Tree Oil: Usefulness and Safety",
       "publisher": "NCCIH",
       "url": "https://www.nccih.nih.gov/health/tea-tree-oil",
-      "type": "consumer-guidance",
+      "type": "guidance",
+      "subtype": "consumer-guidance",
       "checkedAt": "2026-12-15"
     },
     {
@@ -817,15 +958,17 @@
       "title": "Aloe Vera: Usefulness and Safety",
       "publisher": "NCCIH",
       "url": "https://www.nccih.nih.gov/health/aloe-vera",
-      "type": "consumer-guidance",
+      "type": "guidance",
+      "subtype": "consumer-guidance",
       "checkedAt": "2026-12-15"
     },
     {
       "id": "SCCS-KOJIC",
       "title": "Opinion on Kojic acid (SCCS/1637/21)",
-      "publisher": "SCCS",
+      "publisher": "European Commission (SCCS)",
       "url": "https://health.ec.europa.eu/system/files/2023-08/sccs_o_259.pdf",
-      "type": "scientific-opinion",
+      "type": "assessment",
+      "subtype": "scientific-opinion",
       "checkedAt": "2026-12-15"
     },
     {
@@ -833,15 +976,17 @@
       "title": "IARC Monographs Vol. 101 — Coconut oil diethanolamine condensate",
       "publisher": "IARC",
       "url": "https://www.ncbi.nlm.nih.gov/books/NBK373185/",
-      "type": "scientific-opinion",
-      "checkedAt": "2026-12-15"
+      "type": "assessment",
+      "subtype": "scientific-opinion",
+      "checkedAt": "2026-12-17"
     },
     {
       "id": "CA-COCAMIDE",
       "title": "Coconut oil diethanolamine condensate (cocamide diethanolamine)",
       "publisher": "OEHHA",
       "url": "https://oehha.ca.gov/chemicals/coconut-oil-diethanolamine-condensate-cocamide-diethanolamine",
-      "type": "regulatory-record",
+      "type": "guidance",
+      "subtype": "regulatory-record",
       "checkedAt": "2026-12-15"
     },
     {
@@ -849,319 +994,359 @@
       "title": "Guar Hydroxypropyltrimonium Chloride",
       "publisher": "Cosmetic Ingredient Review",
       "url": "https://www.cir-safety.org/ingredient/guar-hydroxypropyltrimonium-chloride",
-      "type": "reference-database",
+      "type": "database",
+      "subtype": "reference-database",
       "checkedAt": "2026-12-15"
     },
     {
       "id": "PMID-27173437",
       "title": "Tea tree oil: contact allergy and chemical composition.",
-      "publisher": "PubMed",
+      "publisher": "Contact Dermatitis",
       "url": "https://pubmed.ncbi.nlm.nih.gov/27173437/",
       "type": "review",
+      "subtype": "review",
       "checkedAt": "2026-12-15"
     },
     {
       "id": "PMID-35551968",
       "title": "Patch testing with glucosides: The North American Contact Dermatitis Group experience, 2009-2018.",
-      "publisher": "PubMed",
+      "publisher": "Journal of the American Academy of Dermatology",
       "url": "https://pubmed.ncbi.nlm.nih.gov/35551968/",
-      "type": "observational-study",
+      "type": "human-observational",
+      "subtype": "observational-study",
       "checkedAt": "2026-12-15"
     },
     {
       "id": "PMID-34238818",
       "title": "Patch Testing With Tocopherol and Tocopherol Acetate: The North American Contact Dermatitis Group Experience, 2001 to 2016.",
-      "publisher": "PubMed",
+      "publisher": "Dermatitis",
       "url": "https://pubmed.ncbi.nlm.nih.gov/34238818/",
-      "type": "observational-study",
+      "type": "human-observational",
+      "subtype": "observational-study",
       "checkedAt": "2026-12-15"
     },
     {
       "id": "PMID-6653102",
       "title": "Contact dermatitis due to honeybee royal jelly.",
-      "publisher": "PubMed",
+      "publisher": "Contact Dermatitis",
       "url": "https://pubmed.ncbi.nlm.nih.gov/6653102/",
-      "type": "case-report",
+      "type": "human-observational",
+      "subtype": "case-report",
       "checkedAt": "2026-12-15"
     },
     {
       "id": "PMID-39714944",
       "title": "Panthenol Allergic Contact Dermatitis: Sources of Exposure, Reported Cases, and a Call for More Frequent Testing.",
-      "publisher": "PubMed",
+      "publisher": "Dermatitis",
       "url": "https://pubmed.ncbi.nlm.nih.gov/39714944/",
       "type": "review",
+      "subtype": "review",
       "checkedAt": "2026-12-15"
     },
     {
       "id": "PMID-29064881",
       "title": "Propylene Glycol in Contact Dermatitis: A Systematic Review.",
-      "publisher": "PubMed",
+      "publisher": "Dermatitis",
       "url": "https://pubmed.ncbi.nlm.nih.gov/29064881/",
-      "type": "systematic-review",
+      "type": "review",
+      "subtype": "systematic-review",
       "checkedAt": "2026-12-15"
     },
     {
       "id": "PMID-31588615",
       "title": "Safety review of phenoxyethanol when used as a preservative in cosmetics.",
-      "publisher": "PubMed",
+      "publisher": "Journal of the European Academy of Dermatology and Venereology",
       "url": "https://pubmed.ncbi.nlm.nih.gov/31588615/",
       "type": "review",
+      "subtype": "review",
       "checkedAt": "2026-12-15"
     },
     {
       "id": "PMID-27168163",
       "title": "Inhibition of TRPV1 prevented skin irritancy induced by phenoxyethanol. A preliminary in vitro and in vivo study.",
-      "publisher": "PubMed",
+      "publisher": "International Journal of Cosmetic Science",
       "url": "https://pubmed.ncbi.nlm.nih.gov/27168163/",
-      "type": "pilot-study",
+      "type": "human-observational",
+      "subtype": "pilot-study",
       "checkedAt": "2026-12-15"
     },
     {
       "id": "PMID-28553736",
       "title": "Amended Safety Assessment of Isethionate Salts as Used in Cosmetics.",
-      "publisher": "PubMed",
+      "publisher": "International Journal of Toxicology",
       "url": "https://pubmed.ncbi.nlm.nih.gov/28553736/",
-      "type": "expert-review",
+      "type": "assessment",
+      "subtype": "expert-review",
       "checkedAt": "2026-12-15"
     },
     {
       "id": "PMID-7720390",
       "title": "Contact allergy to kojic acid in skin care products.",
-      "publisher": "PubMed",
+      "publisher": "Contact Dermatitis",
       "url": "https://pubmed.ncbi.nlm.nih.gov/7720390/",
-      "type": "observational-study",
+      "type": "human-observational",
+      "subtype": "observational-study",
       "checkedAt": "2026-12-15"
     },
     {
       "id": "PMID-20634505",
       "title": "Final report of the amended safety assessment of sodium laureth sulfate and related salts of sulfated ethoxylated alcohols.",
-      "publisher": "PubMed",
+      "publisher": "International Journal of Toxicology",
       "url": "https://pubmed.ncbi.nlm.nih.gov/20634505/",
-      "type": "expert-review",
+      "type": "assessment",
+      "subtype": "expert-review",
       "checkedAt": "2026-12-15"
     },
     {
       "id": "PMID-21585401",
       "title": "The influence of alkane chain length on the skin irritation potential of 1,2-alkanediols.",
-      "publisher": "PubMed",
+      "publisher": "International Journal of Cosmetic Science",
       "url": "https://pubmed.ncbi.nlm.nih.gov/21585401/",
-      "type": "comparative-study",
+      "type": "experimental",
+      "subtype": "comparative-study",
       "checkedAt": "2026-12-15"
     },
     {
       "id": "PMID-26227890",
       "title": "Safety Assessment of Galactomannans as Used in Cosmetics.",
-      "publisher": "PubMed",
+      "publisher": "International Journal of Toxicology",
       "url": "https://pubmed.ncbi.nlm.nih.gov/26227890/",
-      "type": "expert-review",
+      "type": "assessment",
+      "subtype": "expert-review",
       "checkedAt": "2026-12-15"
     },
     {
       "id": "PMID-40954169",
       "title": "A pilot study on the cutaneous effects of ethanol in a moisturizing cream on non-lesional skin of patients with atopic dermatitis.",
-      "publisher": "PubMed",
+      "publisher": "Scientific Reports",
       "url": "https://pubmed.ncbi.nlm.nih.gov/40954169/",
-      "type": "pilot-study",
+      "type": "human-observational",
+      "subtype": "pilot-study",
       "checkedAt": "2026-12-15"
     },
     {
       "id": "PMID-22869896",
       "title": "Final report of the Cosmetic Ingredient Review Expert Panel on the safety assessment of cocamidopropyl betaine (CAPB).",
-      "publisher": "PubMed",
+      "publisher": "International Journal of Toxicology",
       "url": "https://pubmed.ncbi.nlm.nih.gov/22869896/",
-      "type": "expert-review",
+      "type": "assessment",
+      "subtype": "expert-review",
       "checkedAt": "2026-12-15"
     },
     {
       "id": "PMID-25738849",
       "title": "One-year topical stabilized retinol treatment improves photodamaged skin in a double-blind, vehicle-controlled trial.",
-      "publisher": "PubMed",
+      "publisher": "Journal of Drugs in Dermatology",
       "url": "https://pubmed.ncbi.nlm.nih.gov/25738849/",
-      "type": "clinical-trial",
+      "type": "human-observational",
+      "subtype": "clinical-trial",
       "checkedAt": "2026-12-15"
     },
     {
       "id": "PMID-31522650",
       "title": "Safety Assessment of Citrus-Derived Peel Oils as Used in Cosmetics.",
-      "publisher": "PubMed",
+      "publisher": "International Journal of Toxicology",
       "url": "https://pubmed.ncbi.nlm.nih.gov/31522650/",
-      "type": "expert-review",
+      "type": "assessment",
+      "subtype": "expert-review",
       "checkedAt": "2026-12-15"
     },
     {
       "id": "PMID-16596767",
       "title": "Final report of the safety assessment of niacinamide and niacin.",
-      "publisher": "PubMed",
+      "publisher": "International Journal of Toxicology",
       "url": "https://pubmed.ncbi.nlm.nih.gov/16596767/",
-      "type": "expert-review",
+      "type": "assessment",
+      "subtype": "expert-review",
       "checkedAt": "2026-12-15"
     },
     {
       "id": "PMID-38567908",
       "title": "Allergic contact dermatitis from Centella asiatica extract and fragrance allergens: Report of two patients from Turkey.",
-      "publisher": "PubMed",
+      "publisher": "Contact Dermatitis",
       "url": "https://pubmed.ncbi.nlm.nih.gov/38567908/",
-      "type": "case-report",
+      "type": "human-observational",
+      "subtype": "case-report",
       "checkedAt": "2026-12-15"
     },
     {
       "id": "PMID-25182293",
       "title": "Case of allergic contact dermatitis due to 1,3-butylene glycol.",
-      "publisher": "PubMed",
+      "publisher": "The Journal of Dermatology",
       "url": "https://pubmed.ncbi.nlm.nih.gov/25182293/",
-      "type": "case-report",
+      "type": "human-observational",
+      "subtype": "case-report",
       "checkedAt": "2026-12-15"
     },
     {
       "id": "PMID-11736892",
       "title": "Irritant patch testing with sodium lauryl sulphate: interrelation between concentration and exposure time.",
-      "publisher": "PubMed",
+      "publisher": "The British Journal of Dermatology",
       "url": "https://pubmed.ncbi.nlm.nih.gov/11736892/",
-      "type": "human-experimental-study",
+      "type": "human-observational",
+      "subtype": "human-experimental-study",
       "checkedAt": "2026-12-15"
     },
     {
       "id": "PMID-24628344",
       "title": "Contact and photocontact allergy to octocrylene: a review.",
-      "publisher": "PubMed",
+      "publisher": "Contact Dermatitis",
       "url": "https://pubmed.ncbi.nlm.nih.gov/24628344/",
       "type": "review",
+      "subtype": "review",
       "checkedAt": "2026-12-15"
     },
     {
       "id": "PMID-24377468",
       "title": "Analysis of the prevalence of allergic contact dermatitis to sunscreen: a cohort study.",
-      "publisher": "PubMed",
+      "publisher": "Journal of Cutaneous Medicine and Surgery",
       "url": "https://pubmed.ncbi.nlm.nih.gov/24377468/",
-      "type": "observational-study",
+      "type": "human-observational",
+      "subtype": "observational-study",
       "checkedAt": "2026-12-15"
     },
     {
       "id": "PMID-15701134",
       "title": "Two cases of facial dermatitis due to chlorphenesin in cosmetics.",
-      "publisher": "PubMed",
+      "publisher": "Contact Dermatitis",
       "url": "https://pubmed.ncbi.nlm.nih.gov/15701134/",
-      "type": "case-report",
+      "type": "human-observational",
+      "subtype": "case-report",
       "checkedAt": "2026-12-15"
     },
     {
       "id": "PMID-31066077",
       "title": "A new case of allergic contact dermatitis caused by 3-o-ethyl ascorbic acid in facial antiageing cosmetics.",
-      "publisher": "PubMed",
+      "publisher": "Contact Dermatitis",
       "url": "https://pubmed.ncbi.nlm.nih.gov/31066077/",
-      "type": "case-report",
+      "type": "human-observational",
+      "subtype": "case-report",
       "checkedAt": "2026-12-15"
     },
     {
       "id": "PMID-24861367",
       "title": "Safety Assessment of Citric Acid, Inorganic Citrate Salts, and Alkyl Citrate Esters as Used in Cosmetics.",
-      "publisher": "PubMed",
+      "publisher": "International Journal of Toxicology",
       "url": "https://pubmed.ncbi.nlm.nih.gov/24861367/",
-      "type": "expert-review",
+      "type": "assessment",
+      "subtype": "expert-review",
       "checkedAt": "2026-12-15"
     },
     {
       "id": "PMID-24335967",
       "title": "Safety assessment of α-amino acids as used in cosmetics.",
-      "publisher": "PubMed",
+      "publisher": "International Journal of Toxicology",
       "url": "https://pubmed.ncbi.nlm.nih.gov/24335967/",
-      "type": "expert-review",
+      "type": "assessment",
+      "subtype": "expert-review",
       "checkedAt": "2026-12-15"
     },
     {
       "id": "PMID-42972972",
       "title": "Safety Assessment of Hydroxyacetophenone as Used in Cosmetics.",
-      "publisher": "PubMed",
+      "publisher": "International Journal of Toxicology",
       "url": "https://pubmed.ncbi.nlm.nih.gov/42972972/",
-      "type": "expert-review",
+      "type": "assessment",
+      "subtype": "expert-review",
       "checkedAt": "2026-12-15"
     },
     {
       "id": "PMID-29341188",
       "title": "Allergic contact dermatitis caused by hydroxyacetophenone in a face cream.",
-      "publisher": "PubMed",
+      "publisher": "Contact Dermatitis",
       "url": "https://pubmed.ncbi.nlm.nih.gov/29341188/",
-      "type": "case-report",
+      "type": "human-observational",
+      "subtype": "case-report",
       "checkedAt": "2026-12-15"
     },
     {
       "id": "PMID-19250161",
       "title": "Randomized study comparing the efficacy and tolerance of a lipophillic hydroxy acid derivative of salicylic acid and 5% benzoyl peroxide in the treatment of facial acne vulgaris.",
-      "publisher": "PubMed",
+      "publisher": "Journal of Cosmetic Dermatology",
       "url": "https://pubmed.ncbi.nlm.nih.gov/19250161/",
-      "type": "randomized-trial",
+      "type": "human-observational",
+      "subtype": "randomized-trial",
       "checkedAt": "2026-12-15"
     },
     {
       "id": "PMID-21896127",
       "title": "Randomized trial comparing a chemical peel containing a lipophilic hydroxy acid derivative of salicylic acid with a salicylic acid peel in subjects with comedonal acne.",
-      "publisher": "PubMed",
+      "publisher": "Journal of Cosmetic Dermatology",
       "url": "https://pubmed.ncbi.nlm.nih.gov/21896127/",
-      "type": "randomized-trial",
+      "type": "human-observational",
+      "subtype": "randomized-trial",
       "checkedAt": "2026-12-15"
     },
     {
       "id": "PMID-37151263",
       "title": "The Efficacy of Moisturisers Containing Ceramide Compared with Other Moisturisers in the Management of Atopic Dermatitis: A Systematic Literature Review and Meta-Analysis.",
-      "publisher": "PubMed",
+      "publisher": "Indian Journal of Dermatology",
       "url": "https://pubmed.ncbi.nlm.nih.gov/37151263/",
-      "type": "systematic-review",
+      "type": "review",
+      "subtype": "systematic-review",
       "checkedAt": "2026-12-15"
     },
     {
       "id": "PMID-19624730",
       "title": "Bifidobacterium longum lysate, a new ingredient for reactive skin.",
-      "publisher": "PubMed",
+      "publisher": "Experimental Dermatology",
       "url": "https://pubmed.ncbi.nlm.nih.gov/19624730/",
-      "type": "clinical-trial",
+      "type": "human-observational",
+      "subtype": "clinical-trial",
       "checkedAt": "2026-12-15"
     },
     {
       "id": "PMID-18503551",
       "title": "Clinical, biometric and structural evaluation of the long-term effects of a topical treatment with ascorbic acid and madecassoside in photoaged human skin.",
-      "publisher": "PubMed",
+      "publisher": "Experimental Dermatology",
       "url": "https://pubmed.ncbi.nlm.nih.gov/18503551/",
-      "type": "randomized-trial",
+      "type": "human-observational",
+      "subtype": "randomized-trial",
       "checkedAt": "2026-12-15"
     },
     {
       "id": "PMID-20448269",
       "title": "Final report of the safety assessment of allantoin and its related complexes.",
-      "publisher": "PubMed",
+      "publisher": "International Journal of Toxicology",
       "url": "https://pubmed.ncbi.nlm.nih.gov/20448269/",
-      "type": "expert-review",
+      "type": "assessment",
+      "subtype": "expert-review",
       "checkedAt": "2026-12-15"
     },
     {
       "id": "PMID-23696578",
       "title": "Safety assessment of triethanolamine and triethanolamine-containing ingredients as used in cosmetics.",
-      "publisher": "PubMed",
+      "publisher": "International Journal of Toxicology",
       "url": "https://pubmed.ncbi.nlm.nih.gov/23696578/",
-      "type": "expert-review",
+      "type": "assessment",
+      "subtype": "expert-review",
       "checkedAt": "2026-12-15"
     },
     {
       "id": "PMID-21635839",
       "title": "Linking enhanced deposition agent functionality with aesthetic performance.",
-      "publisher": "PubMed",
+      "publisher": "Journal of Cosmetic Science",
       "url": "https://pubmed.ncbi.nlm.nih.gov/21635839/",
-      "type": "comparative-study",
+      "type": "experimental",
+      "subtype": "comparative-study",
       "checkedAt": "2026-12-15"
     },
     {
       "id": "PMID-9870547",
       "title": "The inhibitory effect of glabridin from licorice extracts on melanogenesis and inflammation.",
-      "publisher": "PubMed",
+      "publisher": "Pigment Cell Research",
       "url": "https://pubmed.ncbi.nlm.nih.gov/9870547/",
-      "type": "preclinical-study",
+      "type": "experimental",
+      "subtype": "preclinical-study",
       "checkedAt": "2026-12-15"
     },
     {
       "id": "PMID-30199874",
       "title": "Novel Facial Cream Containing Carnosine Inhibits Formation of Advanced Glycation End-Products in Human Skin.",
-      "publisher": "PubMed",
+      "publisher": "Skin Pharmacology and Physiology",
       "url": "https://pubmed.ncbi.nlm.nih.gov/30199874/",
-      "type": "preclinical-study",
+      "type": "experimental",
+      "subtype": "preclinical-study",
       "checkedAt": "2026-12-15"
     },
     {
@@ -1169,7 +1354,8 @@
       "title": "Safety Assessment of Monoalkylglycol Dialkyl Acid Esters as Used in Cosmetics — Final Report (2017)",
       "publisher": "Cosmetic Ingredient Review",
       "url": "https://www.cir-safety.org/sites/default/files/magdae092017final.pdf#page=19",
-      "type": "expert-review",
+      "type": "assessment",
+      "subtype": "expert-review",
       "checkedAt": "2026-12-15"
     },
     {
@@ -1177,7 +1363,8 @@
       "title": "Evaluation of Caffeine Gels on Physicochemical Characteristics and In Vivo Efficacy in Reducing Puffy Eyes",
       "publisher": "Journal of Applied Pharmaceutical Science",
       "url": "https://japsonline.com/admin/php/uploads/20_pdf.pdf",
-      "type": "randomized-trial",
+      "type": "human-observational",
+      "subtype": "randomized-trial",
       "checkedAt": "2026-12-15"
     },
     {
@@ -1186,7 +1373,20 @@
       "publisher": "EUR-Lex",
       "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX%3A32026R0909",
       "type": "regulation",
-      "checkedAt": "2026-12-15"
+      "subtype": "regulation",
+      "checkedAt": "2026-12-15",
+      "jurisdiction": "EU"
+    },
+    {
+      "id": "FDA-M020-2026",
+      "title": "OTC Monograph M020 — Sunscreen Drug Products for Over-the-Counter Human Use (OTC000006, OTC000039)",
+      "publisher": "U.S. Food and Drug Administration",
+      "url": "https://www.accessdata.fda.gov/drugsatfda_docs/omuf/monographs/OTCMonograph_M020-SunscreenDrugProductsforOTCHumanUse.pdf",
+      "type": "regulation",
+      "subtype": "regulation",
+      "checkedAt": "2026-12-17",
+      "shortTitle": "FDA 防晒专论 M020",
+      "jurisdiction": "US"
     }
   ]
 }

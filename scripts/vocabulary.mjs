@@ -11,17 +11,4 @@ export const functions = new Set([
   '润湿分散剂', '配方基质', '中和剂', '乳化剂前体', '粉体包覆剂', '遮光剂', '吸油剂', '分散剂', '舒缓成分',
 ]);
 
-export const publishers = new Set([
-  '国家药品监督管理局', '国家药品监督管理局（北京市药监局转载）', 'SCCNFP', 'SCCS',
-  'U.S. Food and Drug Administration', 'EUR-Lex', 'American College of Obstetricians and Gynecologists',
-  'New York State Department of Environmental Conservation', 'PubMed', 'Cosmetic Ingredient Review',
-  'European Commission', 'European Commission CosIng', 'Expert Panel for Cosmetic Ingredient Safety',
-  'International Journal of Cosmetic Science', 'Dow', 'Journal of Society of Cosmetic Chemists of Japan',
-  'RIFM / Food and Chemical Toxicology', 'Life Sciences', 'Pediatric Dermatology', 'dsm-firmenich',
-  'Journal of Cosmetic Dermatology', '中国科学报（中国科学院转载）', 'WIPO / PCT 申请人',
-  'Journal of Agricultural and Food Chemistry', 'International Journal of Molecular Sciences', 'IFRA',
-  'American Academy of Dermatology', 'European Medicines Agency', 'MotherToBaby', 'NHS 111 Wales',
-  'MedlinePlus', 'NCCIH', 'IARC', 'OEHHA', 'Journal of Applied Pharmaceutical Science',
-]);
-
-export const backgroundIds = new Set(['EU-COSING-FUNCTIONS', 'EU-INGREDIENT-GLOSSARY-2025']);
+export const backgroundIds = new Set(['CN-IECIC-2025', 'EU-COSING-FUNCTIONS', 'EU-INGREDIENT-GLOSSARY-2025']);

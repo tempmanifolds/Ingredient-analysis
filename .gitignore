@@ -11,3 +11,9 @@ Thumbs.db
 
 # 一次性迁移脚本
 /.codex-migrate-site.mjs
+
+# 本地临时对象与编辑锁
+/_to_delete/
+*.lock
+!yarn.lock
+!bun.lock

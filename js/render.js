@@ -1,4 +1,5 @@
-import { evidenceLabels, safetyFields, sortIngredients, sourceLabels } from './config.js';
+import { evidenceLabels, jurisdictionLabels, safetyFields, sortIngredients, sourceGroups, sourceLabels } from './config.js';
+import { normalizeName } from './search.js';
 
 function element(tagName, className, text) {
   const node = document.createElement(tagName);
@@ -15,7 +16,10 @@ function evidenceBadge({ scope, level }) {
 function sourceLink(source, fullTitle = false) {
   if (!source || !/^https:\/\//.test(source.url)) return null;
   const label = fullTitle ? source.title : source.shortTitle || source.publisher;
-  const link = element('a', '', `${sourceLabels[source.type]} · ${label}（核对 ${source.checkedAt}）`);
+  const group = sourceGroups[source.type];
+  const detail = sourceLabels[source.subtype];
+  const kind = source.type === source.subtype ? group : group + ' · ' + detail;
+  const link = element('a', '', kind + ' · ' + label + '（核对 ' + source.checkedAt + '）');
   link.href = source.url;
   link.target = '_blank';
   link.rel = 'noopener noreferrer';
@@ -109,8 +113,30 @@ export function renderCategory(section, items, data, sources) {
   section.append(container);
 }
 
+function appendIdentity(container, item, query = '') {
+  if (item.inci) {
+    container.append(element('p', 'ingredient-inci', 'INCI · ' + item.inci));
+  } else if (item.substances) {
+    const list = element('dl', 'substance-list');
+    const term = normalizeName(query);
+    for (const { nameZh, inci, aliases } of item.substances) {
+      const line = element('div', 'detail-row');
+      const title = element('dt', '', nameZh);
+      if (term && [nameZh, inci, ...aliases].some((name) => name && normalizeName(name) === term)) {
+        title.append(element('span', 'matched-name', '匹配'));
+      }
+      line.append(title);
+      if (inci) line.append(element('dd', 'substance-inci', 'INCI · ' + inci));
+      if (aliases.length) line.append(element('dd', 'substance-alias', '别名 · ' + aliases.join('、')));
+      list.append(line);
+    }
+    container.append(element('strong', '', '成分对照'), list);
+  }
+}
+
 // 每行只标自己的引文编号，同一篇原文在卡内只生成一个外链。
 export function renderDetails(body, item, sources) {
+  appendIdentity(body, item);
   const summary = element('p', 'ingredient-summary');
   summary.append(element('span', 'tag tag-mech', '说明'), ' ' + item.summary);
   const functions = element('p', 'ingredient-functions');
@@ -137,9 +163,11 @@ export function renderDetails(body, item, sources) {
   }
   safetyRow('irritationPotential');
   safetyRow('sensitization');
-  const reg = item.regulation;
-  row('法规状态', reg ? `${reg.jurisdiction} · ${reg.summary}（核对 ${reg.checkedAt}）` :
-    '本站未记录单项限用结论，具体要求须按法域和用途核对。', reg?.sourceIds);
+  if (!item.regulations.length) row('法规状态', '本站未记录单项限用结论，具体要求须按法域和用途核对。');
+  for (const rule of item.regulations) {
+    const text = [rule.summary, rule.limit, rule.conditions].filter(Boolean).join(' ');
+    row('法规 · ' + jurisdictionLabels[rule.jurisdiction], text + '（核对 ' + rule.checkedAt + '）', rule.sourceIds);
+  }
   row('证据说明', item.evidence.summary, item.evidence.sourceIds);
   safetyRow('specialPopulations');
   body.append(summary, functions, list);
@@ -176,13 +204,15 @@ function appendEvidence(container, item, sources) {
   container.append(meta);
 }
 
-export function appendSearchResults(container, results, sources) {
+export function appendSearchResults(container, results, sources, query) {
   const fragment = document.createDocumentFragment();
   for (const item of results) {
     const card = element('article', 'card search-result-card');
     const title = element('h3', '', item.nameZh + ' ');
     title.append(evidenceBadge(item.evidence));
-    card.append(title, element('p', 'ingredient-summary', item.summary));
+    card.append(title);
+    appendIdentity(card, item, query);
+    card.append(element('p', 'ingredient-summary', item.summary));
     appendEvidence(card, item, sources);
     card.append(ingredientLink(item, '查看详情 →', 'ingredient-action'));
     fragment.append(card);

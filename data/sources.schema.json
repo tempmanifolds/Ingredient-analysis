@@ -1,0 +1,345 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "来源库 v2",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "$schema",
+    "schemaVersion",
+    "updatedAt",
+    "reportSourceMap",
+    "sources"
+  ],
+  "properties": {
+    "$schema": {
+      "const": "./sources.schema.json"
+    },
+    "schemaVersion": {
+      "const": 2
+    },
+    "updatedAt": {
+      "type": "string",
+      "format": "date"
+    },
+    "reportSourceMap": {
+      "type": "object",
+      "propertyNames": {
+        "pattern": "^(EU|US|P)-[0-9]{2}$"
+      },
+      "additionalProperties": {
+        "$ref": "#/definitions/sourceId"
+      }
+    },
+    "sources": {
+      "type": "array",
+      "items": {
+        "$ref": "#/definitions/source"
+      },
+      "minItems": 1
+    }
+  },
+  "definitions": {
+    "sourceId": {
+      "type": "string",
+      "pattern": "^[A-Z0-9-]+$"
+    },
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "title",
+        "publisher",
+        "url",
+        "type",
+        "subtype",
+        "checkedAt"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/definitions/sourceId"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "shortTitle": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "originalTitle": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "originalReportDoi": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "publisher": {
+          "enum": [
+            "American Academy of Dermatology",
+            "American College of Obstetricians and Gynecologists",
+            "American Journal of Clinical Dermatology",
+            "Archives of Dermatological Research",
+            "Contact Dermatitis",
+            "Cosmetic Ingredient Review",
+            "Current Pharmaceutical Biotechnology",
+            "Dermatitis",
+            "Dow",
+            "EUR-Lex",
+            "Endocrinology and Metabolism (Seoul, Korea)",
+            "European Commission",
+            "European Commission (SCCNFP)",
+            "European Commission (SCCS)",
+            "European Journal of Dermatology",
+            "European Medicines Agency",
+            "Experimental Dermatology",
+            "Expert Panel for Cosmetic Ingredient Safety",
+            "Food and Chemical Toxicology",
+            "Frontiers in Medicine",
+            "Giornale Italiano di Dermatologia e Venereologia",
+            "IARC",
+            "IFRA",
+            "Indian Journal of Dermatology",
+            "International Journal of Cosmetic Science",
+            "International Journal of Molecular Sciences",
+            "International Journal of Toxicology",
+            "International Journal of Women's Dermatology",
+            "Journal of Agricultural and Food Chemistry",
+            "Journal of Applied Pharmaceutical Science",
+            "Journal of Cosmetic Dermatology",
+            "Journal of Cosmetic Science",
+            "Journal of Cutaneous Medicine and Surgery",
+            "Journal of Dietary Supplements",
+            "Journal of Drugs in Dermatology",
+            "Journal of Society of Cosmetic Chemists of Japan",
+            "Journal of the American Academy of Dermatology",
+            "Journal of the European Academy of Dermatology and Venereology",
+            "MedlinePlus",
+            "MotherToBaby",
+            "NCCIH",
+            "NHS 111 Wales",
+            "New York State Department of Environmental Conservation",
+            "OEHHA",
+            "Pediatric Dermatology",
+            "Photodermatology, Photoimmunology & Photomedicine",
+            "Pigment Cell Research",
+            "Scientific Reports",
+            "Skin Pharmacology and Physiology",
+            "The British Journal of Dermatology",
+            "The Journal of Dermatological Treatment",
+            "The Journal of Dermatology",
+            "The Journal of Investigative Dermatology",
+            "Toxicology and Industrial Health",
+            "U.S. Food and Drug Administration",
+            "WIPO / PCT 申请人",
+            "dsm-firmenich",
+            "中国科学报（中国科学院转载）",
+            "国家药品监督管理局"
+          ]
+        },
+        "url": {
+          "type": "string",
+          "format": "uri",
+          "pattern": "^https://"
+        },
+        "type": {
+          "enum": [
+            "regulation",
+            "guidance",
+            "assessment",
+            "human-observational",
+            "experimental",
+            "review",
+            "database",
+            "industry-media"
+          ]
+        },
+        "subtype": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "checkedAt": {
+          "type": "string",
+          "format": "date"
+        },
+        "jurisdiction": {
+          "enum": [
+            "EU",
+            "US",
+            "CN",
+            "US-NY"
+          ]
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "regulation"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "subtype": {
+                "enum": [
+                  "regulation"
+                ]
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "guidance"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "subtype": {
+                "enum": [
+                  "regulatory-guidance",
+                  "clinical-guidance",
+                  "consumer-guidance",
+                  "regulatory-record",
+                  "regulatory-review"
+                ]
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "assessment"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "subtype": {
+                "enum": [
+                  "scientific-opinion",
+                  "expert-review"
+                ]
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "human-observational"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "subtype": {
+                "enum": [
+                  "randomized-trial",
+                  "clinical-trial",
+                  "human-experimental-study",
+                  "open-label-combination-study",
+                  "pilot-study",
+                  "observational-study",
+                  "case-report"
+                ]
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "experimental"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "subtype": {
+                "enum": [
+                  "optical-study",
+                  "comparative-study",
+                  "preclinical-study"
+                ]
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "review"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "subtype": {
+                "enum": [
+                  "review",
+                  "systematic-review"
+                ]
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "database"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "subtype": {
+                "enum": [
+                  "regulatory-database",
+                  "reference-database"
+                ]
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "industry-media"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "subtype": {
+                "enum": [
+                  "technical-data",
+                  "institutional-report",
+                  "patent"
+                ]
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}
