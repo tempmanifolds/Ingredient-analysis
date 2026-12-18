@@ -1,11 +1,32 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import data from '../data/ingredients.json' with { type: 'json' };
-import { filterIngredients, prepareIngredients } from '../js/search.js';
+import { filterIngredients, filterTable, prepareIngredients } from '../js/search.js';
 import { resolveRoute, sortIngredients } from '../js/config.js';
 
 const items = prepareIngredients(data.ingredients, data.categoryMetadata);
 const ids = (q, options) => filterIngredients(items, q, options).map((i) => i.id);
+
+test('总表按全部分类标签、证据等级和法规记录取交集，保留原有条目和顺序', () => {
+  const filtered = (options) => filterTable(items, options).map((i) => i.id);
+  assert.deepEqual(filtered({}), items.map((i) => i.id));
+  for (const item of items.filter((i) => i.categories.length > 1)) {
+    for (const category of item.categories) assert.ok(filtered({ category }).includes(item.id));
+  }
+  const recorded = filtered({ regulation: 'recorded' });
+  const restricted = filtered({ regulation: 'restricted' });
+  for (const id of ['repair-004', 'safety-007', 'cleanse-015']) {
+    assert.ok(recorded.includes(id) && !restricted.includes(id));
+  }
+  for (const id of ['safety-002', 'safety-003', 'safety-008', 'cleanse-013']) {
+    assert.ok(restricted.includes(id) && recorded.includes(id));
+  }
+  const result = filtered({ category: 'sunscreen', level: 'moderate', regulation: 'restricted' });
+  assert.ok(result.includes('sunscreen-004'));
+  assert.deepEqual(result, items.filter((i) => i.categories.includes('sunscreen')
+    && i.evidence.level === 'moderate' && restricted.includes(i.id)).map((i) => i.id));
+  assert.deepEqual(filtered({ category: 'moisture', regulation: 'restricted' }), []);
+});
 
 test('空输入、全角字符、缩写和可选正文', () => {
   assert.deepEqual(ids('  '), []);

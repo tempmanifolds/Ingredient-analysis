@@ -1,5 +1,6 @@
 import { evidenceLabels, jurisdictionLabels, safetyFields, sortIngredients, sourceGroups, sourceLabels } from './config.js';
 import { normalizeName } from './search.js';
+import { parseSourceUrl } from './source-url.js';
 
 function element(tagName, className, text) {
   const node = document.createElement(tagName);
@@ -14,13 +15,16 @@ function evidenceBadge({ scope, level }) {
 }
 
 function sourceLink(source, fullTitle = false) {
-  if (!source || !/^https:\/\//.test(source.url)) return null;
+  if (!source) return element('span', '', '来源信息缺失');
   const label = fullTitle ? source.title : source.shortTitle || source.publisher;
   const group = sourceGroups[source.type];
   const detail = sourceLabels[source.subtype];
   const kind = source.type === source.subtype ? group : group + ' · ' + detail;
-  const link = element('a', '', kind + ' · ' + label + '（核对 ' + source.checkedAt + '）');
-  link.href = source.url;
+  const caption = kind + ' · ' + label + '（核对 ' + source.checkedAt + '）';
+  const url = parseSourceUrl(source.url);
+  if (!url) return element('span', '', caption + '（链接无效）');
+  const link = element('a', '', caption);
+  link.href = url.href;
   link.target = '_blank';
   link.rel = 'noopener noreferrer';
   link.title = `${source.publisher} · ${source.title}`;
@@ -29,10 +33,7 @@ function sourceLink(source, fullTitle = false) {
 
 function appendSourceLinks(container, ids, sources) {
   const links = element('span', 'source-links');
-  for (const id of new Set(ids)) {
-    const link = sourceLink(sources.get(id));
-    if (link) links.append(link);
-  }
+  for (const id of new Set(ids)) links.append(sourceLink(sources.get(id)));
   if (links.childElementCount) container.append(links);
 }
 
@@ -80,7 +81,9 @@ function accordionHeader(item, category) {
   header.setAttribute('aria-controls', `ingredient-panel-${suffix}`);
   const title = element('span', 'accordion-title', item.nameZh);
   title.append(evidenceBadge(item.evidence));
-  header.append(title, element('span', 'arrow', '▼'));
+  const arrow = element('span', 'arrow', '▼');
+  arrow.setAttribute('aria-hidden', 'true');
+  header.append(title, arrow);
   const body = element('div', 'accordion-body');
   body.id = `ingredient-panel-${suffix}`;
   body.setAttribute('role', 'region');
@@ -116,7 +119,11 @@ export function renderCategory(section, items, data, sources) {
 function appendIdentity(container, item, query = '') {
   if (item.inci) {
     container.append(element('p', 'ingredient-inci', 'INCI · ' + item.inci));
-  } else if (item.substances) {
+  }
+  if (item.aliases.length) {
+    container.append(element('p', 'ingredient-aliases', '别名与检索词 · ' + item.aliases.join('、')));
+  }
+  if (item.substances) {
     const list = element('dl', 'substance-list');
     const term = normalizeName(query);
     for (const { nameZh, inci, aliases } of item.substances) {
@@ -132,6 +139,14 @@ function appendIdentity(container, item, query = '') {
     }
     container.append(element('strong', '', '成分对照'), list);
   }
+  const meta = element('p', 'ingredient-meta');
+  const checked = element('time', '', '条目核对 ' + item.updatedAt);
+  checked.dateTime = item.updatedAt;
+  meta.append(checked);
+  for (const rule of item.regulations) {
+    meta.append(element('span', 'jurisdiction', jurisdictionLabels[rule.jurisdiction] + '法规'));
+  }
+  container.append(meta);
 }
 
 // 每行只标自己的引文编号，同一篇原文在卡内只生成一个外链。
@@ -182,8 +197,7 @@ export function renderDetails(body, item, sources) {
     const ol = element('ol', 'ingredient-references');
     for (const id of refs.keys()) {
       const li = element('li');
-      const link = sourceLink(sources.get(id), true);
-      if (link) li.append(link);
+      li.append(sourceLink(sources.get(id), true));
       ol.append(li);
     }
     body.append(element('strong', '', '参考来源'), ol);
@@ -235,4 +249,45 @@ export function renderAllTable(ingredients, metadata, sources) {
     fragment.append(row);
   }
   document.getElementById('allTableBody').replaceChildren(fragment);
+}
+
+export function renderBatch(rows) {
+  const fragment = document.createDocumentFragment();
+  const labels = { exact: '精确匹配', candidate: '待确认', unknown: '未匹配' };
+  const counts = { exact: 0, candidate: 0, unknown: 0 };
+  for (const { name, kind, matches } of rows) {
+    counts[kind]++;
+    const row = element('li', 'batch-row');
+    const title = element('div', 'batch-name');
+    const label = element('strong');
+    if (kind === 'exact') {
+      const link = ingredientLink(matches[0], name, 'ingredient-link');
+      link.setAttribute('aria-label', `${name}，查看${matches[0].nameZh}详情`);
+      label.append(link);
+    } else label.textContent = name;
+    title.append(label, element('span', 'match-' + kind, labels[kind]));
+    const detail = element('div', 'batch-detail');
+    if (kind === 'exact') {
+      const [item] = matches;
+      if (name !== item.nameZh) detail.append(element('strong', '', item.nameZh));
+      detail.append(element('p', '', item.functions.join(' · ')));
+      if (item.regulations.length) {
+        const regions = item.regulations.map((rule) => jurisdictionLabels[rule.jurisdiction]);
+        detail.append(element('p', 'batch-regulation', '条目含法规记录 · ' + regions.join('、')));
+      }
+    } else if (kind === 'candidate') {
+      detail.append('核对候选名称');
+      for (const item of matches) {
+        detail.append(ingredientLink(item, item.nameZh, 'ingredient-link'));
+      }
+    } else {
+      detail.append('库中未找到对应名称，请核对拼写或别名。');
+    }
+    row.append(title, detail);
+    fragment.append(row);
+  }
+  document.getElementById('batchList').replaceChildren(fragment);
+  document.getElementById('batchCount').textContent =
+    `共 ${rows.length} 项 · 精确匹配 ${counts.exact} · 待确认 ${counts.candidate} · 未匹配 ${counts.unknown}`;
+  document.getElementById('batchResults').hidden = false;
 }

@@ -4,6 +4,7 @@ import path from 'node:path';
 import { pinyinInitialsById } from '../js/pinyin.js';
 import { evidenceLabels, jurisdictionLabels, orderedCategories, referencedSources, safetyFields, sortIngredients, sourceGroups, sourceLabels } from '../js/config.js';
 import { filterIngredients, isGenericTerm, normalizeName, prepareIngredients } from '../js/search.js';
+import { parseSourceUrl } from '../js/source-url.js';
 import { backgroundIds, functions } from './vocabulary.mjs';
 
 const root = process.cwd();
@@ -11,6 +12,7 @@ const failures = [];
 const requiredFiles = [
   'index.html', 'about.html', '404.html', 'robots.txt', '.nojekyll',
   'css/main.css', 'js/app.js', 'js/config.js', 'js/render.js', 'js/search.js', 'js/pinyin.js',
+  'js/matcher.js', 'js/source-url.js',
   'data/ingredients.json', 'data/sources.json', 'scripts/generate-pinyin.mjs',
   'legacy/护肤品成分研究报告.html', '.github/workflows/pages.yml', '.githooks/pre-commit',
 ];
@@ -47,8 +49,9 @@ if (sourceIds.size !== sourceData.sources.length) fail('来源 id 重复。');
 for (const source of sourceData.sources) {
   if (!hasText(source.id) || !hasText(source.title)) fail('来源缺少 id 或标题。');
   if (!Object.hasOwn(sourceGroups, source.type) || !Object.hasOwn(sourceLabels, source.subtype)) fail(source.id + ' 来源类型缺少页面标签。');
-  if (new URL(source.url).hostname === 'pubmed.ncbi.nlm.nih.gov' && !/^https:\/\/pubmed\.ncbi\.nlm\.nih\.gov\/[1-9]\d*\/$/.test(source.url)) fail(source.id + ' PubMed 地址必须包含有效的 PMID。');
-  if (!/^https:\/\//.test(source.url) || !URL.canParse(source.url) || new URL(source.url).protocol !== 'https:') fail(`${source.id} 链接须为 HTTPS。`);
+  const url = parseSourceUrl(source.url);
+  if (!url) fail(`${source.id} 链接须为不含用户凭据的有效 HTTPS 地址。`);
+  else if (url.hostname === 'pubmed.ncbi.nlm.nih.gov' && !/^https:\/\/pubmed\.ncbi\.nlm\.nih\.gov\/[1-9]\d*\/$/.test(source.url)) fail(source.id + ' PubMed 地址必须包含有效的 PMID。');
   if (!validDate(source.checkedAt)) fail(`${source.id} 的 checkedAt 无效。`);
 }
 
@@ -322,7 +325,7 @@ if (!indexHtml.includes('<script type="module" src="./js/app.js"></script>')) fa
 const preCommitHook = fs.readFileSync(path.join(root, '.githooks', 'pre-commit'), 'utf8');
 if (!preCommitHook.includes('npm run validate')) fail('提交前钩子未执行 npm run validate。');
 
-for (const jsFile of ['js/app.js', 'js/render.js', 'js/search.js']) {
+for (const jsFile of requiredFiles.filter((file) => file.startsWith('js/'))) {
   const source = fs.readFileSync(path.join(root, jsFile), 'utf8');
   if (/\.innerHTML\b/.test(source)) fail(`${jsFile} 仍使用 innerHTML。`);
 }

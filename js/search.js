@@ -65,3 +65,22 @@ export function filterIngredients(ingredients, query, { includeSummary = false }
   }
   return matches.sort((a, b) => a.score - b.score).map(({ item }) => item);
 }
+
+// 标示义务、名称辨析和机构意见也是法规记录，但不一定涉及禁限用或限量。
+const restrictionStatuses = new Set([
+  'prohibited-in-cosmetics', 'restricted', 'restricted-as-preservative', 'restricted-by-member-and-use',
+  'allowed-with-conditions', 'allowed-with-limits', 'impurity-limits', 'preservative-limits-only',
+  'transitioning-restriction', 'drug-approval-paths',
+]);
+
+export function filterTable(items, { category, level, regulation }) {
+  return items.filter((item) => {
+    if (category && !item.categories.includes(category)) return false;
+    if (level && level !== item.evidence.level) return false;
+    if (regulation === 'recorded') return item.regulations.length > 0;
+    if (regulation === 'restricted') {
+      return item.regulations.some((rule) => rule.limit || restrictionStatuses.has(rule.status));
+    }
+    return true;
+  });
+}

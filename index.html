@@ -2,6 +2,7 @@
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; style-src 'self'; script-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="description" content="护肤品成分功效、注意事项与法规状态的个人学习资料库。">
 <meta name="robots" content="noindex,nofollow">
@@ -13,6 +14,8 @@
 <link rel="modulepreload" href="./js/config.js">
 <link rel="modulepreload" href="./js/render.js">
 <link rel="modulepreload" href="./js/search.js">
+<link rel="modulepreload" href="./js/matcher.js">
+<link rel="modulepreload" href="./js/source-url.js">
 <link rel="modulepreload" href="./js/pinyin.js">
 <script type="module" src="./js/app.js"></script>
 </head>
@@ -30,29 +33,36 @@
   <button class="show-more" type="button" id="retryLoad">重新加载</button>
 </div>
 
-<!-- Nav -->
-<nav class="nav" id="nav">
-  <a href="#overview" class="active" data-tab="overview">📋 总览</a>
-  <a href="#all" data-tab="all">📋 全部</a>
-</nav>
-
-<!-- Container -->
-<div class="container" id="siteContent">
-
-<!-- ==================== OVERVIEW ==================== -->
-<section class="section active" id="overview">
-  <div class="search-box">
-    <input type="text" id="searchInput" placeholder="搜索成分、分类、功能或拼音首字母" disabled aria-label="搜索护肤品成分" autocomplete="off">
-    <svg class="search-icon" aria-hidden="true" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+<div class="toolbar" id="toolbar">
+  <nav class="nav" id="nav" aria-label="成分分类">
+    <a href="#overview" class="active" data-tab="overview" aria-current="page">📋 总览</a>
+    <a href="#all" data-tab="all">📋 全部</a>
+  </nav>
+  <div class="search-panel container" role="search" aria-label="全库搜索">
+    <div class="search-box">
+      <svg class="search-icon" aria-hidden="true" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+      <input type="text" id="searchInput" placeholder="成分名 / INCI" disabled aria-label="搜索成分、INCI、别名、分类、用途或拼音首字母" aria-controls="searchResults" autocomplete="off">
+      <button type="button" id="clearSearch" aria-label="清空搜索" hidden>×</button>
+    </div>
+    <label class="search-option"><input type="checkbox" id="searchSummary"> 同时搜索说明文字</label>
+    <a href="#batch" data-tab="batch" id="batchLink" class="primary-action">
+      <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="5" y="5" width="14" height="16" rx="2"/><rect x="9" y="3" width="6" height="4" rx="1" fill="currentColor"/><path d="M9 12h6m-6 4h4"/></svg>
+      粘贴成分表
+    </a>
+    <button id="backToBatch" class="primary-action" type="button" hidden>← 返回成分表</button>
   </div>
+</div>
 
-  <label class="search-option"><input type="checkbox" id="searchSummary"> 同时搜索说明文字</label>
-  <div id="searchResults" hidden>
-    <h3 class="search-results-title" id="searchCount" aria-live="polite">搜索结果</h3>
+<main class="container" id="siteContent">
+  <div id="searchResults">
+    <p class="search-results-title" id="searchCount" role="status" aria-live="polite" aria-atomic="true"></p>
     <div id="searchResultList"></div>
     <button type="button" class="show-more" id="showAllResults" hidden>展开全部</button>
   </div>
 
+<div id="sections">
+<!-- ==================== OVERVIEW ==================== -->
+<section class="section active" id="overview">
   <div id="overviewContent">
     <div class="stats">
       <div class="stat-card"><div class="num" id="overviewIngredientCount">—</div><div class="label">成分条目</div></div>
@@ -122,16 +132,51 @@
 <!-- ==================== ALL INGREDIENTS ==================== -->
 <section class="section" id="all">
   <h2 class="section-title">📋 全部成分总表</h2>
-  <p class="all-table-intro">共收录 <strong id="allCount">—</strong> 条记录，按分类排列。点击名称查看详情，同一条记录可对照多种成分。</p>
-  <div class="card all-table-card">
-    <table id="allTable">
-      <thead><tr><th class="ingredient-column">成分</th><th class="category-column">分类</th><th class="evidence-column">结论证据</th><th>审慎表述与来源</th></tr></thead>
+  <p class="all-table-intro">共收录 <strong id="allCount">—</strong> 条记录。点击名称查看详情。证据等级仅适合同类结论之间比较。</p>
+  <div class="table-filters" role="group" aria-label="筛选成分">
+    <label>分类<select id="filterCategory"><option value="">全部分类</option></select></label>
+    <label>证据等级<select id="filterLevel">
+      <option value="">全部等级</option>
+      <option value="strong">较强</option>
+      <option value="moderate">中等</option>
+      <option value="limited">有限</option>
+      <option value="insufficient">不足</option>
+    </select></label>
+    <label>法规记录<select id="filterRegulation">
+      <option value="">全部条目</option>
+      <option value="recorded">有法规记录</option>
+      <option value="restricted">有禁限用或限量记录</option>
+    </select></label>
+    <button class="show-more" type="button" id="resetFilters">重置筛选</button>
+  </div>
+  <p id="filterCount" role="status"></p>
+  <div class="card all-table-card" tabindex="0" role="region" aria-label="成分总表，窄屏可左右滚动">
+    <table id="allTable" aria-label="全部成分">
+      <thead><tr><th scope="col" class="ingredient-column">成分</th><th scope="col" class="category-column">分类</th><th scope="col" class="evidence-column">结论证据</th><th scope="col">审慎表述与来源</th></tr></thead>
       <tbody id="allTableBody"></tbody>
     </table>
   </div>
 </section>
 
-</div><!-- /container -->
+<section class="section" id="batch" aria-labelledby="batchTitle">
+  <h2 class="section-title" id="batchTitle">粘贴成分表</h2>
+  <div class="card batch-editor">
+    <label for="batchInput">产品成分表</label>
+    <p id="batchHelp">用逗号、顿号、分号或换行分隔。内容只在当前页面处理，刷新后清空。</p>
+    <textarea id="batchInput" rows="5" placeholder="水、甘油、Niacinamide、1,2-己二醇…" aria-describedby="batchHelp" autocomplete="off" spellcheck="false"></textarea>
+    <div class="batch-actions">
+      <button type="button" class="primary-action" id="matchBatch">开始匹配</button>
+      <button type="button" class="show-more" id="clearBatch">清空</button>
+    </div>
+  </div>
+  <p id="batchCount" role="status" aria-atomic="true" tabindex="-1"></p>
+  <div id="batchResults" hidden>
+    <p class="section-description">按标签顺序列出。待确认项仅提供相近名称。配方用途和法规记录来自对应条目，合并条目请核对具体成员。仅凭名称无法判断产品是否合规。</p>
+    <ol id="batchList"></ol>
+  </div>
+</section>
+</div><!-- /sections -->
+</main>
 
 <noscript><p class="noscript-notice">此页面需要启用 JavaScript 才能加载搜索与成分数据。</p></noscript>
 <footer class="site-footer">
